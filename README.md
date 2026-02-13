@@ -32,44 +32,47 @@ DiverseDishes is a cross-platform web application that highlights **minority-own
 ---
 
 ### **Model 1: Restaurants**
-**Attributes for cards:**  
-1. Name  
-2. Cuisine type  
-3. City / Neighborhood  
-4. Year founded  
-5. Cultural notes / heritage  
+**Attributes for cards (can be filtered):**  
+1. Name - Restaurant name (filter alphabetically)
+2. Cuisine type - e.g. Soul, Indian, Mexican, etc.(filterable/sortable)
+3. City / Neighborhood - Location within Texas (filterable)
+4. Year founded - Age of restaurant (sortable)
+5. Cultural notes / heritage - From Yelp, OpenTable, company website, or culture blog (sortable)
 
 **Connections:** Chefs, Dishes  
 
 **Media:**  
 - Google Maps embed for location (drawn from Texas cities) 
-- Images of restaurant or cultural décor  
+- Images of restaurant or cultural décor 
+- Images of owners and cultural background (flag)
+- Yelp/OpenTable review feeds 
 
 ---
 
 ### **Model 2: Chefs**
 **Attributes for cards (filter/sort friendly):**  
-1. Name  
-2. Specialty cuisine  
-3. Cultural background  
-4. Awards / recognition  
-5. Signature dish  
+1. Name - Chef’s full name (filterable alphabetically)
+2. Specialty cuisine – e.g., Italian, Southern, Fusion (filterable)
+3. Cultural background – Ethnicity, heritage, or culinary tradition (filterable) 
+4. Awards / recognition – e.g., James Beard nomination (sortable)
+5. Signature dish – How many dishes they are linked to (sortable)
 
 **Connections:** Restaurants, Dishes  
 
 **Media:**  
 - Video interviews / cooking demos highlighting cultural heritage  
 - Instagram / Blog feeds 
+- featured articles about the chef
 
 ---
 
 ### **Model 3: Dishes**
 **Attributes for cards (filter/sort friendly):**  
-1. Name  
-2. Cuisine type  
-3. Traditional ingredients  
-4. Dish type (appetizer, main, dessert)  
-5. Cultural significance / story  
+1. Name – Name of the dish (filterable alphabetically)
+2. Cuisine type – e.g., Soul, Indian, Mexican (filterable)
+3. Traditional ingredients – Key ingredients (filterable by main ingredient)  
+4. Dish type (appetizer, main, dessert) – Appetizer, Main, Dessert (filterable)
+5. Cultural significance / story – From Yelp/OpenTable or media mentions (sortable)
 
 **Connections:** Restaurants, Chefs  
 
@@ -77,6 +80,7 @@ DiverseDishes is a cross-platform web application that highlights **minority-own
 - Images of the dish, including traditional presentation  
 - Embedded cooking video showing preparation and cultural context 
 - historical context (images, further reading, etc.) 
+- recipe link or pdf download
 
 ---
 
