@@ -1,93 +1,87 @@
-# cs373-spring-2025-53380_10
+# CS 373 Spring 2026 Group 53380_10
 
+**Canvas / Discord group number**  
+Group #: 53380_10  
 
+**Names of the team members:**  
+Amanda Le, Yisu Li, Manushri Malkapurapu, Mark Robertson 
 
-## Getting started
+**Name of the project (alphanumeric, no spaces, max 32 chars; this will also be your URL):**  
+DiverseDishes  
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+**The proposed project:**  
+DiverseDishes is a cross-platform web application that highlights **minority-owned restaurants, chefs, and signature dishes** in Texas with a focus on **cultural education**. Users can explore restaurants, learn about chefs, and discover dishes while understanding their cultural heritage, historical context, and social impact. The app promotes civic engagement by giving visibility to underrepresented food cultures and minority-owned culinary businesses.  
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+**URLs of at least three data sources that you will programmatically scrape (at least one must be a RESTful API) (be very sure about this):**  
+1. Yelp API (RESTful API): https://www.yelp.com/developers/documentation/v3 
+2. OpenTable API (RESTful API): https://opentable.herokuapp.com/api 
+3. chef/food blogs and recipe sites (not RESTful): (for example) https://www.tasteatlas.com/
 
-## Add your files
+**At least three models:**  
+1. Restaurants  
+2. Chefs  
+3. Dishes  
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+**Estimated number of instances of each model:**  
+- Restaurants: 65+  
+- Chefs: 45+
+- Dishes: 100+  
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/amandaxle2024/cs373-spring-2025-53380_10.git
-git branch -M main
-git push -uf origin main
-```
+**Each model has many attributes, with five shown on cards for filtering or sorting, and connects to two other models:**  
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab.com/amandaxle2024/cs373-spring-2025-53380_10/-/settings/integrations)
+### **Model 1: Restaurants**
+**Attributes for cards:**  
+1. Name  
+2. Cuisine type  
+3. City / Neighborhood  
+4. Year founded  
+5. Cultural notes / heritage  
 
-## Collaborate with your team
+**Connections:** Chefs, Dishes  
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+**Media:**  
+- Google Maps embed for location (drawn from Texas cities) 
+- Images of restaurant or cultural décor  
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+### **Model 2: Chefs**
+**Attributes for cards (filter/sort friendly):**  
+1. Name  
+2. Specialty cuisine  
+3. Cultural background  
+4. Awards / recognition  
+5. Signature dish  
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+**Connections:** Restaurants, Dishes  
 
-***
+**Media:**  
+- Video interviews / cooking demos highlighting cultural heritage  
+- Instagram / Blog feeds 
 
-# Editing this README
+---
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### **Model 3: Dishes**
+**Attributes for cards (filter/sort friendly):**  
+1. Name  
+2. Cuisine type  
+3. Traditional ingredients  
+4. Dish type (appetizer, main, dessert)  
+5. Cultural significance / story  
 
-## Suggestions for a good README
+**Connections:** Restaurants, Chefs  
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+**Media:**  
+- Images of the dish, including traditional presentation  
+- Embedded cooking video showing preparation and cultural context 
+- historical context (images, further reading, etc.) 
 
-## Name
-Choose a self-explaining name for your project.
+---
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+**Describe three questions that your site will answer:**  
+1. What is the cultural and historical significance of dishes served at minority-owned restaurants in Texas?  
+2. Who are the chefs that are preserving and innovating their culinary heritage, and what are their stories?  
+3. How do restaurants contribute to cultural education and community engagement in their neighborhoods?  
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
