@@ -39,7 +39,7 @@ DiverseDishes is a cross-platform web application that highlights **minority-own
 4. Year founded - Age of restaurant (sortable)
 5. Cultural notes / heritage - From Yelp, OpenTable, company website, or culture blog (sortable)
 
-**Connections:** Chefs, Dishes  
+**Connections:** Chefs, Cultural Heritage  
 
 **Media:**  
 - Google Maps embed for location (drawn from Texas cities) 
@@ -49,20 +49,20 @@ DiverseDishes is a cross-platform web application that highlights **minority-own
 
 ---
 
-### **Model 2: Chefs**
+### **Model 2: Cultural Heritage**
 **Attributes for cards (filter/sort friendly):**  
-1. Name - Chef’s full name (filterable alphabetically)
-2. Specialty cuisine – e.g., Italian, Southern, Fusion (filterable)
-3. Cultural background – Ethnicity, heritage, or culinary tradition (filterable) 
-4. Awards / recognition – e.g., James Beard nomination (sortable)
-5. Signature dish – How many dishes they are linked to (sortable)
+1. Name - Culture group name (Mexican, Vietnamese, Ethiopian, etc) (filterable alphabetically)
+2. Region of origin – Country or geographic region  (filterable by continent/region)
+3. Immigration history in Texas – Year of major migration (sortable) 
+4. Primary Religion – Buddhist, Cathoic, Islam, ec.(filterable)
+5. Number of associated restaurants – can be computd from our data (sortable)
 
 **Connections:** Restaurants, Dishes  
 
 **Media:**  
-- Video interviews / cooking demos highlighting cultural heritage  
-- Instagram / Blog feeds 
-- featured articles about the chef
+- embedded map showing country/region of origin
+- historical and cultural images 
+- wikepedia on the country of origin 
 
 ---
 
@@ -74,7 +74,7 @@ DiverseDishes is a cross-platform web application that highlights **minority-own
 4. Dish type (appetizer, main, dessert) – Appetizer, Main, Dessert (filterable)
 5. Cultural significance / story – From Yelp/OpenTable or media mentions (sortable)
 
-**Connections:** Restaurants, Chefs  
+**Connections:** Restaurants, Cultural Heritage  
 
 **Media:**  
 - Images of the dish, including traditional presentation  
