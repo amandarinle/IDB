@@ -8,7 +8,7 @@ This folder stores team unit tests for About-page statistics logic.
 - `yisu_tests.mjs` — Yisu
 - `manushri_tests.mjs` — Manushri
 - `david_tests.mjs` — David
-- `test_members.mjs` — shared member mapping (do not duplicate in each file)
+- `test_members.mjs` — reusable member mapping 
 
 ## How to write tests
 
@@ -17,9 +17,7 @@ This folder stores team unit tests for About-page statistics logic.
   - `import assert from "node:assert/strict"`
 - Add tests with `test("name", () => { ... })`
 - Use assertions like:
-  - `assert.equal(true, true)`
   - `assert.equal(actual, expected)`
-- Keep tests independent and small.
 
 ## Counting rule for About page
 
@@ -36,4 +34,4 @@ node --test tests/*_tests.mjs
 ## Team convention
 
 - Each member should mainly edit their own `*_tests.mjs` file.
-- If shared config changes (usernames/keys), update only `test_members.mjs`.
+
