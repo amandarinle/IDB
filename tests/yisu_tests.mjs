@@ -10,10 +10,6 @@ test("sanity check: true equals true", () => {
   assert.equal(true, true);
 });
 
-test("sanity check: numbers add correctly", () => {
-  assert.equal(1 + 1, 2);
-});
-
 test("counts issue totals by issue author username", () => {
   const issues = [
     { author: { username: "BallmanLI" } },
