@@ -1,1 +1,134 @@
-// chef instance
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ethiopian Culture | DiverseDishes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .media-embed {
+            width: 100%;
+            height: 300px;
+            border-radius: 0;
+            border: none;
+        }
+        .media-images img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+        @media (min-width: 768px) {
+            .media-images img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+	<div class="container">
+		<a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="mainNav">
+			<ul class="navbar-nav ms-auto">
+				<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+				<li class="nav-item"><a class="nav-link" href="restaurants.html">Restaurants</a></li>
+				<li class="nav-item"><a class="nav-link" href="culture.html">Cultural Heritage</a></li>
+				<li class="nav-item"><a class="nav-link" href="dishes.html">Dishes</a></li>
+				<li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Ethiopian Culture</h1>
+    <!-- Map -->
+    <div class="row g-0 mb-4 justify-content-center align-items-center">
+    <!-- Map Embed -->
+    <div class="col-md-6 col-auto text-center">
+        <h5 class="text-center">Region of Origin</h5>
+        <iframe 
+            src="https://www.google.com/maps?q=Ethiopia&output=embed" 
+            class="media-embed w-100" 
+            style="height:300px; border:1px solid #ccc;" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    </div>
+
+    <!-- ROW 2: Two Images Side by Side -->
+    <div class="row mb-4 media-images">
+        <div class="col-md-6 mb-3">
+            <img src="Photos/mountains.jpg" alt="Ethiopian landscape">
+        </div>
+        <div class="col-md-6 mb-3">
+            <img src="Photos/ethiopia-culture.jpg" alt="Ethiopian culture">
+        </div>
+    </div>
+
+    <!-- ROW 3: Two Wikipedia Embeds Side by Side -->
+    <div class="row mb-5">
+        <div class="col-md-6 mb-3">
+            <h5>Country Overview</h5>
+            <iframe 
+                src="https://en.wikipedia.org/wiki/Ethiopia?embedded=true"
+                class="media-embed"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h5>History in Texas</h5>
+            <iframe 
+                src="https://en.wikipedia.org/wiki/Ethiopian_Americans?embedded=true"
+                class="media-embed"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <!-- CONNECTION CARDS -->
+    <h3 class="mb-3">Related Restaurants & Dishes</h3>
+    <div class="row">
+
+        <!-- Example Restaurant Card -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="Photos/restaurant2.png" class="card-img-top" alt="Eldorado Cafe">
+                <div class="card-body">
+                    <h5 class="card-title">Yenat Guada Ethiopian Cuisine</h5>
+                    <p class="card-text"><strong>Cuisine:</strong> Ethiopian</p>
+                    <p class="card-text"><strong>City:</strong> Dallas, TX</p>
+                    <p class="card-text"><strong>Year Founded:</strong> 2002</p>
+                    <p class="card-text"><strong>Heritage:</strong> Ethiopian, authentic spices</p>
+                    <p class="card-text"><strong>Rating:</strong> 4.7 ⭐</p>
+                    <a href="restaurant2.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="Photos/shiro.jpg" class="card-img-top" alt="Doro Wat">
+                <div class="card-body">
+                    <h5 class="card-title">Shiro Wat</h5>
+                    <p class="card-text"><strong>Cuisine:</strong> Ethiopian</p>
+                    <p class="card-text"><strong>Ingredients:</strong> Chickpeas, Onion, Garlic</p>
+                    <p class="card-text"><strong>Type:</strong> Main</p>
+                    <p class="card-text"><strong>Significance:</strong> Festive ceremonial dish</p>
+                    <a href="dish2.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
