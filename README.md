@@ -13,7 +13,7 @@ DiverseDishes
 DiverseDishes is a cross-platform web application that highlights **minority-owned restaurants, chefs, and signature dishes** in Texas with a focus on **cultural education**. Users can explore restaurants, learn about chefs, and discover dishes while understanding their cultural heritage, historical context, and social impact. The app promotes civic engagement by giving visibility to underrepresented food cultures and minority-owned culinary businesses.  
 
 **URLs of at least three data sources that you will programmatically scrape (at least one must be a RESTful API) (be very sure about this):**  
-1. Yelp API (RESTful API): https://www.yelp.com/developers/documentation/v3 
+1. Yelp Places API (RESTful API): https://docs.developer.yelp.com/docs/places-intro
 2. OpenTable API (RESTful API): https://opentable.herokuapp.com/api 
 3. chef/food blogs and recipe sites (not RESTful): (for example) https://www.tasteatlas.com/
 
