@@ -50,56 +50,56 @@
 			<div id="members-row" class="row g-4">
 				<div class="col-md-6 col-lg-3">
 					<article class="card h-100">
-						<img class="card-img-top" src="Photos/Amenda%20Le.jpeg" alt="Amanda Le photo">
+						<img class="card-img-top team-photo amanda-photo" src="Photos/Amenda%20Le.jpeg" alt="Amanda Le photo">
 						<div class="card-body">
 							<h3 class="h5 card-title">Amanda Le</h3>
 							<p class="card-text mb-2"><strong>Bio:</strong><br>Hi, I'm Amanda, and am from Houston TX. I'm a sophomore CS major, and in my free time I like to run and watch movies. </p>
 							<p class="card-text mb-2"><strong>Major responsibilities:</strong><br>Restaurants pages, card attributes, cross-model links.</p>
 							  <p class="card-text mb-1"><strong>Commits:</strong> <span id="commits-amanda-le">0</span></p>
 							  <p class="card-text mb-1"><strong>Issues:</strong> <span id="issues-amanda-le">0</span></p>
-							<p class="card-text mb-0"><strong>Unit tests:</strong> <span class="member-tests" data-tests="3">3</span></p>
+							<p class="card-text mb-0"><strong>Unit tests:</strong> <span id="tests-amanda-le">0</span></p>
 						</div>
 					</article>
 				</div>
 
 				<div class="col-md-6 col-lg-3">
 					<article class="card h-100">
-						<img class="card-img-top" src="Photos/Yisu%20Li.jpg" alt="Yisu Li photo">
+						<img class="card-img-top team-photo" src="Photos/Yisu%20Li.jpg" alt="Yisu Li photo">
 						<div class="card-body">
 							<h3 class="h5 card-title">Yisu Li</h3>
 							<p class="card-text mb-2"><strong>Bio:</strong><br>Hi! I'm Yisu Li, and I'm from China. I'm a junior majoring in Computer Science. In my spare time, I love playing table tennis and badminton.</p>
 							<p class="card-text mb-2"><strong>Major responsibilities:</strong><br>About page, deployment checks, report writing.</p>
 							  <p class="card-text mb-1"><strong>Commits:</strong> <span id="commits-yisu-li">0</span></p>
 							  <p class="card-text mb-1"><strong>Issues:</strong> <span id="issues-yisu-li">0</span></p>
-							<p class="card-text mb-0"><strong>Unit tests:</strong> <span class="member-tests" data-tests="2">2</span></p>
+							<p class="card-text mb-0"><strong>Unit tests:</strong> <span id="tests-yisu-li">0</span></p>
 						</div>
 					</article>
 				</div>
 
 				<div class="col-md-6 col-lg-3">
 					<article class="card h-100">
-						<img class="card-img-top" src="Photos/Manushri%20Malkapurapu.jpeg" alt="Manushri Malkapurapu photo">
+						<img class="card-img-top team-photo" src="Photos/Manushri%20Malkapurapu.jpeg" alt="Manushri Malkapurapu photo">
 						<div class="card-body">
 							<h3 class="h5 card-title">Manushri Malkapurapu</h3>
 							<p class="card-text mb-2"><strong>Bio:</strong><br>Hi, I'm Manu from Dallas, TX. I'm a sophomore CSB and Finance major, and love working out, watching movies, and going to concerts!</p>
 							<p class="card-text mb-2"><strong>Major responsibilities:</strong><br>Culture pages, media embeds, data validation.</p>
 							  <p class="card-text mb-1"><strong>Commits:</strong> <span id="commits-manushri-malkapurapu">0</span></p>
 							  <p class="card-text mb-1"><strong>Issues:</strong> <span id="issues-manushri-malkapurapu">0</span></p>
-							<p class="card-text mb-0"><strong>Unit tests:</strong> <span class="member-tests" data-tests="3">3</span></p>
+							<p class="card-text mb-0"><strong>Unit tests:</strong> <span id="tests-manushri-malkapurapu">0</span></p>
 						</div>
 					</article>
 				</div>
 
 				<div class="col-md-6 col-lg-3">
 					<article class="card h-100">
-						<img class="card-img-top" src="Photos/David%20Robertson.JPG" alt="David Robertson photo">
+						<img class="card-img-top team-photo" src="Photos/David%20Robertson.JPG" alt="David Robertson photo">
 						<div class="card-body">
 							<h3 class="h5 card-title">David Robertson</h3>
 							<p class="card-text mb-2"><strong>Bio:</strong><br>Hello, I'm David. I am a junior CS major from Houston, Texas. I enjoy martial arts, hiking, and snowboarding.</p>
 							<p class="card-text mb-2"><strong>Major responsibilities:</strong><br>Dishes pages, external links, API data processing.</p>
 							<p class="card-text mb-1"><strong>Commits:</strong> <span id="commits-david-robertson">0</span></p>
 							<p class="card-text mb-1"><strong>Issues:</strong> <span id="issues-david-robertson">0</span></p>
-							<p class="card-text mb-0"><strong>Unit tests:</strong> <span class="member-tests" data-tests="2">2</span></p>
+							<p class="card-text mb-0"><strong>Unit tests:</strong> <span id="tests-david-robertson">0</span></p>
 						</div>
 					</article>
 				</div>
@@ -217,15 +217,22 @@
 		</section>
 	</main>
 
-	<script>
+	<script type="module">
+		import {
+			aggregateCommitCountsByUsername,
+			aggregateIssueCountsByUsername,
+			aggregateUnitTestCountsByMember,
+			sumCounts
+		} from "./js/about_stats_logic.mjs";
+
 		const GITLAB_PROJECT_PATH = "amandaxle2024%2Fcs373-spring-2025-53380_10";
 		const GITLAB_API_BASE = `https://gitlab.com/api/v4/projects/${GITLAB_PROJECT_PATH}`;
 
 		const members = [
-			{ name: "Amanda Le", key: "amanda-le", username: "amandaxle2024" },
-			{ name: "Yisu Li", key: "yisu-li", username: "BallmanLI" },
-			{ name: "Manushri Malkapurapu", key: "manushri-malkapurapu", username: "manushribm" },
-			{ name: "David Robertson", key: "david-robertson", username: "davidrob" }
+			{ name: "Amanda Le", key: "amanda-le", username: "amandaxle2024", testFile: "tests/amanda_tests.mjs" },
+			{ name: "Yisu Li", key: "yisu-li", username: "BallmanLI", testFile: "tests/yisu_tests.mjs" },
+			{ name: "Manushri Malkapurapu", key: "manushri-malkapurapu", username: "manushribm", testFile: "tests/manushri_tests.mjs" },
+			{ name: "David Robertson", key: "david-robertson", username: "davidrob", testFile: "tests/david_tests.mjs" }
 		];
 
 		async function fetchAllPages(url) {
@@ -235,9 +242,12 @@
 			while (true) {
 				const response = await fetch(`${url}${url.includes("?") ? "&" : "?"}per_page=100&page=${page}`);
 				if (!response.ok) {
-					throw new Error(`GitLab request failed with status ${response.status}`);
+					break;
 				}
 				const items = await response.json();
+				if (!Array.isArray(items)) {
+					break;
+				}
 				allItems.push(...items);
 
 				const nextPage = response.headers.get("x-next-page");
@@ -257,58 +267,54 @@
 			}
 		}
 
-		function updateTestTotals() {
-			const testNodes = document.querySelectorAll(".member-tests");
-			const totalTests = Array.from(testNodes).reduce((sum, node) => {
-				const value = Number(node.getAttribute("data-tests") || "0");
-				return sum + value;
-			}, 0);
-			setText("total-tests", totalTests);
+		async function loadUnitTestStats() {
+			const memberSources = {};
+
+			await Promise.all(
+				members.map(async (member) => {
+					try {
+						const response = await fetch(member.testFile);
+						if (!response.ok) {
+							memberSources[member.key] = "";
+							return;
+						}
+						memberSources[member.key] = await response.text();
+					} catch (error) {
+						memberSources[member.key] = "";
+					}
+				})
+			);
+
+			const unitTestCounts = aggregateUnitTestCountsByMember(memberSources, members);
+			members.forEach((member) => {
+				setText(`tests-${member.key}`, unitTestCounts[member.key]);
+			});
+
+			setText("total-tests", sumCounts(unitTestCounts));
 		}
 
 		async function loadGitLabStats() {
-			try {
-				const [events, issues] = await Promise.all([
-					fetchAllPages(`${GITLAB_API_BASE}/events?action=pushed`),
-					fetchAllPages(`${GITLAB_API_BASE}/issues?state=all`)
-				]);
+			const [eventsResult, issuesResult] = await Promise.allSettled([
+				fetchAllPages(`${GITLAB_API_BASE}/events?action=pushed`),
+				fetchAllPages(`${GITLAB_API_BASE}/issues?state=all`)
+			]);
 
-				const commitCounts = Object.fromEntries(members.map((member) => [member.username.toLowerCase(), 0]));
-				const issueCounts = Object.fromEntries(members.map((member) => [member.username.toLowerCase(), 0]));
+			const events = eventsResult.status === "fulfilled" ? eventsResult.value : [];
+			const issues = issuesResult.status === "fulfilled" ? issuesResult.value : [];
 
-				events.forEach((eventItem) => {
-					const username = (eventItem?.author?.username || eventItem?.author_username || "").toLowerCase();
-					const commitCount = Number(eventItem?.push_data?.commit_count || 0);
-					if (username in commitCounts) {
-						commitCounts[username] += commitCount;
-					}
-				});
+			const commitCounts = aggregateCommitCountsByUsername(events, members);
+			const issueCounts = aggregateIssueCountsByUsername(issues, members);
 
-				issues.forEach((issue) => {
-					const username = (issue?.author?.username || "").toLowerCase();
-					if (username in issueCounts) {
-						issueCounts[username] += 1;
-					}
-				});
+			members.forEach((member) => {
+				setText(`commits-${member.key}`, commitCounts[member.key]);
+				setText(`issues-${member.key}`, issueCounts[member.key]);
+			});
 
-				members.forEach((member) => {
-					const username = member.username.toLowerCase();
-					setText(`commits-${member.key}`, commitCounts[username]);
-					setText(`issues-${member.key}`, issueCounts[username]);
-				});
-
-				const totalCommits = Object.values(commitCounts).reduce((sum, value) => sum + value, 0);
-				const totalIssues = Object.values(issueCounts).reduce((sum, value) => sum + value, 0);
-
-				setText("total-commits", totalCommits);
-				setText("total-issues", totalIssues);
-				updateTestTotals();
-			} catch (error) {
-				updateTestTotals();
-			}
+			setText("total-commits", sumCounts(commitCounts));
+			setText("total-issues", sumCounts(issueCounts));
 		}
 
-		loadGitLabStats();
+		await Promise.all([loadGitLabStats(), loadUnitTestStats()]);
 	</script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

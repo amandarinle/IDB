@@ -89,6 +89,15 @@ h1, h2, h3, h4 {
     border-top-right-radius: 12px;
 }
 
+.team-photo {
+    height: 280px;
+    object-position: top center;
+}
+
+.amanda-photo {
+    object-position: center 50%;
+}
+
 .card-title {
     font-size: 1.2 rem;
     font-weight: 600;
