@@ -2,6 +2,10 @@ export function normalizeUsername(value) {
   return String(value || "").trim().toLowerCase();
 }
 
+export function normalizeAuthorName(value) {
+  return String(value || "").trim().toLowerCase();
+}
+
 export function buildUsernameMap(members) {
   return Object.fromEntries(
     members.map((member) => [normalizeUsername(member.username), member.key])
@@ -22,6 +26,31 @@ export function aggregateCommitCountsByUsername(events, members) {
     }
     const commitCount = Number(eventItem?.push_data?.commit_count || 0);
     counts[key] += Number.isFinite(commitCount) ? commitCount : 0;
+  });
+
+  return counts;
+}
+
+export function aggregateCommitCountsByAuthor(commits, members) {
+  const authorToKey = {};
+  members.forEach((member) => {
+    const aliases = [member.name, ...(member.authorAliases || [])]
+      .map((name) => normalizeAuthorName(name))
+      .filter(Boolean);
+    aliases.forEach((alias) => {
+      authorToKey[alias] = member.key;
+    });
+  });
+
+  const counts = Object.fromEntries(members.map((member) => [member.key, 0]));
+
+  commits.forEach((commit) => {
+    const authorName = normalizeAuthorName(commit?.author_name);
+    const key = authorToKey[authorName];
+    if (!key) {
+      return;
+    }
+    counts[key] += 1;
   });
 
   return counts;
