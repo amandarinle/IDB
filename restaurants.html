@@ -9,145 +9,75 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="restaurants.html">Restaurants</a></li>
-          <li class="nav-item"><a class="nav-link" href="culture.html">Cultural Heritage</a></li>
-          <li class="nav-item"><a class="nav-link" href="dishes.html">Dishes</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-        </ul>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="restaurants.html">Restaurants</a></li>
+        <li class="nav-item"><a class="nav-link" href="culture.html">Cultural Heritage</a></li>
+        <li class="nav-item"><a class="nav-link" href="dishes.html">Dishes</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Restaurants</h1>
+
+  <div class="row">
+
+    <div class="col-md-4">
+      <div class="card">
+        <img src="Photos/restaurant1.png" class="card-img-top" alt="Quan Ba Ky">
+        <div class="card-body">
+          <h5 class="card-title">Quan Ba Ky</h5>
+          <p class="card-text"><strong>City:</strong> Houston, TX</p>
+          <p class="card-text"><strong>Cuisine:</strong> Vietnamese, Seafood</p>
+          <p class="card-text"><strong>Year Founded:</strong> 1985</p>
+          <p class="card-text"><strong>Heritage:</strong> Vietnamese, family-run</p>
+          <a href="restaurant1.html" class="btn btn-primary">Learn More</a>
+        </div>
       </div>
     </div>
-  </nav>
 
-  <main class="container py-5">
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-      <div>
-        <h1 class="mb-1">Restaurants</h1>
-        <p class="mb-0 text-muted" id="total-count"></p>
-      </div>
-
-      <div class="d-flex flex-wrap gap-2" style="min-width: 280px;">
-        <input type="text" id="searchInput" class="form-control" placeholder="Search restaurants or cuisine...">
-        <select id="filterCity" class="form-select">
-          <option value="">All Cities</option>
-        </select>
+    <div class="col-md-4">
+      <div class="card">
+        <img src="Photos/restaurant2.png" class="card-img-top" alt="Yenat Guada Ethiopian Cuisine">
+        <div class="card-body">
+          <h5 class="card-title">Yenat Guada Ethiopian Cuisine</h5>
+          <p class="card-text"><strong>City:</strong> Dallas, TX</p>
+          <p class="card-text"><strong>Cuisine:</strong> Ethiopian</p>
+          <p class="card-text"><strong>Year Founded:</strong> 2002</p>
+          <p class="card-text"><strong>Heritage:</strong> Ethiopian, authentic spices</p>
+          <a href="restaurant2.html" class="btn btn-primary">Learn More</a>
+        </div>
       </div>
     </div>
 
-    <div class="row" id="restaurant-cards"></div>
-  </main>
+    <div class="col-md-4">
+      <div class="card">
+        <img src="Photos/restaurant3.png" class="card-img-top" alt="Eldorado Cafe">
+        <div class="card-body">
+          <h5 class="card-title">Eldorado Cafe</h5>
+          <p class="card-text"><strong>City:</strong> Austin, TX</p>
+          <p class="card-text"><strong>Cuisine:</strong> Mexican, Tex-Mex</p>
+          <p class="card-text"><strong>Year Founded:</strong> 1978</p>
+          <p class="card-text"><strong>Heritage:</strong> Mexican-American fusion</p>
+          <a href="restaurant3.html" class="btn btn-primary">Learn More</a>
+        </div>
+      </div>
+    </div>
 
-  <script>
-    const allRestaurants = [
-      {
-        slug: "restaurant1.html",
-        name: "Quan Ba Ky",
-        city: "Houston",
-        state: "TX",
-        year_founded: 1985,
-        heritage: "Vietnamese, family-run",
-        cuisines: ["Vietnamese", "Seafood"],
-        rating: 4.6,
-        image_url: "images/restaurant1.png"
-      },
-      {
-        slug: "restaurant2.html",
-        name: "Yenat Guada Ethiopian Cuisine",
-        city: "Dallas",
-        state: "TX",
-        year_founded: 2002,
-        heritage: "Ethiopian, authentic spices",
-        cuisines: ["Ethiopian"],
-        rating: 4.7,
-        image_url: "images/restaurant2.png"
-      },
-      {
-        slug: "restaurant3.html",
-        name: "Eldorado Cafe",
-        city: "Austin",
-        state: "TX",
-        year_founded: 1978,
-        heritage: "Mexican-American fusion",
-        cuisines: ["Mexican", "Tex-Mex"],
-        rating: 4.5,
-        image_url: "images/restaurant3.png" 
-      }
-    ];
+  </div>
+</div>
 
-    function buildCityFilter() {
-      const cities = [...new Set(allRestaurants.map(r => r.city))].sort();
-      const citySelect = document.getElementById("filterCity");
-      cities.forEach(city => {
-        const opt = document.createElement("option");
-        opt.value = city;
-        opt.textContent = city;
-        citySelect.appendChild(opt);
-      });
-    }
-
-    function renderRestaurants(list) {
-      const container = document.getElementById("restaurant-cards");
-      container.innerHTML = "";
-      document.getElementById("total-count").textContent = `Total Restaurants: ${list.length}`;
-
-      list.forEach((r) => {
-        const card = document.createElement("div");
-        card.className = "col-md-6 col-lg-4 mb-4";
-        card.innerHTML = `
-          <article class="card h-100">
-            <img src="${r.image_url}" class="card-img-top" alt="${r.name}" style="height:200px;object-fit:cover;">
-            <div class="card-body d-flex flex-column">
-              <h2 class="h5 card-title">${r.name}</h2>
-              <p class="card-text mb-2"><strong>Cuisine:</strong> ${r.cuisines.join(", ")}</p>
-              <p class="card-text mb-2"><strong>City:</strong> ${r.city}, ${r.state}</p>
-              <p class="card-text mb-2"><strong>Year Founded:</strong> ${r.year_founded}</p>
-              <p class="card-text mb-3"><strong>Heritage:</strong> ${r.heritage}</p>
-              <p class="card-text mb-3"><strong>Rating:</strong> ${r.rating} ⭐</p>
-              <a href="${r.slug}" class="btn btn-primary mt-auto">View</a>
-            </div>
-          </article>
-        `;
-        container.appendChild(card);
-      });
-
-      if (list.length === 0) {
-        container.innerHTML = `<p class="text-muted">No restaurants match your filters.</p>`;
-      }
-    }
-
-    function applyFilters() {
-      const city = document.getElementById("filterCity").value;
-      const search = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      const filtered = allRestaurants.filter(r => {
-        const matchesCity = (city === "" || r.city === city);
-        const matchesSearch =
-          search === "" ||
-          r.name.toLowerCase().includes(search) ||
-          r.cuisines.join(" ").toLowerCase().includes(search) ||
-          (r.heritage || "").toLowerCase().includes(search);
-
-        return matchesCity && matchesSearch;
-      });
-
-      renderRestaurants(filtered);
-    }
-
-    document.getElementById("filterCity").addEventListener("change", applyFilters);
-    document.getElementById("searchInput").addEventListener("input", applyFilters);
-
-    buildCityFilter();
-    renderRestaurants(allRestaurants);
-  </script>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
