@@ -21,7 +21,14 @@ export function aggregateCommitCountsByUsername(events, members) {
       return;
     }
     const commitCount = Number(eventItem?.push_data?.commit_count || 0);
-    counts[key] += Number.isFinite(commitCount) ? commitCount : 0;
+    const commitTitle = String(eventItem?.push_data?.commit_title || "").trim();
+    const isMergeCommit = /^merge\b/i.test(commitTitle);
+    const normalizedCommitCount = Number.isFinite(commitCount) ? commitCount : 0;
+    const adjustedCommitCount = Math.max(
+      normalizedCommitCount - (isMergeCommit ? 1 : 0),
+      0
+    );
+    counts[key] += adjustedCommitCount;
   });
 
   return counts;
