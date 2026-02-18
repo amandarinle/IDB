@@ -1,1 +1,351 @@
-// about page
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>About | DiverseDishes</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+	<nav class="navbar navbar-expand-lg navbar-dark">
+		<div class="container">
+			<a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="mainNav">
+				<ul class="navbar-nav ms-auto">
+					<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+					<li class="nav-item"><a class="nav-link" href="restaurants.html">Restaurants</a></li>
+					<li class="nav-item"><a class="nav-link" href="culture.html">Cultural Heritage</a></li>
+					<li class="nav-item"><a class="nav-link" href="dishes.html">Dishes</a></li>
+					<li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<main class="container py-5">
+		<section class="mb-5">
+			<h1 class="mb-3">About DiverseDishes</h1>
+			<p class="mb-2">
+				DiverseDishes is an IMDB-style discovery platform that highlights minority-owned restaurants, cultural heritage stories, and signature dishes across Texas. Instead of browsing food only by ratings, users can explore how each place and dish connects to identity, migration, tradition, and community life.
+			</p>
+			<p class="mb-2">
+				Our goal is to promote civic engagement by making underrepresented food communities more visible and accessible. By sharing cultural background, historical context, and neighborhood impact, the site encourages users to support local businesses that preserve heritage and strengthen community connections.
+			</p>
+			<p class="mb-0">
+				DiverseDishes is designed for students, local residents, tourists, educators, and curious food lovers who want more than a menu. Whether users are researching culture, planning where to eat, or learning about Texas communities, the platform offers meaningful stories and practical discovery in one place.
+			</p>
+		</section>
+
+		<section class="mb-5">
+			<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+				<h2 class="mb-0">Team Members</h2>
+			</div>
+
+			<div id="members-row" class="row g-4">
+				<div class="col-md-6 col-lg-3">
+					<article class="card h-100">
+						<img class="card-img-top team-photo amanda-photo" src="Photos/Amenda%20Le.jpeg" alt="Amanda Le photo">
+						<div class="card-body d-flex flex-column">
+							<h3 class="h5 card-title">Amanda Le</h3>
+							<p class="card-text mb-2"><strong>Bio:</strong><br>Hi, I'm Amanda, and am from Houston TX. I'm a sophomore CS major, and in my free time I like to run and watch movies. </p>
+							<p class="card-text mb-1"><strong>Major responsibilities:</strong></p>
+							<ul class="mb-2 ps-3">
+								<li>Create the Cultural Heritage model and instance pages.</li>
+								<li>Create the Dishes model and instance pages.</li>
+								<li>Implement shared group-wide CSS styling.</li>
+							</ul>
+							<div class="mt-auto">
+								<p class="card-text mb-1"><strong>Commits:</strong> <span id="commits-amanda-le">0</span></p>
+								<p class="card-text mb-1"><strong>Issues:</strong> <span id="issues-amanda-le">0</span></p>
+								<p class="card-text mb-0"><strong>Unit Tests:</strong> <span id="tests-amanda-le">0</span></p>
+							</div>
+						</div>
+					</article>
+				</div>
+
+				<div class="col-md-6 col-lg-3">
+					<article class="card h-100">
+						<img class="card-img-top team-photo" src="Photos/Yisu%20Li.jpg" alt="Yisu Li photo">
+						<div class="card-body d-flex flex-column">
+							<h3 class="h5 card-title">Yisu Li</h3>
+							<p class="card-text mb-2"><strong>Bio:</strong><br>Hi! I'm Yisu Li, and I'm from China. I'm a junior majoring in Computer Science. In my spare time, I love playing table tennis and badminton.</p>
+							<p class="card-text mb-1"><strong>Major responsibilities:</strong></p>
+							<ul class="mb-2 ps-3">
+								<li>Build and maintain the About page.</li>
+								<li>Deploy and monitor the production website.</li>
+							</ul>
+							<div class="mt-auto">
+								<p class="card-text mb-1"><strong>Commits:</strong> <span id="commits-yisu-li">0</span></p>
+								<p class="card-text mb-1"><strong>Issues:</strong> <span id="issues-yisu-li">0</span></p>
+								<p class="card-text mb-0"><strong>Unit Tests:</strong> <span id="tests-yisu-li">0</span></p>
+							</div>
+						</div>
+					</article>
+				</div>
+
+				<div class="col-md-6 col-lg-3">
+					<article class="card h-100">
+						<img class="card-img-top team-photo" src="Photos/Manushri%20Malkapurapu.jpeg" alt="Manushri Malkapurapu photo">
+						<div class="card-body d-flex flex-column">
+							<h3 class="h5 card-title">Manushri Malkapurapu</h3>
+							<p class="card-text mb-2"><strong>Bio:</strong><br>Hi, I'm Manu from Dallas, TX. I'm a sophomore CSB and Finance major, and love working out, watching movies, and going to concerts!</p>
+							<p class="card-text mb-1"><strong>Major responsibilities:</strong></p>
+							<ul class="mb-2 ps-3">
+								<li>Create the Restaurant model page and instance pages.</li>
+							</ul>
+							<div class="mt-auto">
+								<p class="card-text mb-1"><strong>Commits:</strong> <span id="commits-manushri-malkapurapu">0</span></p>
+								<p class="card-text mb-1"><strong>Issues:</strong> <span id="issues-manushri-malkapurapu">0</span></p>
+								<p class="card-text mb-0"><strong>Unit Tests:</strong> <span id="tests-manushri-malkapurapu">0</span></p>
+							</div>
+						</div>
+					</article>
+				</div>
+
+				<div class="col-md-6 col-lg-3">
+					<article class="card h-100">
+						<img class="card-img-top team-photo" src="Photos/David%20Robertson.JPG" alt="David Robertson photo">
+						<div class="card-body d-flex flex-column">
+							<h3 class="h5 card-title">David Robertson</h3>
+							<p class="card-text mb-2"><strong>Bio:</strong><br>Hello, I'm David. I am a junior CS major from Houston, Texas. I enjoy martial arts, hiking, and snowboarding.</p>
+							<p class="card-text mb-1"><strong>Major responsibilities:</strong></p>
+							<ul class="mb-2 ps-3">
+								<li>Create the Splash page.</li>
+							</ul>
+							<div class="mt-auto">
+								<p class="card-text mb-1"><strong>Commits:</strong> <span id="commits-david-robertson">0</span></p>
+								<p class="card-text mb-1"><strong>Issues:</strong> <span id="issues-david-robertson">0</span></p>
+								<p class="card-text mb-0"><strong>Unit Tests:</strong> <span id="tests-david-robertson">0</span></p>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="mb-5">
+			<h2 class="mb-3">Project Stats</h2>
+			<div class="row g-3">
+				<div class="col-md-4">
+					<div class="card h-100">
+						<div class="card-body">
+							<h3 class="h6 text-uppercase">Total commits</h3>
+							<p class="display-6 mb-0" id="total-commits">0</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="card h-100">
+						<div class="card-body">
+							<h3 class="h6 text-uppercase">Total issues</h3>
+							<p class="display-6 mb-0" id="total-issues">0</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="card h-100">
+						<div class="card-body">
+							<h3 class="h6 text-uppercase">Total unit tests</h3>
+							<p class="display-6 mb-0" id="total-tests">0</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="mb-5">
+			<h2 class="mb-3">Data Sources and Scraping Methods</h2>
+			<div class="table-responsive">
+				<table class="table table-striped table-bordered align-middle bg-white">
+					<thead class="table-dark">
+						<tr>
+							<th>Source</th>
+							<th>Type</th>
+							<th>Link</th>
+							<th>How We Scraped</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Yelp API</td>
+							<td>REST API</td>
+							<td><a href="https://docs.developer.yelp.com/docs/places-intro" target="_blank" rel="noopener noreferrer">Yelp</a></td>
+							<td>Queried business search endpoints with cuisine and Texas city filters, then parsed JSON fields into restaurant attributes.</td>
+						</tr>
+						<tr>
+							<td>OpenTable API</td>
+							<td>REST API</td>
+							<td><a href="https://docs.opentable.com/" target="_blank" rel="noopener noreferrer">OpenTable</a></td>
+							<td>Requested restaurant listings by city and cuisine category, normalized response fields, and merged with our restaurant model.</td>
+						</tr>
+						<tr>
+							<td>TasteAtlas</td>
+							<td>HTML pages</td>
+							<td><a href="https://www.tasteatlas.com/" target="_blank" rel="noopener noreferrer">TasteAtlas</a></td>
+							<td>Collected dish and cultural context from page content and references, then structured key facts for the heritage and dishes models.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="mb-5">
+			<h2 class="mb-3">Tools and Usage</h2>
+			<div class="row g-3">
+				<div class="col-md-6">
+					<div class="card h-100">
+						<div class="card-body">
+							<h3 class="h5 card-title">Required Tools</h3>
+							<ul class="mb-0">
+								<li class="mb-3"><strong>GitLab Issues:</strong><br>Tracked customer stories, tasks, and bug tickets.</li>
+								<li class="mb-3"><strong>Postman:</strong><br>Designed and tested RESTful API endpoints and sample responses.</li>
+								<li class="mb-3"><strong>Discord:</strong><br>Coordinated team communication, sprint updates, and blockers.</li>
+								<li class="mb-3"><strong>Bootstrap 5:</strong><br>Built responsive layouts and reusable UI components.</li>
+								<li class="mb-3"><strong>AWS:</strong><br>Hosted and served the static website with HTTPS support.</li>
+								<li class="mb-3"><strong>Namecheap:</strong><br>Configured and managed a custom domain for a pretty URL.</li>
+								<li><strong>Grammarly:</strong><br>Drafted and polished the technical report.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="card h-100">
+						<div class="card-body">
+							<h3 class="h5 card-title">Other Tools</h3>
+							<ul class="mb-0">
+								<li class="mb-3"><strong>GitLab REST API:</strong><br>Dynamically fetched commits and issues for About page statistics.</li>
+								<li class="mb-3"><strong>Node.js Test Runner:</strong><br>Ran JavaScript unit tests and validated stats logic.</li>
+								<li class="mb-3"><strong>Python HTTP Server:</strong><br>Served local static pages for module loading and live front-end testing.</li>
+								<li class="mb-3"><strong>ChatGPT:</strong><br>Used for debugging help, conceptual clarification, code improvement, and evaluating alternative implementation approaches.</li>
+								<li class="mb-3"><strong>Google Maps:</strong><br>Embedded map locations for model instances.</li>
+								<li class="mb-3"><strong>YouTube:</strong><br>Embedded videos to provide visual storytelling.</li>
+								<li><strong>Messages:</strong><br>Used for quick coordination, updates, and day-to-day communication.</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<h2 class="mb-3">Project Links</h2>
+			<ul class="list-group">
+				<li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+					<span>GitLab Repository</span>
+					<a id="repo-link" href="https://gitlab.com/amandaxle2024/cs373-spring-2025-53380_10" target="_blank" rel="noopener noreferrer">https://gitlab.com/amandaxle2024/cs373-spring-2025-53380_10</a>
+				</li>
+				<li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+					<span>Postman API Collection</span>
+					<a href="https://diversedishes.postman.co" target="_blank" rel="noopener noreferrer">https://diversedishes.postman.co</a>
+				</li>
+			</ul>
+		</section>
+	</main>
+
+	<script type="module">
+		import {
+			aggregateCommitCountsByUsername,
+			aggregateIssueCountsByUsername,
+			aggregateUnitTestCountsByMember,
+			sumCounts
+		} from "./js/about_stats_logic.mjs";
+
+		const GITLAB_PROJECT_PATH = "amandaxle2024%2Fcs373-spring-2025-53380_10";
+		const GITLAB_API_BASE = `https://gitlab.com/api/v4/projects/${GITLAB_PROJECT_PATH}`;
+
+		const members = [
+			{ name: "Amanda Le", key: "amanda-le", username: "amandaxle2024", testFile: "tests/amanda_tests.mjs" },
+			{ name: "Yisu Li", key: "yisu-li", username: "BallmanLI", testFile: "tests/yisu_tests.mjs" },
+			{ name: "Manushri Malkapurapu", key: "manushri-malkapurapu", username: "manushribm", testFile: "tests/manushri_tests.mjs" },
+			{ name: "David Robertson", key: "david-robertson", username: "davidrob", testFile: "tests/david_tests.mjs" }
+		];
+
+		async function fetchAllPages(url) {
+			const allItems = [];
+			let page = 1;
+
+			while (true) {
+				const response = await fetch(`${url}${url.includes("?") ? "&" : "?"}per_page=100&page=${page}`);
+				if (!response.ok) {
+					break;
+				}
+				const items = await response.json();
+				if (!Array.isArray(items)) {
+					break;
+				}
+				allItems.push(...items);
+
+				const nextPage = response.headers.get("x-next-page");
+				if (!nextPage) {
+					break;
+				}
+				page = Number(nextPage);
+			}
+
+			return allItems;
+		}
+
+		function setText(id, value) {
+			const element = document.getElementById(id);
+			if (element) {
+				element.textContent = String(value);
+			}
+		}
+
+		async function loadUnitTestStats() {
+			const memberSources = {};
+
+			await Promise.all(
+				members.map(async (member) => {
+					try {
+						const response = await fetch(member.testFile);
+						if (!response.ok) {
+							memberSources[member.key] = "";
+							return;
+						}
+						memberSources[member.key] = await response.text();
+					} catch (error) {
+						memberSources[member.key] = "";
+					}
+				})
+			);
+
+			const unitTestCounts = aggregateUnitTestCountsByMember(memberSources, members);
+			members.forEach((member) => {
+				setText(`tests-${member.key}`, unitTestCounts[member.key]);
+			});
+
+			setText("total-tests", sumCounts(unitTestCounts));
+		}
+
+		async function loadGitLabStats() {
+			const [eventsResult, issuesResult] = await Promise.allSettled([
+				fetchAllPages(`${GITLAB_API_BASE}/events?action=pushed`),
+				fetchAllPages(`${GITLAB_API_BASE}/issues?state=all`)
+			]);
+
+			const events = eventsResult.status === "fulfilled" ? eventsResult.value : [];
+			const issues = issuesResult.status === "fulfilled" ? issuesResult.value : [];
+
+			const commitCounts = aggregateCommitCountsByUsername(events, members);
+			const issueCounts = aggregateIssueCountsByUsername(issues, members);
+
+			members.forEach((member) => {
+				setText(`commits-${member.key}`, commitCounts[member.key]);
+				setText(`issues-${member.key}`, issueCounts[member.key]);
+			});
+
+			setText("total-commits", sumCounts(commitCounts));
+			setText("total-issues", sumCounts(issueCounts));
+		}
+
+		await Promise.all([loadGitLabStats(), loadUnitTestStats()]);
+	</script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

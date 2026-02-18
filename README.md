@@ -13,7 +13,7 @@ DiverseDishes
 DiverseDishes is a cross-platform web application that highlights **minority-owned restaurants, chefs, and signature dishes** in Texas with a focus on **cultural education**. Users can explore restaurants, learn about chefs, and discover dishes while understanding their cultural heritage, historical context, and social impact. The app promotes civic engagement by giving visibility to underrepresented food cultures and minority-owned culinary businesses.  
 
 **URLs of at least three data sources that you will programmatically scrape (at least one must be a RESTful API) (be very sure about this):**  
-1. Yelp API (RESTful API): https://www.yelp.com/developers/documentation/v3 
+1. Yelp Places API (RESTful API): https://docs.developer.yelp.com/docs/places-intro
 2. OpenTable API (RESTful API): https://opentable.herokuapp.com/api 
 3. chef/food blogs and recipe sites (not RESTful): (for example) https://www.tasteatlas.com/
 
@@ -88,4 +88,41 @@ DiverseDishes is a cross-platform web application that highlights **minority-own
 1. What is the cultural and historical significance of dishes served at minority-owned restaurants in Texas?  
 2. Who are the chefs that are preserving and innovating their culinary heritage, and what are their stories?  
 3. How do restaurants contribute to cultural education and community engagement in their neighborhoods?  
+
+---
+
+## Unit Test Convention and Accurate Counting
+
+### Test folder structure
+
+- `tests/amanda_tests.mjs`
+- `tests/yisu_tests.mjs`
+- `tests/manushri_tests.mjs`
+- `tests/david_tests.mjs`
+- Shared counting logic: `js/about_stats_logic.mjs`
+
+### Rule for writing tests
+
+- Each team member writes tests only in their own test file.
+- Use Node test style with `test(...)` or `it(...)`.
+- Keep tests as executable unit tests (not plain comments).
+
+### How per-member unit tests are counted
+
+- `about.html` fetches each member's test file.
+- The counter scans source and counts lines containing `test(` or `it(` (comments ignored).
+- Count from each test file is shown on that member card.
+- Total unit tests = sum of all four member counts.
+
+### Run all tests locally
+
+```bash
+node --test tests/*_tests.mjs
+```
+
+### Why this is accurate for this project
+
+- Ownership is explicit by file.
+- Counting logic is deterministic and repeatable.
+- The same logic is validated by unit tests in all four member files.
 
