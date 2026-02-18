@@ -1,1 +1,117 @@
-// dish instance
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shiro Wat | DiverseDishes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="restaurants.html">Restaurants</a></li>
+                <li class="nav-item"><a class="nav-link" href="culture.html">Cultural Heritage</a></li>
+                <li class="nav-item"><a class="nav-link" href="dishes.html">Dishes</a></li>
+                <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE TITLE -->
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Shiro Wat</h1>
+
+    <!-- OPTIONAL DESCRIPTION -->
+    <p class="mb-4 text-center">
+        Shiro Wat is a traditional Ethiopian stew made primarily from powdered chickpeas or broad beans, seasoned with a rich blend of spices including berbere. It is a staple dish in Ethiopian cuisine, often served during festivals, family gatherings, and ceremonial occasions. Thick, flavorful, and hearty, Shiro Wat reflects the communal and ceremonial nature of Ethiopian meals, typically enjoyed with injera, the spongy sourdough flatbread used to scoop up the stew.
+    </p>
+
+    <!-- MEDIA GRID -->
+    <div class="row mb-5">
+
+        <!-- Dish Images + More Info -->
+        <div class="col-md-6 mb-3 d-flex flex-column">
+            <h5 class="mb-3">Traditional Presentation</h5>
+
+            <img src="Photos/shiro.jpg" class="media-embed mb-3" alt="Chilaquiles plated">
+            <img src="Photos/chickpeas.JPG" class="media-embed mb-3" alt="Preparing Chilaquiles">
+
+            <h5 class="mb-3">More Info</h5>
+            <iframe 
+                class="media-embed"
+                src="https://en.wikipedia.org/wiki/Shiro_(food)?embedded=true"
+                style="height: 500px; margin-bottom: 0;"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Cooking Video + Recipe-->
+        <div class="col-md-6 mb-3">
+            <h5>Cooking Video</h5>
+            <iframe 
+                class="media-embed" 
+                src="https://www.youtube.com/embed/jPnQQR1Aogc" 
+                style="height: 500px;"
+                title="Shiro Wat Cooking Video" 
+                allowfullscreen>
+            </iframe>
+
+            <img src="Photos/shirowat.jpg"
+                class="media-embed mb-3"
+                alt="Chilaquiles Ingredients">
+                    <div class="col-md-6 mb-3">
+
+            <h5>Recipe</h5>
+                <a href="https://urbanfarmie.com/shiro-wat/" class="btn btn-primary" target="_blank">View Online Recipe</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONNECTION CARDS -->
+    <h3 class="mb-3">Related Restaurants & Cultural Connections</h3>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="Photos/restaurant2.png" class="card-img-top" alt="Eldorado Cafe">
+                <div class="card-body">
+                    <h5 class="card-title">Yenat Guada Ethiopian Cuisine</h5>
+                    <p class="card-text"><strong>Cuisine:</strong> Ethiopian</p>
+                    <p class="card-text"><strong>City:</strong> Dallas, TX</p>
+                    <p class="card-text"><strong>Year Founded:</strong> 2002</p>
+                    <p class="card-text"><strong>Heritage:</strong> Ethiopian, authentic spices</p>
+                    <p class="card-text"><strong>Rating:</strong> 4.7 ⭐</p>
+                    <a href="restaurant2.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="Photos/Flag_of_Ethiopia.jpg" class="card-img-top" alt="Ethiopian Culture">
+                <div class="card-body">
+                    <h5 class="card-title">Ethiopian</h5>
+                    <p class="card-text"><strong>Region:</strong> East Africa</p>
+                    <p class="card-text"><strong>Texas Migration:</strong> 1980s–present</p>
+                    <p class="card-text"><strong>Primary Religion:</strong> Orthodox Christianity</p>
+                    <p class="card-text"><strong>Restaurants:</strong> 1</p>
+                    <a href="culture2.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,1 +1,117 @@
-// dish instance
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bun Bo Hue | DiverseDishes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="restaurants.html">Restaurants</a></li>
+                <li class="nav-item"><a class="nav-link" href="culture.html">Cultural Heritage</a></li>
+                <li class="nav-item"><a class="nav-link" href="dishes.html">Dishes</a></li>
+                <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE TITLE -->
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Bun Bo Hue</h1>
+
+    <!-- OPTIONAL DESCRIPTION -->
+    <p class="mb-4 text-center">
+        Bun Bo Hue is a flavorful Vietnamese noodle soup originating from the city of Huế. Known for its spicy, aromatic broth made with lemongrass, shrimp paste, and chili, it combines tender beef and pork with thick rice noodles, creating a hearty dish that is both fragrant and satisfying. Traditionally served with fresh herbs, lime, and chili, Bun Bo Hue exemplifies the balance of flavors and textures that define central Vietnamese cuisine.
+    </p>
+
+    <!-- MEDIA GRID -->
+    <div class="row mb-5">
+
+        <!-- Dish Images + More Info -->
+        <div class="col-md-6 mb-3 d-flex flex-column">
+            <h5 class="mb-3">Traditional Presentation</h5>
+
+            <img src="Photos/bunbohue.jpg" class="media-embed mb-3" alt="Chilaquiles plated">
+            <img src="Photos/makingbun.jpg" class="media-embed mb-3" alt="Preparing Chilaquiles">
+
+            <h5 class="mb-3">More Info</h5>
+            <iframe 
+                class="media-embed"
+                src="https://en.wikipedia.org/wiki/Bún_bò_Huế?embedded=true"
+                style="height: 500px; margin-bottom: 0;"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Cooking Video + Recipe-->
+        <div class="col-md-6 mb-3">
+            <h5>Cooking Video</h5>
+            <iframe 
+                class="media-embed" 
+                src="https://www.youtube.com/embed/GRDGAH4lObg" 
+                style="height: 500px;"
+                title="Bun Bo Hue Cooking Video" 
+                allowfullscreen>
+            </iframe>
+
+            <img src="Photos/bunbohue2.jpg"
+                class="media-embed mb-3"
+                alt="Bun Bo Hue Ingredients">
+                    <div class="col-md-6 mb-3">
+
+            <h5>Recipe</h5>
+                <a href="https://www.hungryhuy.com/bun-bo-hue-recipe/" class="btn btn-primary" target="_blank">View Online Recipe</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONNECTION CARDS -->
+    <h3 class="mb-3">Related Restaurants & Cultural Connections</h3>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="Photos/restaurant1.png" class="card-img-top" alt="Eldorado Cafe">
+                <div class="card-body">
+                    <h5 class="card-title">Quan Ba ky</h5>
+                    <p class="card-text"><strong>Cuisine:</strong> Vietnamese</p>
+                    <p class="card-text"><strong>City:</strong> Houston, TX</p>
+                    <p class="card-text"><strong>Year Founded:</strong> 1985</p>
+                    <p class="card-text"><strong>Heritage:</strong> Vietnamese, family runs</p>
+                    <p class="card-text"><strong>Rating:</strong> 4.6 ⭐</p>
+                    <a href="restaurant1.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="Photos/Flag_of_Vietnam.jpg" class="card-img-top" alt="Vietnamese Culture">
+                <div class="card-body">
+                    <h5 class="card-title">Vietnamese</h5>
+                    <p class="card-text"><strong>Region:</strong> Southeast Asia</p>
+                    <p class="card-text"><strong>Texas Migration:</strong> Post-1975</p>
+                    <p class="card-text"><strong>Primary Religion:</strong> Buddhism</p>
+                    <p class="card-text"><strong>Restaurants:</strong> 1</p>
+                    <a href="culture3.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

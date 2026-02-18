@@ -9,82 +9,96 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="restaurants.html">Restaurants</a></li>
-          <li class="nav-item"><a class="nav-link" href="culture.html">Cultural Heritage</a></li>
-          <li class="nav-item"><a class="nav-link" href="dishes.html">Dishes</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-        </ul>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="restaurants.html">Restaurants</a></li>
+        <li class="nav-item"><a class="nav-link" href="culture.html">Cultural Heritage</a></li>
+        <li class="nav-item"><a class="nav-link" href="dishes.html">Dishes</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h1 class="text-center mb-4">Yenat Guada Ethiopian Cuisine</h1>
+
+  <div class="row g-4">
+    <div class="col-md-5">
+      <div class="card">
+        <img src="menu_images/restaurant2_menu.png" class="card-img-top" alt="Menu of Yenat Guada Ethiopian Cuisine">
+        <div class="card-body">
+          <p class="card-text"><strong>Cuisine:</strong> Ethiopian</p>
+          <p class="card-text"><strong>City:</strong> Dallas, TX</p>
+          <p class="card-text"><strong>Address:</strong> 2222 Example Ave, Dallas, TX</p>
+          <p class="card-text"><strong>Rating:</strong> 4.7 ⭐</p>
+          <p class="card-text"><strong>Year Founded:</strong> 2002</p>
+          <p class="card-text"><strong>Heritage:</strong> Ethiopian, authentic spices</p>
+        </div>
       </div>
     </div>
-  </nav>
 
-  <main class="container py-5">
-    <div id="restaurant-details"></div>
-  </main>
-
-  <script>
-    const restaurant = {
-      name: "Yenat Guada Ethiopian Cuisine",
-      city: "Dallas",
-      state: "TX",
-      address1: "2222 Example Ave, Dallas, TX", 
-      rating: 4.7,
-      cuisines: ["Ethiopian"],
-      year_founded: 2002,
-      heritage: "Ethiopian, authentic spices",
-      menu_img: "menu_images/restaurant2_menu.png",
-      website_iframe: "http://yenatguada.com/"
-    };
-
-    const container = document.getElementById("restaurant-details");
-
-    container.innerHTML = `
-      <h1 class="mb-3">${restaurant.name}</h1>
-
-      <div class="row g-4">
-        <div class="col-lg-5">
-          <img src="${restaurant.menu_img}" class="img-fluid rounded mb-3" alt="Menu of ${restaurant.name}">
-          <div class="card">
-            <div class="card-body">
-              <p class="mb-2"><strong>Cuisine:</strong> ${restaurant.cuisines.join(", ")}</p>
-              <p class="mb-2"><strong>City:</strong> ${restaurant.city}, ${restaurant.state}</p>
-              <p class="mb-2"><strong>Address:</strong> ${restaurant.address1}</p>
-              <p class="mb-2"><strong>Rating:</strong> ${restaurant.rating} ⭐</p>
-              <p class="mb-2"><strong>Year Founded:</strong> ${restaurant.year_founded}</p>
-              <p class="mb-0"><strong>Heritage:</strong> ${restaurant.heritage}</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-7">
-          <h2 class="h4 mb-3">Restaurant Website</h2>
+    <div class="col-md-7">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Restaurant Website</h5>
           <iframe
-            src="${restaurant.website_iframe}"
+            src="http://yenatguada.com/"
             width="100%"
             height="420"
             style="border:0;"
-            title="${restaurant.name} Website">
+            title="Yenat Guada Website">
           </iframe>
-
-          <div class="mt-4 d-flex flex-wrap gap-2">
-            <a href="restaurants.html" class="btn btn-secondary">Back to Restaurants</a>
-            <a href="dishes.html" class="btn btn-primary">Go to Dishes Model</a>
-            <a href="culture.html" class="btn btn-primary">Go to Culture Model</a>
-          </div>
         </div>
       </div>
-    `;
-  </script>
+    </div>
+  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <h2 class="text-center mt-5 mb-4">Related Dish & Cultural Heritage</h2>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <img src="Photos/shiro.jpg" class="card-img-top" alt="Shiro Wat">
+        <div class="card-body">
+          <h5 class="card-title">Shiro Wat</h5>
+          <p class="card-text"><strong>Cuisine:</strong> Ethiopian</p>
+          <p class="card-text"><strong>Ingredients:</strong> Chickpeas, Onion, Garlic</p>
+          <p class="card-text"><strong>Type:</strong> Main</p>
+          <p class="card-text"><strong>Significance:</strong> Festive ceremonial dish</p>
+          <a href="dish2.html" class="btn btn-primary">Learn More</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <img src="Photos/Flag_of_Ethiopia.jpg" class="card-img-top" alt="Ethiopian Culture">
+        <div class="card-body">
+          <h5 class="card-title">Ethiopian</h5>
+          <p class="card-text"><strong>Region:</strong> East Africa</p>
+          <p class="card-text"><strong>Texas Migration:</strong> 1980s–present</p>
+          <p class="card-text"><strong>Primary Religion:</strong> Orthodox Christianity</p>
+          <p class="card-text"><strong>Restaurants:</strong> 1</p>
+          <a href="culture2.html" class="btn btn-primary">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 d-flex flex-wrap gap-2 justify-content-center">
+    <a href="restaurants.html" class="btn btn-secondary">Back to Restaurants</a>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

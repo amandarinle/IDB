@@ -126,3 +126,28 @@ node --test tests/*_tests.mjs
 - Counting logic is deterministic and repeatable.
 - The same logic is validated by unit tests in all four member files.
 
+---
+
+## CI/CD Auto Update and AWS Deploy (main branch)
+
+This project is configured so every push to `main` will:
+
+1. Run unit tests (`node --test tests/*_tests.mjs`)
+2. Deploy the latest site files to AWS S3
+3. Invalidate CloudFront cache (if distribution ID is provided)
+
+### Required GitLab CI/CD Variables
+
+Add these in GitLab: **Settings → CI/CD → Variables**
+
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `AWS_DEFAULT_REGION`
+- `S3_BUCKET_NAME`
+- `CLOUDFRONT_DISTRIBUTION_ID` (optional but recommended)
+
+### Result
+
+- Commits/issues stats continue updating dynamically from GitLab API on page load.
+- Unit test counts update automatically after each main deployment because latest `tests/*.mjs` files are synced to S3.
+
