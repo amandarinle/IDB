@@ -337,7 +337,7 @@
 
 		async function loadGitLabStats() {
 			const [commitsResult, issuesResult] = await Promise.allSettled([
-				fetchAllPages(`${GITLAB_API_BASE}/repository/commits?ref_name=main`),
+				fetchAllPages(`${GITLAB_API_BASE}/repository/commits`),
 				fetchAllPages(`${GITLAB_API_BASE}/issues?state=all`)
 			]);
 
