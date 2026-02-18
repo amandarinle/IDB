@@ -261,7 +261,7 @@
 
 	<script type="module">
 		import {
-			aggregateCommitCountsByAuthor,
+			aggregateCommitCountsByUsername,
 			aggregateIssueCountsByUsername,
 			aggregateUnitTestCountsByMember,
 			sumCounts
@@ -336,15 +336,15 @@
 		}
 
 		async function loadGitLabStats() {
-			const [commitsResult, issuesResult] = await Promise.allSettled([
-				fetchAllPages(`${GITLAB_API_BASE}/repository/commits?ref_name=develop`),
+			const [eventsResult, issuesResult] = await Promise.allSettled([
+				fetchAllPages(`${GITLAB_API_BASE}/events?action=pushed`),
 				fetchAllPages(`${GITLAB_API_BASE}/issues?state=all`)
 			]);
 
-			const commits = commitsResult.status === "fulfilled" ? commitsResult.value : [];
+			const events = eventsResult.status === "fulfilled" ? eventsResult.value : [];
 			const issues = issuesResult.status === "fulfilled" ? issuesResult.value : [];
 
-			const commitCounts = aggregateCommitCountsByAuthor(commits, members);
+			const commitCounts = aggregateCommitCountsByUsername(events, members);
 			const issueCounts = aggregateIssueCountsByUsername(issues, members);
 
 			members.forEach((member) => {
