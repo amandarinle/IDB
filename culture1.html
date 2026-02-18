@@ -1,1 +1,134 @@
-// chef instance
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mexican Culture | DiverseDishes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .media-embed {
+            width: 100%;
+            height: 300px;
+            border-radius: 0;
+            border: none;
+        }
+        .media-images img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+        @media (min-width: 768px) {
+            .media-images img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+	<div class="container">
+		<a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="mainNav">
+			<ul class="navbar-nav ms-auto">
+				<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+				<li class="nav-item"><a class="nav-link" href="restaurants.html">Restaurants</a></li>
+				<li class="nav-item"><a class="nav-link" href="culture.html">Cultural Heritage</a></li>
+				<li class="nav-item"><a class="nav-link" href="dishes.html">Dishes</a></li>
+				<li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Mexican Culture</h1>
+    <!-- Map -->
+    <div class="row g-0 mb-4 justify-content-center align-items-center">
+    <!-- Map Embed -->
+    <div class="col-md-6 col-auto text-center">
+        <h5 class="text-center">Region of Origin</h5>
+        <iframe 
+            src="https://www.google.com/maps?q=Mexico&output=embed" 
+            class="media-embed w-100" 
+            style="height:300px; border:1px solid #ccc;" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    </div>
+
+    <!-- ROW 2: Two Images Side by Side -->
+    <div class="row mb-4 media-images">
+        <div class="col-md-6 mb-3">
+            <img src="Photos/mexican-culture.jpg" alt="Mexican culture">
+        </div>
+        <div class="col-md-6 mb-3">
+            <img src="Photos/mexico-landmark.jpg" alt="Teotihuacán">
+        </div>
+    </div>
+
+    <!-- ROW 3: Two Wikipedia Embeds Side by Side -->
+    <div class="row mb-5">
+        <div class="col-md-6 mb-3">
+            <h5>Country Overview</h5>
+            <iframe 
+                src="https://en.wikipedia.org/wiki/Mexico?embedded=true"
+                class="media-embed"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h5>History in Texas</h5>
+            <iframe 
+                src="https://en.wikipedia.org/wiki/History_of_Mexican_Americans_in_Texas?embedded=true"
+                class="media-embed"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <!-- CONNECTION CARDS -->
+    <h3 class="mb-3">Related Restaurants & Dishes</h3>
+    <div class="row">
+
+        <!-- Example Restaurant Card -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="Photos/restaurant3.png" class="card-img-top" alt="Eldorado Cafe">
+                <div class="card-body">
+                    <h5 class="card-title">Eldorado Cafe</h5>
+                    <p class="card-text"><strong>Cuisine:</strong> Mexican, Tex-Mex</p>
+                    <p class="card-text"><strong>City:</strong> Austin, TX</p>
+                    <p class="card-text"><strong>Year Founded:</strong> 1978</p>
+                    <p class="card-text"><strong>Heritage:</strong> Mexican-American fusion</p>
+                    <p class="card-text"><strong>Rating:</strong> 4.5 ⭐</p>
+                    <a href="restaurant3.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <img src="Photos/chilaquiles.jpg" class="card-img-top" alt="Chilaquiles">
+                <div class="card-body">
+                    <h5 class="card-title">Chilaquiles</h5>
+                    <p class="card-text"><strong>Cuisine:</strong> Mexican</p>
+                    <p class="card-text"><strong>Ingredients:</strong> Tortilla, salsa, eggs</p>
+                    <p class="card-text"><strong>Type:</strong> Breakfast</p>
+                    <p class="card-text"><strong>Significance:</strong> Traditional comfort dish</p>
+                    <a href="dish1.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

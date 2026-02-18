@@ -1,1 +1,134 @@
-// chef instance
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vietnamese Culture | DiverseDishes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .media-embed {
+            width: 100%;
+            height: 300px;
+            border-radius: 0;
+            border: none;
+        }
+        .media-images img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+        @media (min-width: 768px) {
+            .media-images img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+	<div class="container">
+		<a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="mainNav">
+			<ul class="navbar-nav ms-auto">
+				<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+				<li class="nav-item"><a class="nav-link" href="restaurants.html">Restaurants</a></li>
+				<li class="nav-item"><a class="nav-link" href="culture.html">Cultural Heritage</a></li>
+				<li class="nav-item"><a class="nav-link" href="dishes.html">Dishes</a></li>
+				<li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Ethiopian Culture</h1>
+    <!-- Map -->
+    <div class="row g-0 mb-4 justify-content-center align-items-center">
+    <!-- Map Embed -->
+    <div class="col-md-6 col-auto text-center">
+        <h5 class="text-center">Region of Origin</h5>
+        <iframe 
+            src="https://www.google.com/maps?q=Vietnam&output=embed" 
+            class="media-embed w-100" 
+            style="height:300px; border:1px solid #ccc;" 
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    </div>
+
+    <!-- ROW 2: Two Images Side by Side -->
+    <div class="row mb-4 media-images">
+        <div class="col-md-6 mb-3">
+            <img src="Photos/rice-farmer.jpg" alt="Vietnamese landscape">
+        </div>
+        <div class="col-md-6 mb-3">
+            <img src="Photos/aodai.jpg" alt="Vietnamese culture">
+        </div>
+    </div>
+
+    <!-- ROW 3: Two Wikipedia Embeds Side by Side -->
+    <div class="row mb-5">
+        <div class="col-md-6 mb-3">
+            <h5>Country Overview</h5>
+            <iframe 
+                src="https://en.wikipedia.org/wiki/Vietnam?embedded=true"
+                class="media-embed"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h5>History in Texas</h5>
+            <iframe 
+                src="https://en.wikipedia.org/wiki/History_of_Vietnamese_Americans_in_Houston?embedded=true"
+                class="media-embed"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <!-- CONNECTION CARDS -->
+    <h3 class="mb-3">Related Restaurants & Dishes</h3>
+    <div class="row">
+
+        <!-- Example Restaurant Card -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="Photos/restaurant1.png" class="card-img-top" alt="Eldorado Cafe">
+                <div class="card-body">
+                    <h5 class="card-title">Quan Ba ky</h5>
+                    <p class="card-text"><strong>Cuisine:</strong> Vietnamese</p>
+                    <p class="card-text"><strong>City:</strong> Houston, TX</p>
+                    <p class="card-text"><strong>Year Founded:</strong> 1985</p>
+                    <p class="card-text"><strong>Heritage:</strong> Vietnamese, family runs</p>
+                    <p class="card-text"><strong>Rating:</strong> 4.6 ⭐</p>
+                    <a href="restaurant1.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <img src="Photos/bunbohue.jpg" class="card-img-top" alt="Bun Bo Hue">
+                <div class="card-body">
+                    <h5 class="card-title">Bun Bo Hue</h5>
+                    <p class="card-text"><strong>Cuisine:</strong> Vietnamese</p>
+                    <p class="card-text"><strong>Ingredients:</strong> Beef, noodles, lemongrass</p>
+                    <p class="card-text"><strong>Type:</strong> Main</p>
+                    <p class="card-text"><strong>Significance:</strong> Central Vietnamese specialty</p>
+                    <a href="dish3.html" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
