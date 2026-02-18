@@ -2,10 +2,6 @@ export function normalizeUsername(value) {
   return String(value || "").trim().toLowerCase();
 }
 
-export function normalizeAuthorName(value) {
-  return String(value || "").trim().toLowerCase();
-}
-
 export function buildUsernameMap(members) {
   return Object.fromEntries(
     members.map((member) => [normalizeUsername(member.username), member.key])
@@ -31,25 +27,41 @@ export function aggregateCommitCountsByUsername(events, members) {
   return counts;
 }
 
-export function aggregateCommitCountsByAuthor(commits, members) {
-  const authorToKey = {};
-  members.forEach((member) => {
-    const aliases = [member.name, ...(member.authorAliases || [])]
-      .map((name) => normalizeAuthorName(name))
-      .filter(Boolean);
-    aliases.forEach((alias) => {
-      authorToKey[alias] = member.key;
-    });
-  });
+function normalizeText(value) {
+  return String(value || "").trim().toLowerCase();
+}
 
+function isMergeCommit(commit) {
+  if (Array.isArray(commit?.parent_ids) && commit.parent_ids.length > 1) {
+    return true;
+  }
+
+  const title = normalizeText(commit?.title);
+  const message = normalizeText(commit?.message);
+  return title.startsWith("merge ") || message.startsWith("merge ");
+}
+
+export function aggregateCommitCountsByAuthor(commits, members) {
   const counts = Object.fromEntries(members.map((member) => [member.key, 0]));
 
+  const identityToKey = {};
+  members.forEach((member) => {
+    identityToKey[normalizeText(member.name)] = member.key;
+    identityToKey[normalizeText(member.username)] = member.key;
+  });
+
   commits.forEach((commit) => {
-    const authorName = normalizeAuthorName(commit?.author_name);
-    const key = authorToKey[authorName];
+    if (isMergeCommit(commit)) {
+      return;
+    }
+
+    const authorName = normalizeText(commit?.author_name);
+    const authorEmail = normalizeText(commit?.author_email);
+    const key = identityToKey[authorName] || identityToKey[authorEmail];
     if (!key) {
       return;
     }
+
     counts[key] += 1;
   });
 
