@@ -1,5 +1,32 @@
 # CS 373 Spring 2026 Group 53380_10
 
+### Names and EIDs
+Amanda Le(al58528), Yisu Li(yl46273), Manushri Malkapurapu(mm226296), Mark Robertson(mdr3953)
+
+### Git SHA
+7a247d7bb399cbe3be0959d6729a2bef34983139
+
+### Project Leader
+Amanda Le
+
+### Link to Website
+https://www.diversedishes.me/
+
+### Estimated completion time for each member
+Amanda Le: 10h
+Yisu Li:
+Manushri Malkapurapu:
+Mark Robertson:
+
+### Actual completion time for each member 
+Amanda Le: 7h
+Yisu Li:
+Manushri Malkapurapu:
+Mark Robertson:
+
+### Comments
+none
+
 **Canvas / Discord group number**  
 Group #: 53380_10  
 
