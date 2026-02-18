@@ -1,13 +1,29 @@
-image: python:3.13
-
 stages:
   - test
+  - deploy
 
-before_script:
-  - pip install --upgrade pip
-  - if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-
-test:
+test_unit_tests:
+  image: node:20
   stage: test
   script:
-    - echo "CI running"
+    - node --version
+    - node --test tests/*_tests.mjs
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+deploy_to_s3:
+  image:
+    name: amazon/aws-cli:latest
+    entrypoint: [""]
+  stage: deploy
+  needs:
+    - test_unit_tests
+  script:
+    - aws --version
+    - aws s3 sync . "s3://${S3_BUCKET_NAME}" --delete --exclude ".git/*" --exclude ".gitlab/*" --exclude "node_modules/*" --exclude "*.md"
+    - |
+      if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then
+        aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*"
+      fi
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
