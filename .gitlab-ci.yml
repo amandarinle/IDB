@@ -12,7 +12,7 @@ test_unit_tests:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
 deploy_to_s3:
-  image: amazon/aws-cli:2
+  image: amazon/aws-cli:latest
   stage: deploy
   needs:
     - test_unit_tests
