@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yenat Guada Ethiopian Cuisine | DiverseDishes</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -10,10 +9,11 @@
 </head>
 <body>
 
+<!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-dark">
   <div class="container">
     <a class="navbar-brand fw-bold" href="index.html">DiverseDishes</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="mainNav">
@@ -28,41 +28,46 @@
   </div>
 </nav>
 
+<!-- PAGE TITLE -->
 <div class="container mt-5">
   <h1 class="text-center mb-4">Yenat Guada Ethiopian Cuisine</h1>
 
-  <p class="mb-4 text-center">
+  <p class="text-center mb-4">
     Yenat Guada (“Mom’s Kitchen”) brings a family-rooted Ethiopian tradition to Dallas, with authentic flavors, warm hospitality, and options for special dietary needs.
   </p>
 
+  <!-- CONTENT GRID -->
   <div class="row mb-5">
-    <div class="col-md-6 mb-3 d-flex flex-column">
+
+    <!-- LEFT COLUMN (TEXT + MENU) -->
+    <div class="col-md-6 mb-3">
+
       <h5 class="mb-3">Welcome</h5>
-      <p class="mb-4">
+      <p>
         Yenat Guada is an authentic Ethiopian restaurant dedicated to warm hospitality, flavorful cuisine, and thoughtful service. We take pride in creating a welcoming atmosphere while also accommodating special dietary needs, including a wide variety of vegetarian options.
       </p>
 
       <h5 class="mb-3">Our Story</h5>
-      <p class="mb-3">
+      <p>
         The original Yenat Guada—meaning “Mom’s Kitchen”—first opened in the mid-1970s in Addis Ababa, Ethiopia. Growing up surrounded by a family-run restaurant and traditionally prepared Ethiopian dishes inspired a dream to carry that tradition abroad.
       </p>
-      <p class="mb-4">
+      <p>
         Today, that dream lives on in Texas. Our mission is to preserve the authentic flavors of Ethiopian cuisine and make every guest feel right at home.
       </p>
 
       <h5 class="mb-3">Meet Kassahun Kebede</h5>
-      <p class="mb-3">
+      <p>
         Kassahun Kebede grew up immersed in Ethiopian culinary tradition. As a child in the late 1970s, he was invited into the kitchen of the original Yenat Guada to taste dishes before they were served. That early trust helped shape his confidence and passion for food.
       </p>
-      <p class="mb-3">
+      <p>
         His mother owned the original restaurant in Addis Ababa, and her hospitality deeply influenced him. During his teenage years, Kassahun spent summers shopping for ingredients and observing the careful preparation of Ethiopian spices and staples—many of which require weeks or even months to prepare.
       </p>
-      <p class="mb-4">
+      <p>
         When opening Yenat Guada in Texas, Kassahun spent months sourcing equipment, securing licenses, writing a business plan, and personally designing the restaurant’s interior. The restaurant officially opened on April 2, 2016. Since then, he has dedicated himself to maintaining authentic flavors, high standards, and a welcoming environment.
       </p>
 
       <h5 class="mb-3">What We’re Known For</h5>
-      <ul class="mb-4">
+      <ul>
         <li><strong>Goden Tibs:</strong> Roasted beef ribs served sizzling on a hot skillet</li>
         <li><strong>Kitfo:</strong> Seasoned ground beef sautéed in Ethiopian spiced butter</li>
         <li><strong>Vegetarian dishes:</strong> Flavorful traditional combinations</li>
@@ -70,11 +75,15 @@
       </ul>
 
       <h5 class="mb-3">Menu</h5>
-      <img src="menu_images/restaurant2_menu.png" class="media-embed mb-3" alt="Menu of Yenat Guada Ethiopian Cuisine">
+      <img src="menu_images/restaurant2_menu.png"
+           class="media-embed mb-3"
+           alt="Menu of Yenat Guada Ethiopian Cuisine">
+
     </div>
 
+    <!-- RIGHT COLUMN (WEBSITE) -->
     <div class="col-md-6 mb-3">
-      <h5>Restaurant Website</h5>
+      <h5 class="mb-3">Restaurant Website</h5>
       <iframe
         class="media-embed"
         src="http://yenatguada.com/"
@@ -83,12 +92,16 @@
         allowfullscreen>
       </iframe>
     </div>
+
   </div>
 
+  <!-- RELATED SECTION -->
   <h3 class="mb-3">Related Restaurants & Cultural Connections</h3>
+
   <div class="row">
-    
-    <div class="col-md-4 mb-4">
+
+    <!-- Related Dish -->
+    <div class="col-md-6 mb-4">
       <div class="card">
         <img src="Photos/shiro.jpg" class="card-img-top" alt="Shiro Wat">
         <div class="card-body">
@@ -100,8 +113,10 @@
           <a href="dish2.html" class="btn btn-primary">Learn More</a>
         </div>
       </div>
+    </div>
 
-    <div class="col-md-4 mb-4">
+    <!-- Related Culture -->
+    <div class="col-md-6 mb-4">
       <div class="card">
         <img src="Photos/Flag_of_Ethiopia.jpg" class="card-img-top" alt="Ethiopian Culture">
         <div class="card-body">
@@ -112,12 +127,16 @@
           <p class="card-text"><strong>Restaurants:</strong> 1</p>
           <a href="culture2.html" class="btn btn-primary">Learn More</a>
         </div>
+      </div>
     </div>
+
   </div>
 
-  <div class="mt-2 mb-5 d-flex flex-wrap gap-2 justify-content-center">
+  <!-- BACK BUTTON -->
+  <div class="mt-2 mb-5 d-flex justify-content-center">
     <a href="restaurants.html" class="btn btn-secondary">Back to Restaurants</a>
   </div>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
