@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yenat Guada Ethiopian Cuisine | DiverseDishes</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -31,41 +31,66 @@
 <div class="container mt-5">
   <h1 class="text-center mb-4">Yenat Guada Ethiopian Cuisine</h1>
 
-  <div class="row g-4">
-    <div class="col-md-5">
-      <div class="card">
-        <img src="menu_images/restaurant2_menu.png" class="card-img-top" alt="Menu of Yenat Guada Ethiopian Cuisine">
-        <div class="card-body">
-          <p class="card-text"><strong>Cuisine:</strong> Ethiopian</p>
-          <p class="card-text"><strong>City:</strong> Dallas, TX</p>
-          <p class="card-text"><strong>Address:</strong> 2222 Example Ave, Dallas, TX</p>
-          <p class="card-text"><strong>Rating:</strong> 4.7 ⭐</p>
-          <p class="card-text"><strong>Year Founded:</strong> 2002</p>
-          <p class="card-text"><strong>Heritage:</strong> Ethiopian, authentic spices</p>
-        </div>
-      </div>
+  <p class="mb-4 text-center">
+    Yenat Guada (“Mom’s Kitchen”) brings a family-rooted Ethiopian tradition to Dallas, with authentic flavors, warm hospitality, and options for special dietary needs.
+  </p>
+
+  <div class="row mb-5">
+    <!-- Left column: text + menu -->
+    <div class="col-md-6 mb-3 d-flex flex-column">
+      <h5 class="mb-3">Welcome</h5>
+      <p class="mb-4">
+        Yenat Guada is an authentic Ethiopian restaurant dedicated to warm hospitality, flavorful cuisine, and thoughtful service. We take pride in creating a welcoming atmosphere while also accommodating special dietary needs, including a wide variety of vegetarian options.
+      </p>
+
+      <h5 class="mb-3">Our Story</h5>
+      <p class="mb-3">
+        The original Yenat Guada—meaning “Mom’s Kitchen”—first opened in the mid-1970s in Addis Ababa, Ethiopia. Growing up surrounded by a family-run restaurant and traditionally prepared Ethiopian dishes inspired a dream to carry that tradition abroad.
+      </p>
+      <p class="mb-4">
+        Today, that dream lives on in Texas. Our mission is to preserve the authentic flavors of Ethiopian cuisine and make every guest feel right at home.
+      </p>
+
+      <h5 class="mb-3">Meet Kassahun Kebede</h5>
+      <p class="mb-3">
+        Kassahun Kebede grew up immersed in Ethiopian culinary tradition. As a child in the late 1970s, he was invited into the kitchen of the original Yenat Guada to taste dishes before they were served. That early trust helped shape his confidence and passion for food.
+      </p>
+      <p class="mb-3">
+        His mother owned the original restaurant in Addis Ababa, and her hospitality deeply influenced him. During his teenage years, Kassahun spent summers shopping for ingredients and observing the careful preparation of Ethiopian spices and staples—many of which require weeks or even months to prepare.
+      </p>
+      <p class="mb-4">
+        When opening Yenat Guada in Texas, Kassahun spent months sourcing equipment, securing licenses, writing a business plan, and personally designing the restaurant’s interior. The restaurant officially opened on April 2, 2016. Since then, he has dedicated himself to maintaining authentic flavors, high standards, and a welcoming environment.
+      </p>
+
+      <h5 class="mb-3">What We’re Known For</h5>
+      <ul class="mb-4">
+        <li><strong>Goden Tibs:</strong> Roasted beef ribs served sizzling on a hot skillet</li>
+        <li><strong>Kitfo:</strong> Seasoned ground beef sautéed in Ethiopian spiced butter</li>
+        <li><strong>Vegetarian dishes:</strong> Flavorful traditional combinations</li>
+        <li><strong>Ethiopian-style house salad:</strong> A customer favorite</li>
+      </ul>
+
+      <h5 class="mb-3">Menu</h5>
+      <img src="menu_images/restaurant2_menu.png" class="media-embed mb-3" alt="Menu of Yenat Guada Ethiopian Cuisine">
     </div>
 
-    <div class="col-md-7">
-      <div class="card">
-        <div class="card-body">
-          <h5 class="card-title">Restaurant Website</h5>
-          <iframe
-            src="http://yenatguada.com/"
-            width="100%"
-            height="420"
-            style="border:0;"
-            title="Yenat Guada Website">
-          </iframe>
-        </div>
-      </div>
+    <!-- Right column: website -->
+    <div class="col-md-6 mb-3">
+      <h5>Restaurant Website</h5>
+      <iframe
+        class="media-embed"
+        src="http://yenatguada.com/"
+        style="height: 500px;"
+        title="Yenat Guada Website"
+        allowfullscreen>
+      </iframe>
     </div>
   </div>
 
-  <h2 class="text-center mt-5 mb-4">Related Dish & Cultural Heritage</h2>
-
+  <h3 class="mb-3">Related Restaurants & Cultural Connections</h3>
   <div class="row">
-    <div class="col-md-6">
+    
+    <div class="col-md-4 mb-4">
       <div class="card">
         <img src="Photos/shiro.jpg" class="card-img-top" alt="Shiro Wat">
         <div class="card-body">
@@ -79,7 +104,7 @@
       </div>
     </div>
 
-    <div class="col-md-6">
+    <div class="col-md-4 mb-4">
       <div class="card">
         <img src="Photos/Flag_of_Ethiopia.jpg" class="card-img-top" alt="Ethiopian Culture">
         <div class="card-body">
@@ -94,11 +119,11 @@
     </div>
   </div>
 
-  <div class="mt-4 d-flex flex-wrap gap-2 justify-content-center">
+  <div class="mt-2 mb-5 d-flex flex-wrap gap-2 justify-content-center">
     <a href="restaurants.html" class="btn btn-secondary">Back to Restaurants</a>
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
