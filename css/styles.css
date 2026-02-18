@@ -204,6 +204,46 @@ h1, h2, h3, h4 {
 }
 
 
+/* Navigation Cards */
+.nav-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-top: 5px solid #27374D;
+}
+
+.nav-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    border-top-color: #E84C3D;
+}
+
+.nav-card-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.nav-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #27374D;
+    margin-bottom: 10px;
+}
+
+.nav-card p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.nav-card .btn {
+    font-weight: 600;
+}
+
 /* Responsive Slideshow */
 @media (max-width: 768px) {
     .slideshow-slide {
