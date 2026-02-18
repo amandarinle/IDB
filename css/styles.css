@@ -130,4 +130,80 @@ h1, h2, h3, h4 {
     margin-bottom: 15px;
 }
 
+/* -----------------------------
+   SPLASH PAGE / SLIDESHOW SECTION
+----------------------------- */
+.slideshow-section {
+    margin-top: -1px;
+}
+
+.slideshow-slide {
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.slideshow-content {
+    text-align: center;
+    color: white;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.slideshow-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.slideshow-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
+}
+
+.carousel-indicators [data-bs-target] {
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+}
+
+.carousel-indicators .active {
+    background-color: white;
+}
+
+/* Responsive Hero */
+@media (max-width: 768px) {
+    .slideshow-slide {
+        height: 400px;
+    }
+
+    .slideshow-title {
+        font-size: 2rem;
+    }
+
+    .slideshow-subtitle {
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .nav-card {
+        margin-bottom: 20px;
+    }
+}
+
+
 

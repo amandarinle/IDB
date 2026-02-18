@@ -27,9 +27,55 @@
 		</div>
 	</nav>
 
+	<!-- Slideshow Section with Carousel -->
+	<section class="slideshow-section">
+		<div id="slideshowCarousel" class="carousel slide" data-bs-ride="carousel">
+			<div class="carousel-indicators">
+				<button type="button" data-bs-target="#slideshowCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+				<button type="button" data-bs-target="#slideshowCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+				<button type="button" data-bs-target="#slideshowCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+			</div>
+			<div class="carousel-inner">
+				<div class="carousel-item active">
+					<div class="slideshow-slide" style="background: linear-gradient(135deg, #E84C3D 0%, #C1121F 100%);">
+						<div class="slideshow-content">
+							<h1 class="slideshow-title">Discover Minority-Owned Restaurants</h1>
+							<p class="slideshow-subtitle">Explore authentic cuisines and cultural stories from Texas</p>
+							<a href="restaurants.html" class="btn btn-light btn-lg mt-3">Explore Restaurants</a>
+						</div>
+					</div>
+				</div>
+				<div class="carousel-item">
+					<div class="slideshow-slide" style="background: linear-gradient(135deg, #F4A460 0%, #D2691E 100%);">
+						<div class="slideshow-content">
+							<h1 class="slideshow-title">Celebrate Cultural Heritage</h1>
+							<p class="slideshow-subtitle">Learn the stories and traditions behind every dish</p>
+							<a href="culture.html" class="btn btn-light btn-lg mt-3">Discover Heritage</a>
+						</div>
+					</div>
+				</div>
+				<div class="carousel-item">
+					<div class="slideshow-slide" style="background: linear-gradient(135deg, #2E8B57 0%, #1F5630 100%);">
+						<div class="slideshow-content">
+							<h1 class="slideshow-title">Taste Signature Dishes</h1>
+							<p class="slideshow-subtitle">Find the most iconic dishes that define these cuisines</p>
+							<a href="dishes.html" class="btn btn-light btn-lg mt-3">View Dishes</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<button class="carousel-control-prev" type="button" data-bs-target="#slideshowCarousel" data-bs-slide="prev">
+				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Previous</span>
+			</button>
+			<button class="carousel-control-next" type="button" data-bs-target="#slideshowCarousel" data-bs-slide="next">
+				<span class="carousel-control-next-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Next</span>
+			</button>
+		</div>
+	</section>
+
 	<main class="container py-5">
-		<h1 class="mb-3">Welcome to DiverseDishes</h1>
-		<p class="mb-0">Explore minority-owned restaurants, cultural heritage, and signature dishes across Texas.</p>
 	</main>
 
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
