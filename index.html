@@ -27,9 +27,107 @@
 		</div>
 	</nav>
 
+	<!-- Slideshow Section with Carousel -->
+	<section class="slideshow-section">
+		<div id="slideshowCarousel" class="carousel slide" data-bs-ride="carousel">
+			<div class="carousel-indicators">
+				<button type="button" data-bs-target="#slideshowCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+				<button type="button" data-bs-target="#slideshowCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+				<button type="button" data-bs-target="#slideshowCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+			</div>
+			<div class="carousel-inner">
+				<div class="carousel-item active">
+					<div class="slideshow-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('../Photos/Sushi%20chef.png'); background-size: cover; background-position: center;">
+						<div class="slideshow-content">
+							<h1 class="slideshow-title">Discover Minority-Owned Restaurants</h1>
+							<p class="slideshow-subtitle">Explore authentic cuisines and cultural stories from Texas</p>
+							<a href="restaurants.html" class="btn btn-light btn-lg mt-3">Explore Restaurants</a>
+						</div>
+					</div>
+				</div>
+				<div class="carousel-item">
+					<div class="slideshow-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('../Photos/Ethiopian%20food.png'); background-size: cover; background-position: center;">
+						<div class="slideshow-content">
+							<h1 class="slideshow-title">Celebrate Cultural Heritage</h1>
+							<p class="slideshow-subtitle">Learn the stories and traditions behind every dish</p>
+							<a href="culture.html" class="btn btn-light btn-lg mt-3">Discover Heritage</a>
+						</div>
+					</div>
+				</div>
+				<div class="carousel-item">
+					<div class="slideshow-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('../Photos/Lomein.png'); background-size: cover; background-position: center;">
+						<div class="slideshow-content">
+							<h1 class="slideshow-title">Taste Signature Dishes</h1>
+							<p class="slideshow-subtitle">Find the most iconic dishes that define these cuisines</p>
+							<a href="dishes.html" class="btn btn-light btn-lg mt-3">View Dishes</a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<button class="carousel-control-prev" type="button" data-bs-target="#slideshowCarousel" data-bs-slide="prev">
+				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Previous</span>
+			</button>
+			<button class="carousel-control-next" type="button" data-bs-target="#slideshowCarousel" data-bs-slide="next">
+				<span class="carousel-control-next-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Next</span>
+			</button>
+		</div>
+	</section>
+
+	<!-- Introduction Section -->
 	<main class="container py-5">
-		<h1 class="mb-3">Welcome to DiverseDishes</h1>
-		<p class="mb-0">Explore minority-owned restaurants, cultural heritage, and signature dishes across Texas.</p>
+		<div class="row justify-content-center mb-5">
+			<div class="col-lg-8 text-center">
+				<h2 class="section-title mb-4">Welcome to DiverseDishes</h2>
+				<p class="lead text-muted">
+					DiverseDishes celebrates the vibrant food cultures of minority-owned restaurants across Texas. We're dedicated to promoting civic engagement by providing visibility to underrepresented culinary businesses and the chefs who make them special.
+				</p>
+				<p class="text-muted">
+					Whether you're looking to support local minority-owned businesses, learn about cultural heritage through food, or discover your next favorite dish, DiverseDishes is your guide to authentic experiences and meaningful connections.
+				</p>
+			</div>
+		</div>
+
+		<!-- Quick Navigation Cards -->
+		<section class="py-5">
+			<div class="text-center">
+				<h2 class="mb-5 section-title">Explore Our Content</h2>
+			</div>
+			<div class="row">
+				<div class="col-md-4 mb-4">
+					<div class="nav-card">
+						<div class="nav-card-icon">🏪</div>
+						<h3>Restaurants</h3>
+						<p>Discover minority-owned restaurants, their stories, and what makes them unique.</p>
+						<a href="restaurants.html" class="btn btn-primary btn-sm">Browse</a>
+					</div>
+				</div>
+				<div class="col-md-4 mb-4">
+					<div class="nav-card">
+						<div class="nav-card-icon">🎭</div>
+						<h3>Cultural Heritage</h3>
+						<p>Learn about the cultural roots, traditions, and historical significance of diverse cuisines.</p>
+						<a href="culture.html" class="btn btn-primary btn-sm">Learn</a>
+					</div>
+				</div>
+				<div class="col-md-4 mb-4">
+					<div class="nav-card">
+						<div class="nav-card-icon">🍽️</div>
+						<h3>Signature Dishes</h3>
+						<p>Explore the most iconic dishes that represent these amazing culinary traditions.</p>
+						<a href="dishes.html" class="btn btn-primary btn-sm">Discover</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Footer to about page -->
+		<section class="py-5 text-center">
+			<p class="text-muted mb-3">Meet our team and discover the data and tools behind our mission</p>
+			<a href="about.html" class="btn btn-primary btn-sm">About Us</a>
+		</section>
+
 	</main>
 
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
