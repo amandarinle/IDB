@@ -15,13 +15,13 @@ https://www.diversedishes.me/
 ### Estimated completion time for each member
 Amanda Le: 10h
 Yisu Li: 8h
-Manushri Malkapurapu:
+Manushri Malkapurapu: 8h
 Mark David Robertson: 8h
 
 ### Actual completion time for each member 
 Amanda Le: 7h
 Yisu Li: 12h
-Manushri Malkapurapu:
+Manushri Malkapurapu: 9h
 Mark David Robertson: 7h
 
 ### Comments
