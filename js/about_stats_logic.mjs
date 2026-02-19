@@ -2,6 +2,10 @@ export function normalizeUsername(value) {
   return String(value || "").trim().toLowerCase();
 }
 
+function normalizeText(value) {
+  return String(value || "").trim().toLowerCase();
+}
+
 export function buildUsernameMap(members) {
   return Object.fromEntries(
     members.map((member) => [normalizeUsername(member.username), member.key])
@@ -29,6 +33,58 @@ export function aggregateCommitCountsByUsername(events, members) {
       0
     );
     counts[key] += adjustedCommitCount;
+  });
+
+  return counts;
+}
+
+function isMergeCommit(commit) {
+  const title = normalizeText(commit?.title || commit?.message);
+  const parentCount = Array.isArray(commit?.parent_ids)
+    ? commit.parent_ids.length
+    : 0;
+  return parentCount > 1 || /^merge\b/.test(title);
+}
+
+function buildAuthorMap(members) {
+  const pairs = [];
+
+  members.forEach((member) => {
+    pairs.push([normalizeText(member.name), member.key]);
+    pairs.push([normalizeText(member.username), member.key]);
+
+    const aliases = Array.isArray(member.aliases) ? member.aliases : [];
+    aliases.forEach((alias) => {
+      pairs.push([normalizeText(alias), member.key]);
+    });
+  });
+
+  return Object.fromEntries(pairs.filter(([value]) => value.length > 0));
+}
+
+export function aggregateCommitCountsFromMain(commits, members) {
+  const authorToKey = buildAuthorMap(members);
+  const counts = Object.fromEntries(members.map((member) => [member.key, 0]));
+  const seenCommitIds = new Set();
+
+  commits.forEach((commit) => {
+    const commitId = String(commit?.id || "").trim();
+    if (!commitId || seenCommitIds.has(commitId)) {
+      return;
+    }
+    seenCommitIds.add(commitId);
+
+    if (isMergeCommit(commit)) {
+      return;
+    }
+
+    const authorName = normalizeText(commit?.author_name);
+    const authorKey = authorToKey[authorName];
+    if (!authorKey) {
+      return;
+    }
+
+    counts[authorKey] += 1;
   });
 
   return counts;

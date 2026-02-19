@@ -261,7 +261,7 @@
 
 	<script type="module">
 		import {
-			aggregateCommitCountsByUsername,
+			aggregateCommitCountsFromMain,
 			aggregateIssueCountsByUsername,
 			aggregateUnitTestCountsByMember,
 			sumCounts
@@ -271,10 +271,10 @@
 		const GITLAB_API_BASE = `https://gitlab.com/api/v4/projects/${GITLAB_PROJECT_PATH}`;
 
 		const members = [
-			{ name: "Amanda Le", key: "amanda-le", username: "amandaxle2024", testFile: "tests/amanda_tests.mjs" },
-			{ name: "Yisu Li", key: "yisu-li", username: "BallmanLI", testFile: "tests/yisu_tests.mjs" },
-			{ name: "Manushri Malkapurapu", key: "manushri-malkapurapu", username: "manushribm", testFile: "tests/manushri_tests.mjs" },
-			{ name: "David Robertson", key: "david-robertson", username: "davidrob", testFile: "tests/david_tests.mjs" }
+			{ name: "Amanda Le", key: "amanda-le", username: "amandaxle2024", aliases: ["amandarinle", "Amanda Le"], testFile: "tests/amanda_tests.mjs" },
+			{ name: "Yisu Li", key: "yisu-li", username: "BallmanLI", aliases: ["wscsnan", "YisuLI", "Yisu Li"], testFile: "tests/yisu_tests.mjs" },
+			{ name: "Manushri Malkapurapu", key: "manushri-malkapurapu", username: "manushribm", aliases: ["Manushri Malkapurapu"], testFile: "tests/manushri_tests.mjs" },
+			{ name: "David Robertson", key: "david-robertson", username: "davidrob", aliases: ["Mark Robertson", "David Robertson"], testFile: "tests/david_tests.mjs" }
 		];
 
 		async function fetchAllPages(url) {
@@ -336,15 +336,15 @@
 		}
 
 		async function loadGitLabStats() {
-			const [eventsResult, issuesResult] = await Promise.allSettled([
-				fetchAllPages(`${GITLAB_API_BASE}/events?action=pushed`),
+			const [commitsResult, issuesResult] = await Promise.allSettled([
+				fetchAllPages(`${GITLAB_API_BASE}/repository/commits?ref_name=main`),
 				fetchAllPages(`${GITLAB_API_BASE}/issues?state=all`)
 			]);
 
-			const events = eventsResult.status === "fulfilled" ? eventsResult.value : [];
+			const commits = commitsResult.status === "fulfilled" ? commitsResult.value : [];
 			const issues = issuesResult.status === "fulfilled" ? issuesResult.value : [];
 
-			const commitCounts = aggregateCommitCountsByUsername(events, members);
+			const commitCounts = aggregateCommitCountsFromMain(commits, members);
 			const issueCounts = aggregateIssueCountsByUsername(issues, members);
 
 			members.forEach((member) => {
