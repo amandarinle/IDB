@@ -178,3 +178,14 @@ Add these in GitLab: **Settings → CI/CD → Variables**
 - Commits/issues stats continue updating dynamically from GitLab API on page load.
 - Unit test counts update automatically after each main deployment because latest `tests/*.mjs` files are synced to S3.
 
+### Using Backend Docker Image
+1. Pull the Docker Image
+docker pull <your-dockerhub-username>/backend-app:latest
+
+2. Run the Backend Container
+docker run -p 5001:5000 <your-dockerhub-username>/backend-app:latest
+
+3. Check if its working by opening your browser and going to: http://localhost:5001/test
+- you should see {"status":"backend working"}
+- this is a placeholder route for testing, later the container will serve the actual API routes 
+
