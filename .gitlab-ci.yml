@@ -2,12 +2,22 @@ stages:
   - test
   - deploy
 
-test_unit_tests:
+test_frontend_unit_tests:
   image: node:20
   stage: test
   script:
     - node --version
     - node --test tests/*_tests.mjs
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+test_backend_pytest:
+  image: python:3.12
+  stage: test
+  script:
+    - python --version
+    - pip install -r backend/requirements.txt
+    - pytest backend/tests
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
@@ -17,7 +27,8 @@ deploy_to_s3:
     entrypoint: [""]
   stage: deploy
   needs:
-    - test_unit_tests
+    - test_frontend_unit_tests
+    - test_backend_pytest
   script:
     - aws --version
     - aws s3 sync . "s3://${S3_BUCKET_NAME}" --delete --exclude ".git/*" --exclude ".gitlab/*" --exclude "node_modules/*" --exclude "*.md"
