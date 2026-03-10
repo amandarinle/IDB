@@ -21,9 +21,16 @@ def get_restaurants():
     query = Restaurant.query.order_by(Restaurant.name.asc())
     pagination = query.paginate(page=page, per_page=per_page, error_out=False)
 
+    items = []
+    for item in pagination.items:
+        try:
+            items.append(serialize_restaurant_summary(item))
+        except Exception as e:
+            print(f"Error serializing restaurant {item.id}: {e}")
+
     return jsonify(
         paginated_payload(
-            [serialize_restaurant_summary(item) for item in pagination.items],
+            items,
             page,
             per_page,
             pagination.total,

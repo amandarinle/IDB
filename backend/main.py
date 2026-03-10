@@ -1,11 +1,14 @@
 from flask import Flask, jsonify
 from flask_cors import CORS
+from dotenv import load_dotenv
 
 from config import Config
 from extensions import db
 from models import Dish, Heritage, Restaurant
 from routes import dish_bp, heritage_bp, restaurants_bp
 from services.importer import seed_database
+
+load_dotenv()  # reads .env
 
 
 def create_app(test_config=None):
@@ -14,14 +17,22 @@ def create_app(test_config=None):
     if test_config:
         app.config.update(test_config)
 
+    # Enable CORS
     cors_origins = app.config.get("CORS_ORIGINS", "*")
-    CORS(app, resources={r"/api/*": {"origins": cors_origins}, r"/test": {"origins": cors_origins}})
+    CORS(
+        app,
+        resources={r"/api/*": {"origins": cors_origins}, r"/test": {"origins": cors_origins}},
+    )
 
+    # Initialize DB
     db.init_app(app)
+
+    # Register blueprints
     app.register_blueprint(restaurants_bp)
     app.register_blueprint(heritage_bp)
     app.register_blueprint(dish_bp)
 
+    # Test endpoint
     @app.route("/test", methods=["GET"])
     def test():
         return jsonify(
@@ -33,11 +44,13 @@ def create_app(test_config=None):
             }
         )
 
+    # CLI command to seed data
     @app.cli.command("seed-data")
     def seed_data_command():
         stats = bootstrap_database(force_seed=True)
         print(f"Seeded database: {stats}")
 
+    # Bootstrap DB and seed if needed
     def bootstrap_database(force_seed=False):
         with app.app_context():
             db.create_all()
@@ -57,11 +70,13 @@ def create_app(test_config=None):
 
     app.bootstrap_database = bootstrap_database
 
+    # Auto-seed on startup
     with app.app_context():
         bootstrap_database()
 
     return app
 
+
 if __name__ == "__main__":
     app = create_app()
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="0.0.0.0", port=5001)
