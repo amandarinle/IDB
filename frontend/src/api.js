@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = "http://127.0.0.1:5001/api";
 
 export async function fetchRestaurants() {
   const response = await fetch(`${API_BASE}/restaurants`);
@@ -10,22 +10,18 @@ export async function fetchRestaurantById(id) {
   return response.json();
 }
 
-export async function fetchCultures(page = 1, sort = "name", order = "asc") {
-  const response = await fetch(
-    `${API_BASE}/heritage?page=${page}&sort=${sort}&order=${order}`
-  );
+export async function fetchCultures() {
+  const response = await fetch(`${API_BASE}/heritages`);
   return response.json();
 }
 
 export async function fetchCultureById(id) {
-  const response = await fetch(`${API_BASE}/heritage/${id}`);
+  const response = await fetch(`${API_BASE}/heritages/${id}`);
   return response.json();
 }
 
-export async function fetchDishes(page = 1, sort = "name", order = "asc") {
-  const response = await fetch(
-    `${API_BASE}/dishes?page=${page}&sort=${sort}&order=${order}`
-  );
+export async function fetchDishes() {
+  const response = await fetch(`${API_BASE}/dishes`);
   return response.json();
 }
 

@@ -1,53 +1,48 @@
+import { useEffect, useState } from "react";
 import { Container, Row, Col, Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { fetchRestaurants } from "../api";
+
+const restaurantImages = {
+  "Quan Ba Ky": "/Photos/restaurant1.png",
+  "Yenat Guada Ethiopian Cuisine": "/Photos/restaurant2.png",
+  "Eldorado Cafe": "/Photos/restaurant3.png",
+};
 
 function RestaurantsPage() {
+  const [restaurants, setRestaurants] = useState([]);
+
+  useEffect(() => {
+    fetchRestaurants()
+      .then((data) => setRestaurants(data))
+      .catch((err) => console.error("Error fetching restaurants:", err));
+  }, []);
+
   return (
     <Container className="mt-5">
       <h1 className="text-center mb-4">Restaurants</h1>
+      <p className="text-center mb-4">Number of restaurants: {restaurants.length}</p>
 
       <Row>
-        <Col md={4}>
-          <Card>
-            <Card.Img variant="top" src="Photos/restaurant1.png" alt="Quan Ba Ky" />
-            <Card.Body>
-              <Card.Title>Quan Ba Ky</Card.Title>
-              <Card.Text><strong>City:</strong> Houston, TX</Card.Text>
-              <Card.Text><strong>Cuisine:</strong> Vietnamese, Seafood</Card.Text>
-              <Card.Text><strong>Year Founded:</strong> 1985</Card.Text>
-              <Card.Text><strong>Heritage:</strong> Vietnamese, family-run</Card.Text>
-              <Link to="/restaurants/1" className="btn btn-primary">Learn More</Link>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col md={4}>
-          <Card>
-            <Card.Img variant="top" src="Photos/restaurant2.png" alt="Yenat Guada Ethiopian Cuisine" />
-            <Card.Body>
-              <Card.Title>Yenat Guada Ethiopian Cuisine</Card.Title>
-              <Card.Text><strong>City:</strong> Dallas, TX</Card.Text>
-              <Card.Text><strong>Cuisine:</strong> Ethiopian</Card.Text>
-              <Card.Text><strong>Year Founded:</strong> 2002</Card.Text>
-              <Card.Text><strong>Heritage:</strong> Ethiopian, authentic spices</Card.Text>
-              <Link to="/restaurants/2" className="btn btn-primary">Learn More</Link>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col md={4}>
-          <Card>
-            <Card.Img variant="top" src="Photos/restaurant3.png" alt="Eldorado Cafe" />
-            <Card.Body>
-              <Card.Title>Eldorado Cafe</Card.Title>
-              <Card.Text><strong>City:</strong> Austin, TX</Card.Text>
-              <Card.Text><strong>Cuisine:</strong> Mexican, Tex-Mex</Card.Text>
-              <Card.Text><strong>Year Founded:</strong> 1978</Card.Text>
-              <Card.Text><strong>Heritage:</strong> Mexican-American fusion</Card.Text>
-              <Link to="/restaurants/3" className="btn btn-primary">Learn More</Link>
-            </Card.Body>
-          </Card>
-        </Col>
+        {restaurants.map((restaurant) => (
+          <Col xs={12} md={6} lg={4} className="mb-4" key={restaurant.id}>
+            <Card className="h-100">
+              <Card.Img
+                variant="top"
+                src={restaurantImages[restaurant.name] || "/Photos/restaurant1.png"}
+                alt={restaurant.name}
+              />
+              <Card.Body>
+                <Card.Title>{restaurant.name}</Card.Title>
+                <Card.Text><strong>City:</strong> {restaurant.city}</Card.Text>
+                <Card.Text><strong>Cuisine:</strong> {restaurant.cuisine_type}</Card.Text>
+                <Link to={`/restaurants/${restaurant.id}`} className="btn btn-primary">
+                  Learn More
+                </Link>
+              </Card.Body>
+            </Card>
+          </Col>
+        ))}
       </Row>
     </Container>
   );
