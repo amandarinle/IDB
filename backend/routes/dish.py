@@ -9,11 +9,11 @@ dummy_dishes = [
     {"id": 3, "name": "Pho", "cuisine_type": "Vietnamese", "ingredients": "Rice noodles, beef broth", "type": "Soup", "cultural_notes": "National dish of Vietnam"}
 ]
 
-@dish_bp.route("/dishes", methods=["GET"])
+@dish_bp.route("/api/dishes", methods=["GET"])
 def get_dishes():
     return jsonify(dummy_dishes)
 
-@dish_bp.route("/dishes/<int:id>", methods=["GET"])
+@dish_bp.route("/api/dishes/<int:id>", methods=["GET"])
 def get_dish(id):
     for d in dummy_dishes:
         if d["id"] == id:
