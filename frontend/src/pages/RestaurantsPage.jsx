@@ -14,7 +14,7 @@ function RestaurantsPage() {
 
   useEffect(() => {
     fetchRestaurants()
-      .then((data) => setRestaurants(data))
+      .then((data) => setRestaurants(data.items || []))
       .catch((err) => console.error("Error fetching restaurants:", err));
   }, []);
 
@@ -35,7 +35,7 @@ function RestaurantsPage() {
               <Card.Body>
                 <Card.Title>{restaurant.name}</Card.Title>
                 <Card.Text><strong>City:</strong> {restaurant.city}</Card.Text>
-                <Card.Text><strong>Cuisine:</strong> {restaurant.cuisine_type}</Card.Text>
+                <Card.Text><strong>Cuisine:</strong> {restaurant.cuisine_label}</Card.Text>
                 <Link to={`/restaurants/${restaurant.id}`} className="btn btn-primary">
                   Learn More
                 </Link>

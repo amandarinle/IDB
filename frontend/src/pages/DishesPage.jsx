@@ -14,7 +14,7 @@ function DishesPage() {
 
   useEffect(() => {
     fetchDishes()
-      .then((data) => setDishes(data))
+      .then((data) => setDishes(data.items || []))
       .catch((err) => console.error("Error fetching dishes:", err));
   }, []);
 
@@ -34,10 +34,10 @@ function DishesPage() {
               />
               <Card.Body>
                 <Card.Title>{dish.name}</Card.Title>
-                <Card.Text><strong>Cuisine:</strong> {dish.cuisine_type}</Card.Text>
-                <Card.Text><strong>Ingredients:</strong> {dish.ingredients}</Card.Text>
-                <Card.Text><strong>Type:</strong> {dish.type}</Card.Text>
-                <Card.Text><strong>Significance:</strong> {dish.cultural_notes}</Card.Text>
+                <Card.Text><strong>Cuisine:</strong> {dish.cuisine}</Card.Text>
+                <Card.Text><strong>Ingredients:</strong> {(dish.ingredients || []).join(", ")}</Card.Text>
+                <Card.Text><strong>Type:</strong> {dish.dish_type}</Card.Text>
+                <Card.Text><strong>Significance:</strong> {dish.significance}</Card.Text>
                 <Link to={`/dishes/${dish.id}`} className="btn btn-primary">
                   Learn More
                 </Link>

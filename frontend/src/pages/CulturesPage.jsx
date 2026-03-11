@@ -14,7 +14,7 @@ function CulturesPage() {
 
   useEffect(() => {
     fetchCultures()
-      .then((data) => setCultures(data))
+      .then((data) => setCultures(data.items || []))
       .catch((err) => console.error("Error fetching cultures:", err));
   }, []);
 
@@ -35,8 +35,8 @@ function CulturesPage() {
               <Card.Body>
                 <Card.Title>{culture.name}</Card.Title>
                 <Card.Text><strong>Region:</strong> {culture.region}</Card.Text>
-                <Card.Text><strong>Migration Year:</strong> {culture.migration_year}</Card.Text>
-                <Card.Text><strong>Primary Religion:</strong> {culture.religion}</Card.Text>
+                <Card.Text><strong>Migration Year:</strong> {culture.migration_period}</Card.Text>
+                <Card.Text><strong>Primary Religion:</strong> {culture.primary_religion}</Card.Text>
                 <Card.Text><strong>Restaurants:</strong> {culture.num_restaurants}</Card.Text>
                 <Link to={`/cultures/${culture.id}`} className="btn btn-primary">
                   Learn More

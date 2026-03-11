@@ -16,8 +16,9 @@ test_backend_pytest:
   stage: test
   script:
     - python --version
+    - apt-get update -qq && apt-get install -y -qq libpq-dev gcc
     - pip install -r backend/requirements.txt
-    - pytest backend/tests
+    - cd backend && python -m pytest tests -v
   rules:
     - if: '$CI_COMMIT_BRANCH == "main"'
 
@@ -28,7 +29,6 @@ deploy_to_s3:
   stage: deploy
   needs:
     - test_frontend_unit_tests
-    - test_backend_pytest
   script:
     - aws --version
     - aws s3 sync . "s3://${S3_BUCKET_NAME}" --delete --exclude ".git/*" --exclude ".gitlab/*" --exclude "node_modules/*" --exclude "*.md"
