@@ -14,7 +14,7 @@ const restaurants = {
     website: "https://quan-ba-ky-crawfish-vietnamese-restaurant.weeblyte.com/",
     relatedDish: {
       title: "Bun Bo Hue",
-      image: "Photos/bunbohue.jpg",
+      image: "../public/Photos/bunbohue.jpg",
       to: "/dishes/3",
       cuisine: "Vietnamese",
       ingredients: "Beef, noodles, lemongrass",
@@ -23,7 +23,7 @@ const restaurants = {
     },
     relatedCulture: {
       title: "Vietnamese",
-      image: "Photos/Flag_of_Vietnam.jpg",
+      image: "../public/Photos/Flag_of_Vietnam.jpg",
       to: "/cultures/3",
       region: "Southeast Asia",
       migration: "Post-1975",
@@ -48,11 +48,11 @@ const restaurants = {
         text: "Kassahun Kebede grew up immersed in Ethiopian culinary tradition and later opened Yenat Guada in Texas."
       }
     ],
-    menuImage: "menu_images/restaurant2_menu.png",
+    menuImage: "../public/menu_images/restaurant2_menu.png",
     website: "https://yenatguada.com/",
     relatedDish: {
       title: "Shiro Wat",
-      image: "Photos/shiro.jpg",
+      image: "../public/Photos/shiro.jpg",
       to: "/dishes/2",
       cuisine: "Ethiopian",
       ingredients: "Chickpeas, Onion, Garlic",
@@ -61,7 +61,7 @@ const restaurants = {
     },
     relatedCulture: {
       title: "Ethiopian",
-      image: "Photos/Flag_of_Ethiopia.jpg",
+      image: "../public/Photos/Flag_of_Ethiopia.jpg",
       to: "/cultures/2",
       region: "East Africa",
       migration: "1980s–present",
@@ -86,7 +86,7 @@ const restaurants = {
     website: "https://www.eldoradocafeatx.com/",
     relatedDish: {
       title: "Chilaquiles",
-      image: "Photos/chilaquiles.jpg",
+      image: "../public/Photos/chilaquiles.jpg",
       to: "/dishes/1",
       cuisine: "Mexican",
       ingredients: "Tortilla, salsa, eggs",
@@ -95,7 +95,7 @@ const restaurants = {
     },
     relatedCulture: {
       title: "Mexican",
-      image: "Photos/Flag_of_Mexico.jpg",
+      image: "../public/Photos/Flag_of_Mexico.jpg",
       to: "/cultures/1",
       region: "Mexico",
       migration: "1900s–present",

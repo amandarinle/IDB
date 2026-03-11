@@ -10,12 +10,12 @@ const cultures = {
       "Mexican culture is a vibrant blend of Indigenous traditions and Spanish influences, shaped by centuries of history and rich regional diversity. Family, community, and celebrations play central roles in daily life, with festivals like Día de los Muertos and Cinco de Mayo highlighting the country’s unique traditions.",
       "Religion has a strong influence on Mexican culture, with Catholicism deeply intertwined with local customs, festivals, and architecture. Traditional cuisine is a cornerstone of culture, with dishes like tacos, tamales, mole, and chiles en nogada representing regional flavors and culinary history."
     ],
-    images: ["/Photos/mexican-culture.jpg", "/Photos/mexico-landmark.jpg"],
+    images: ["../public/Photos/mexican-culture.jpg", "../public/Photos/mexico-landmark.jpg"],
     wiki1: "https://en.wikipedia.org/wiki/Mexico?embedded=true",
     wiki2: "https://en.wikipedia.org/wiki/History_of_Mexican_Americans_in_Texas?embedded=true",
     restaurant: {
       title: "Eldorado Cafe",
-      image: "/Photos/restaurant3.png",
+      image: "../public/Photos/restaurant3.png",
       city: "Austin, TX",
       cuisine: "Mexican, Tex-Mex",
       year: "1978",
@@ -24,7 +24,7 @@ const cultures = {
     },
     dish: {
       title: "Chilaquiles",
-      image: "/Photos/chilaquiles.jpg",
+      image: "../public/Photos/chilaquiles.jpg",
       cuisine: "Mexican",
       ingredients: "Tortilla, salsa, eggs",
       type: "Breakfast",
@@ -40,12 +40,12 @@ const cultures = {
       "Ethiopian culture is one of the oldest and most distinctive in the world, shaped by thousands of years of history, diverse ethnic groups, and deep-rooted traditions. Unlike many African nations, Ethiopia was never fully colonized, which has allowed it to preserve its unique languages, customs, and national identity.",
       "Religion plays a central role in Ethiopian life, particularly Ethiopian Orthodox Christianity and Islam, which have influenced art, architecture, music, and daily practices. Historic landmarks such as the rock-hewn churches of Lalibela reflect the country’s spiritual and architectural heritage."
     ],
-    images: ["/Photos/mountains.jpg", "/Photos/ethiopia-culture.jpg"],
+    images: ["../public/Photos/mountains.jpg", "../public/Photos/ethiopia-culture.jpg"],
     wiki1: "https://en.wikipedia.org/wiki/Ethiopia?embedded=true",
     wiki2: "https://en.wikipedia.org/wiki/Ethiopian_Americans?embedded=true",
     restaurant: {
       title: "Yenat Guada Ethiopian Cuisine",
-      image: "/Photos/restaurant2.png",
+      image: "../public/Photos/restaurant2.png",
       city: "Dallas, TX",
       cuisine: "Ethiopian",
       year: "2002",
@@ -54,7 +54,7 @@ const cultures = {
     },
     dish: {
       title: "Shiro Wat",
-      image: "/Photos/shiro.jpg",
+      image: "../public/Photos/shiro.jpg",
       cuisine: "Ethiopian",
       ingredients: "Chickpeas, Onion, Garlic",
       type: "Main",
@@ -75,7 +75,7 @@ const cultures = {
     wiki2: "https://en.wikipedia.org/wiki/History_of_Vietnamese_Americans_in_Houston?embedded=true",
     restaurant: {
       title: "Quan Ba Ky",
-      image: "/Photos/restaurant1.png",
+      image: "../public/Photos/restaurant1.png",
       city: "Houston, TX",
       cuisine: "Vietnamese, Seafood",
       year: "1985",
@@ -84,7 +84,7 @@ const cultures = {
     },
     dish: {
       title: "Bun Bo Hue",
-      image: "/Photos/bunbohue.jpg",
+      image: "../public/Photos/bunbohue.jpg",
       cuisine: "Vietnamese",
       ingredients: "Beef, noodles, lemongrass",
       type: "Main",

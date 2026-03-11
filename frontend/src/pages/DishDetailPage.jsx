@@ -6,13 +6,13 @@ const dishes = {
     name: "Chilaquiles",
     description:
       "Chilaquiles are a traditional Mexican breakfast dish made from lightly fried corn tortillas simmered in salsa and topped with cheese, cream, and sometimes eggs or shredded chicken.",
-    images: ["/Photos/chilaquiles.jpg", "/Photos/chilaquiles2.jpg", "/Photos/chilaquiles3.jpg"],
+    images: ["../public/Photos/chilaquiles.jpg", "../public/Photos/chilaquiles2.jpg", "../public/Photos/chilaquiles3.jpg"],
     wiki: "https://en.wikipedia.org/wiki/Chilaquiles?embedded=true",
     video: "https://www.youtube.com/embed/MpOBf4K_2KA",
     recipe: "https://www.allrecipes.com/recipe/45729/chilaquiles-ii/",
     restaurant: {
       title: "Eldorado Cafe",
-      image: "/Photos/restaurant3.png",
+      image: "../public/Photos/restaurant3.png",
       city: "Austin, TX",
       cuisine: "Mexican, Tex-Mex",
       year: "1978",
@@ -21,7 +21,7 @@ const dishes = {
     },
     culture: {
       title: "Mexican",
-      image: "/Photos/Flag_of_Mexico.jpg",
+      image: "../public/Photos/Flag_of_Mexico.jpg",
       region: "Mexico",
       migration: "1900s–present",
       religion: "Catholicism",
@@ -33,13 +33,13 @@ const dishes = {
     name: "Shiro Wat",
     description:
       "Shiro Wat is a traditional Ethiopian stew made primarily from powdered chickpeas or broad beans, seasoned with a rich blend of spices including berbere.",
-    images: ["/Photos/shiro.jpg", "/Photos/chickpeas.JPG", "/Photos/shirowat.jpg"],
+    images: ["../public/Photos/shiro.jpg", "../public/Photos/chickpeas.JPG", "../public/Photos/shirowat.jpg"],
     wiki: "https://en.wikipedia.org/wiki/Shiro_(food)?embedded=true",
     video: "https://www.youtube.com/embed/jPnQQR1Aogc",
     recipe: "https://urbanfarmie.com/shiro-wat/",
     restaurant: {
       title: "Yenat Guada Ethiopian Cuisine",
-      image: "/Photos/restaurant2.png",
+      image: "../public/Photos/restaurant2.png",
       city: "Dallas, TX",
       cuisine: "Ethiopian",
       year: "2002",
@@ -48,7 +48,7 @@ const dishes = {
     },
     culture: {
       title: "Ethiopian",
-      image: "/Photos/Flag_of_Ethiopia.jpg",
+      image: "../public/Photos/Flag_of_Ethiopia.jpg",
       region: "East Africa",
       migration: "1980s–present",
       religion: "Orthodox Christianity",
@@ -60,13 +60,13 @@ const dishes = {
     name: "Bun Bo Hue",
     description:
       "Bun Bo Hue is a flavorful Vietnamese noodle soup originating from the city of Huế. Known for its spicy, aromatic broth made with lemongrass, shrimp paste, and chili, it combines tender beef and pork with thick rice noodles.",
-    images: ["/Photos/bunbohue.jpg", "/Photos/makingbun.jpg", "/Photos/bunbohue2.jpg"],
+    images: ["../public/Photos/bunbohue.jpg", "../public/Photos/makingbun.jpg", "../public/Photos/bunbohue2.jpg"],
     wiki: "https://en.wikipedia.org/wiki/Bún_bò_Huế?embedded=true",
     video: "https://www.youtube.com/embed/GRDGAH4lObg",
     recipe: "https://www.hungryhuy.com/bun-bo-hue-recipe/",
     restaurant: {
       title: "Quan Ba Ky",
-      image: "/Photos/restaurant1.png",
+      image: "../public/Photos/restaurant1.png",
       city: "Houston, TX",
       cuisine: "Vietnamese, Seafood",
       year: "1985",
@@ -75,7 +75,7 @@ const dishes = {
     },
     culture: {
       title: "Vietnamese",
-      image: "/Photos/Flag_of_Vietnam.jpg",
+      image: "../public/Photos/Flag_of_Vietnam.jpg",
       region: "Southeast Asia",
       migration: "Post-1975",
       religion: "Buddhism",
