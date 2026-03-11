@@ -4,7 +4,7 @@ import { Container, Row, Col, Card } from "react-bootstrap";
 const restaurants = {
   "1": {
     name: "Quan Ba Ky",
-    menuImage: "menu_images/restaurant1_menu.png",
+    menuImage: "../public/menu_images/restaurant1_menu.png",
     cuisine: "Vietnamese, Seafood",
     city: "Houston, TX",
     address: "1111 Example St, Houston, TX",
@@ -82,7 +82,7 @@ const restaurants = {
         text: "Chef Joel Fried developed his culinary vision through work in Austin and beyond."
       }
     ],
-    menuImage: "menu_images/restaurant3_menu.png",
+    menuImage: "../public/menu_images/restaurant3_menu.png",
     website: "https://www.eldoradocafeatx.com/",
     relatedDish: {
       title: "Chilaquiles",
