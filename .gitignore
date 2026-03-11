@@ -23,6 +23,3 @@ instance/
 .cache/
 .coverage
 htmlcov/
-
-# Secrets
-config.py
