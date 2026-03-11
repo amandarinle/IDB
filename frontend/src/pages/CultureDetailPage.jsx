@@ -202,11 +202,15 @@ function CultureDetailPage() {
                   className="img-fluid mb-3"
                 />
               )}
+
               {countryData && (
                 <>
+                  <p><strong>Official Name:</strong> {countryData.name?.official}</p>
                   <p><strong>Capital:</strong> {countryData.capital?.[0]}</p>
                   <p><strong>Population:</strong> {countryData.population?.toLocaleString()}</p>
                   <p><strong>Area:</strong> {countryData.area?.toLocaleString()} km²</p>
+                  <p><strong>Region:</strong> {countryData.region}</p>
+                  <p><strong>Subregion:</strong> {countryData.subregion}</p>
                 </>
               )}
             </Col>
@@ -214,6 +218,14 @@ function CultureDetailPage() {
             <Col md={6} className="mb-3">
               <h5>Wikipedia Summary</h5>
               <p>{wikiSummary?.extract || "No summary available."}</p>
+
+              {wikiSummary?.thumbnail?.source && (
+                <img
+                  src={wikiSummary.thumbnail.source}
+                  alt={culture.countryQuery}
+                  className="img-fluid mt-3"
+                />
+              )}
             </Col>
           </Row>
         </section>
@@ -249,6 +261,10 @@ function CultureDetailPage() {
           </Card>
         </Col>
       </Row>
+
+      <div className="mt-4 d-flex justify-content-center">
+        <Link to="/cultures" className="btn btn-secondary">Back to Cultural Heritage</Link>
+      </div>
     </Container>
   );
 }
