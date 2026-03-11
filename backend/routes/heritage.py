@@ -9,11 +9,11 @@ dummy_cultures = [
     {"id": 3, "name": "Vietnamese", "region": "Vietnam", "religion": "Buddhism", "migration_year": 1975, "num_restaurants": 25}
 ]
 
-@heritage_bp.route("/heritage", methods=["GET"])
+@heritage_bp.route("/api/heritages", methods=["GET"])
 def get_cultures():
     return jsonify(dummy_cultures)
 
-@heritage_bp.route("/heritage/<int:id>", methods=["GET"])
+@heritage_bp.route("/api/heritages/<int:id>", methods=["GET"])
 def get_culture(id):
     for c in dummy_cultures:
         if c["id"] == id:
