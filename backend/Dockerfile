@@ -1,20 +1,15 @@
-# Use official Python 3.13 slim image
-FROM python:3.13-slim
+# Use a stable Python image with broad dependency support.
+FROM python:3.12-slim
 
-# Set working directory inside the container
 WORKDIR /app
 
-# Copy only requirements first for caching
 COPY requirements.txt .
-
-# Install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the rest of the backend code
 COPY . .
 
-# Expose the Flask port
-EXPOSE 5001
+ENV PYTHONUNBUFFERED=1
 
-# Run the Flask app
+EXPOSE 5000
+
 CMD ["python", "main.py"]
