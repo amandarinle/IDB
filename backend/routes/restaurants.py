@@ -9,11 +9,11 @@ dummy_restaurants = [
     {"id": 3, "name": "Eldorado Cafe", "cuisine_type": "Mexican, Tex-Mex", "city": "Austin"}
 ]
 
-@restaurants_bp.route("/restaurants", methods=["GET"])
+@restaurants_bp.route("/api/restaurants", methods=["GET"])
 def get_restaurants():
     return jsonify(dummy_restaurants)
 
-@restaurants_bp.route("/restaurants/<int:id>", methods=["GET"])
+@restaurants_bp.route("/api/restaurants/<int:id>", methods=["GET"])
 def get_restaurant(id):
     for r in dummy_restaurants:
         if r["id"] == id:
