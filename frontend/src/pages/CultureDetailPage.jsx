@@ -1,21 +1,24 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Container, Row, Col, Card } from "react-bootstrap";
+import { fetchCountryByName, fetchWikipediaSummary } from "../api";
 
 const cultures = {
   "1": {
     name: "Mexican Culture",
+    countryQuery: "Mexico",
     map: "https://www.google.com/maps?q=Mexico&output=embed",
     title: "About Mexican Culture",
     paragraphs: [
       "Mexican culture is a vibrant blend of Indigenous traditions and Spanish influences, shaped by centuries of history and rich regional diversity. Family, community, and celebrations play central roles in daily life, with festivals like Día de los Muertos and Cinco de Mayo highlighting the country’s unique traditions.",
       "Religion has a strong influence on Mexican culture, with Catholicism deeply intertwined with local customs, festivals, and architecture. Traditional cuisine is a cornerstone of culture, with dishes like tacos, tamales, mole, and chiles en nogada representing regional flavors and culinary history."
     ],
-    images: ["../public/Photos/mexican-culture.jpg", "../public/Photos/mexico-landmark.jpg"],
+    images: ["/Photos/mexican-culture.jpg", "/Photos/mexico-landmark.jpg"],
     wiki1: "https://en.wikipedia.org/wiki/Mexico?embedded=true",
     wiki2: "https://en.wikipedia.org/wiki/History_of_Mexican_Americans_in_Texas?embedded=true",
     restaurant: {
       title: "Eldorado Cafe",
-      image: "../public/Photos/restaurant3.png",
+      image: "/Photos/restaurant3.png",
       city: "Austin, TX",
       cuisine: "Mexican, Tex-Mex",
       year: "1978",
@@ -24,7 +27,7 @@ const cultures = {
     },
     dish: {
       title: "Chilaquiles",
-      image: "../public/Photos/chilaquiles.jpg",
+      image: "/Photos/chilaquiles.jpg",
       cuisine: "Mexican",
       ingredients: "Tortilla, salsa, eggs",
       type: "Breakfast",
@@ -34,18 +37,19 @@ const cultures = {
   },
   "2": {
     name: "Ethiopian Culture",
+    countryQuery: "Ethiopia",
     map: "https://www.google.com/maps?q=Ethiopia&output=embed",
     title: "About Ethiopian Culture",
     paragraphs: [
       "Ethiopian culture is one of the oldest and most distinctive in the world, shaped by thousands of years of history, diverse ethnic groups, and deep-rooted traditions. Unlike many African nations, Ethiopia was never fully colonized, which has allowed it to preserve its unique languages, customs, and national identity.",
       "Religion plays a central role in Ethiopian life, particularly Ethiopian Orthodox Christianity and Islam, which have influenced art, architecture, music, and daily practices. Historic landmarks such as the rock-hewn churches of Lalibela reflect the country’s spiritual and architectural heritage."
     ],
-    images: ["../public/Photos/mountains.jpg", "../public/Photos/ethiopia-culture.jpg"],
+    images: ["/Photos/mountains.jpg", "/Photos/ethiopia-culture.jpg"],
     wiki1: "https://en.wikipedia.org/wiki/Ethiopia?embedded=true",
     wiki2: "https://en.wikipedia.org/wiki/Ethiopian_Americans?embedded=true",
     restaurant: {
       title: "Yenat Guada Ethiopian Cuisine",
-      image: "../public/Photos/restaurant2.png",
+      image: "/Photos/restaurant2.png",
       city: "Dallas, TX",
       cuisine: "Ethiopian",
       year: "2002",
@@ -54,7 +58,7 @@ const cultures = {
     },
     dish: {
       title: "Shiro Wat",
-      image: "../public/Photos/shiro.jpg",
+      image: "/Photos/shiro.jpg",
       cuisine: "Ethiopian",
       ingredients: "Chickpeas, Onion, Garlic",
       type: "Main",
@@ -64,6 +68,7 @@ const cultures = {
   },
   "3": {
     name: "Vietnamese Culture",
+    countryQuery: "Vietnam",
     map: "https://www.google.com/maps?q=Vietnam&output=embed",
     title: "About Vietnamese Culture",
     paragraphs: [
@@ -75,7 +80,7 @@ const cultures = {
     wiki2: "https://en.wikipedia.org/wiki/History_of_Vietnamese_Americans_in_Houston?embedded=true",
     restaurant: {
       title: "Quan Ba Ky",
-      image: "../public/Photos/restaurant1.png",
+      image: "/Photos/restaurant1.png",
       city: "Houston, TX",
       cuisine: "Vietnamese, Seafood",
       year: "1985",
@@ -84,7 +89,7 @@ const cultures = {
     },
     dish: {
       title: "Bun Bo Hue",
-      image: "../public/Photos/bunbohue.jpg",
+      image: "/Photos/bunbohue.jpg",
       cuisine: "Vietnamese",
       ingredients: "Beef, noodles, lemongrass",
       type: "Main",
@@ -97,6 +102,29 @@ const cultures = {
 function CultureDetailPage() {
   const { id } = useParams();
   const culture = cultures[id];
+
+  const [countryData, setCountryData] = useState(null);
+  const [wikiSummary, setWikiSummary] = useState(null);
+
+  useEffect(() => {
+    if (!culture) return;
+
+    async function loadExternalData() {
+      try {
+        const [country, wiki] = await Promise.all([
+          fetchCountryByName(culture.countryQuery),
+          fetchWikipediaSummary(culture.countryQuery)
+        ]);
+
+        setCountryData(country);
+        setWikiSummary(wiki);
+      } catch (error) {
+        console.error("Failed to load external culture data:", error);
+      }
+    }
+
+    loadExternalData();
+  }, [culture]);
 
   if (!culture) {
     return (
@@ -117,8 +145,8 @@ function CultureDetailPage() {
             src={culture.map}
             className="w-100"
             style={{ height: "350px", border: "1px solid #ccc" }}
-            title={`${culture.name} map`}
             allowFullScreen
+            title={`${culture.name} map`}
           />
         </Col>
 
@@ -146,8 +174,8 @@ function CultureDetailPage() {
             src={culture.wiki1}
             className="w-100"
             style={{ height: "300px", border: "none" }}
-            title="Country Overview"
             allowFullScreen
+            title="Country Overview"
           />
         </Col>
         <Col md={6} className="mb-3">
@@ -156,11 +184,40 @@ function CultureDetailPage() {
             src={culture.wiki2}
             className="w-100"
             style={{ height: "300px", border: "none" }}
-            title="History in Texas"
             allowFullScreen
+            title="History in Texas"
           />
         </Col>
       </Row>
+
+      {(countryData || wikiSummary) && (
+        <section className="mb-5">
+          <h3 className="mb-3">Live Country Info</h3>
+          <Row>
+            <Col md={6} className="mb-3">
+              {countryData?.flags?.png && (
+                <img
+                  src={countryData.flags.png}
+                  alt={`${culture.countryQuery} flag`}
+                  className="img-fluid mb-3"
+                />
+              )}
+              {countryData && (
+                <>
+                  <p><strong>Capital:</strong> {countryData.capital?.[0]}</p>
+                  <p><strong>Population:</strong> {countryData.population?.toLocaleString()}</p>
+                  <p><strong>Area:</strong> {countryData.area?.toLocaleString()} km²</p>
+                </>
+              )}
+            </Col>
+
+            <Col md={6} className="mb-3">
+              <h5>Wikipedia Summary</h5>
+              <p>{wikiSummary?.extract || "No summary available."}</p>
+            </Col>
+          </Row>
+        </section>
+      )}
 
       <h3 className="mb-3">Related Restaurants & Dishes</h3>
       <Row>

@@ -1,18 +1,20 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Container, Row, Col, Card } from "react-bootstrap";
+import { fetchMealByName } from "../api";
 
 const dishes = {
   "1": {
     name: "Chilaquiles",
+    mealQuery: "Chilaquiles",
     description:
       "Chilaquiles are a traditional Mexican breakfast dish made from lightly fried corn tortillas simmered in salsa and topped with cheese, cream, and sometimes eggs or shredded chicken.",
-    images: ["../public/Photos/chilaquiles.jpg", "../public/Photos/chilaquiles2.jpg", "../public/Photos/chilaquiles3.jpg"],
-    wiki: "https://en.wikipedia.org/wiki/Chilaquiles?embedded=true",
+    images: ["/Photos/chilaquiles.jpg", "/Photos/chilaquiles2.jpg", "/Photos/chilaquiles3.jpg"],
     video: "https://www.youtube.com/embed/MpOBf4K_2KA",
     recipe: "https://www.allrecipes.com/recipe/45729/chilaquiles-ii/",
     restaurant: {
       title: "Eldorado Cafe",
-      image: "../public/Photos/restaurant3.png",
+      image: "/Photos/restaurant3.png",
       city: "Austin, TX",
       cuisine: "Mexican, Tex-Mex",
       year: "1978",
@@ -21,7 +23,7 @@ const dishes = {
     },
     culture: {
       title: "Mexican",
-      image: "../public/Photos/Flag_of_Mexico.jpg",
+      image: "/Photos/Flag_of_Mexico.jpg",
       region: "Mexico",
       migration: "1900s–present",
       religion: "Catholicism",
@@ -31,15 +33,15 @@ const dishes = {
   },
   "2": {
     name: "Shiro Wat",
+    mealQuery: "Shiro",
     description:
       "Shiro Wat is a traditional Ethiopian stew made primarily from powdered chickpeas or broad beans, seasoned with a rich blend of spices including berbere.",
-    images: ["../public/Photos/shiro.jpg", "../public/Photos/chickpeas.JPG", "../public/Photos/shirowat.jpg"],
-    wiki: "https://en.wikipedia.org/wiki/Shiro_(food)?embedded=true",
+    images: ["/Photos/shiro.jpg", "/Photos/chickpeas.JPG", "/Photos/shirowat.jpg"],
     video: "https://www.youtube.com/embed/jPnQQR1Aogc",
     recipe: "https://urbanfarmie.com/shiro-wat/",
     restaurant: {
       title: "Yenat Guada Ethiopian Cuisine",
-      image: "../public/Photos/restaurant2.png",
+      image: "/Photos/restaurant2.png",
       city: "Dallas, TX",
       cuisine: "Ethiopian",
       year: "2002",
@@ -48,7 +50,7 @@ const dishes = {
     },
     culture: {
       title: "Ethiopian",
-      image: "../public/Photos/Flag_of_Ethiopia.jpg",
+      image: "/Photos/Flag_of_Ethiopia.jpg",
       region: "East Africa",
       migration: "1980s–present",
       religion: "Orthodox Christianity",
@@ -58,15 +60,15 @@ const dishes = {
   },
   "3": {
     name: "Bun Bo Hue",
+    mealQuery: "Bun Bo Hue",
     description:
       "Bun Bo Hue is a flavorful Vietnamese noodle soup originating from the city of Huế. Known for its spicy, aromatic broth made with lemongrass, shrimp paste, and chili, it combines tender beef and pork with thick rice noodles.",
-    images: ["../public/Photos/bunbohue.jpg", "../public/Photos/makingbun.jpg", "../public/Photos/bunbohue2.jpg"],
-    wiki: "https://en.wikipedia.org/wiki/Bún_bò_Huế?embedded=true",
+    images: ["/Photos/bunbohue.jpg", "/Photos/makingbun.jpg", "/Photos/bunbohue2.jpg"],
     video: "https://www.youtube.com/embed/GRDGAH4lObg",
     recipe: "https://www.hungryhuy.com/bun-bo-hue-recipe/",
     restaurant: {
       title: "Quan Ba Ky",
-      image: "../public/Photos/restaurant1.png",
+      image: "/Photos/restaurant1.png",
       city: "Houston, TX",
       cuisine: "Vietnamese, Seafood",
       year: "1985",
@@ -75,7 +77,7 @@ const dishes = {
     },
     culture: {
       title: "Vietnamese",
-      image: "../public/Photos/Flag_of_Vietnam.jpg",
+      image: "/Photos/Flag_of_Vietnam.jpg",
       region: "Southeast Asia",
       migration: "Post-1975",
       religion: "Buddhism",
@@ -88,6 +90,22 @@ const dishes = {
 function DishDetailPage() {
   const { id } = useParams();
   const dish = dishes[id];
+  const [mealData, setMealData] = useState(null);
+
+  useEffect(() => {
+    if (!dish) return;
+
+    async function loadMealData() {
+      try {
+        const meal = await fetchMealByName(dish.mealQuery);
+        setMealData(meal);
+      } catch (error) {
+        console.error("Failed to load meal data:", error);
+      }
+    }
+
+    loadMealData();
+  }, [dish]);
 
   if (!dish) {
     return (
@@ -109,14 +127,16 @@ function DishDetailPage() {
           <img src={dish.images[0]} className="img-fluid mb-3" alt={dish.name} />
           <img src={dish.images[1]} className="img-fluid mb-3" alt={`${dish.name} prep`} />
 
-          <h5 className="mb-3">More Info</h5>
-          <iframe
-            className="w-100"
-            src={dish.wiki}
-            style={{ height: "500px", marginBottom: 0, border: "none" }}
-            allowFullScreen
-            title="More Info"
-          />
+          {mealData?.strMealThumb && (
+            <>
+              <h5 className="mb-3">MealDB Image</h5>
+              <img
+                src={mealData.strMealThumb}
+                className="img-fluid mb-3"
+                alt={`${dish.name} from MealDB`}
+              />
+            </>
+          )}
         </Col>
 
         <Col md={6} className="mb-3">
@@ -129,7 +149,11 @@ function DishDetailPage() {
             allowFullScreen
           />
 
-          <img src={dish.images[2]} className="img-fluid mb-3 mt-3" alt={`${dish.name} ingredients`} />
+          <img
+            src={dish.images[2]}
+            className="img-fluid mb-3 mt-3"
+            alt={`${dish.name} ingredients`}
+          />
 
           <h5>Recipe</h5>
           <a href={dish.recipe} className="btn btn-primary" target="_blank" rel="noreferrer">
@@ -137,6 +161,29 @@ function DishDetailPage() {
           </a>
         </Col>
       </Row>
+
+      {mealData?.strInstructions && (
+        <section className="mb-5">
+          <h3 className="mb-3">Live Dish Info</h3>
+          <Row>
+            <Col md={12}>
+              <h5>TheMealDB Instructions</h5>
+              <p>{mealData.strInstructions}</p>
+
+              {mealData?.strYoutube && (
+                <a
+                  href={mealData.strYoutube}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-outline-primary mt-2"
+                >
+                  View MealDB Video
+                </a>
+              )}
+            </Col>
+          </Row>
+        </section>
+      )}
 
       <h3 className="mb-3">Related Restaurants & Cultural Connections</h3>
       <Row>
