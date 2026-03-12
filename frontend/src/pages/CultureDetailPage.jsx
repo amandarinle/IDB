@@ -110,14 +110,14 @@ function CultureDetailPage() {
         {culture.related_dishes?.slice(0, 3).map((dish) => (
           <Col md={4} className="mb-4" key={dish.id}>
             <Card className="h-100">
-              <Card.Img variant="top" src={(d.image_urls && d.image_urls[0]) || "/Photos/chilaquiles.jpg"} alt={d.name} style={{ height: "200px", objectFit: "cover" }} />
+              <Card.Img variant="top" src={(dish.image_urls && dish.image_urls[0]) || "/Photos/chilaquiles.jpg"} alt={dish.name} style={{ height: "200px", objectFit: "cover" }} />
               <Card.Body>
-                <Card.Title>{d.name}</Card.Title>
-                <Card.Text><strong>Cuisine:</strong> {d.cuisine}</Card.Text>
-                <Card.Text><strong>Ingredients:</strong> {(d.ingredients || []).slice(0, 4).join(", ")}{d.ingredients?.length > 4 ? "..." : ""}</Card.Text>
-                <Card.Text><strong>Type:</strong> {d.dish_type}</Card.Text>
-                <Card.Text><strong>Significance:</strong> {d.significance}</Card.Text>
-                <Link to={`/dishes/${d.id}`} className="btn btn-primary">Learn More</Link>
+                <Card.Title>{dish.name}</Card.Title>
+                <Card.Text><strong>Cuisine:</strong> {dish.cuisine}</Card.Text>
+                <Card.Text><strong>Ingredients:</strong> {(dish.ingredients || []).slice(0, 4).join(", ")}{dish.ingredients?.length > 4 ? "..." : ""}</Card.Text>
+                <Card.Text><strong>Type:</strong> {dish.dish_type}</Card.Text>
+                <Card.Text><strong>Significance:</strong> {dish.significance}</Card.Text>
+                <Link to={`/dishes/${dish.id}`} className="btn btn-primary">Learn More</Link>
               </Card.Body>
             </Card>
           </Col>

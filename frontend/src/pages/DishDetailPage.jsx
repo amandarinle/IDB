@@ -130,22 +130,19 @@ function DishDetailPage() {
             </Card>
           </Col>
         ))}
-        {dish.related_heritages?.slice(0, 3).map((h) => (
-          <Col md={4} className="mb-4" key={h.id}>
+        {dish.related_heritages?.slice(0, 3).map((heritage) => (
+          <Col md={4} className="mb-4" key={heritage.id}>
             <Card className="h-100">
-              <Card.Img variant="top" src={h.flag_image_url || "/Photos/Flag_of_Mexico.jpg"} alt={h.name} style={{ height: "180px", objectFit: "cover" }} />
-              <Card className="h-100">
-                <Card.Img variant="top" src={h.flag_image_url || "/Photos/Flag_of_Mexico.jpg"} alt={h.name} style={{ height: "200px", objectFit: "cover" }} />
-                <Card.Body>
-                  <Card.Title>{h.name}</Card.Title>
-                  <Card.Text><strong>Country:</strong> {h.country_name}</Card.Text>
-                  <Card.Text><strong>Region:</strong> {h.region}</Card.Text>
-                  <Card.Text><strong>Migration Period:</strong> {h.migration_period}</Card.Text>
-                  <Card.Text><strong>Primary Religion:</strong> {h.primary_religion}</Card.Text>
-                  <Card.Text><strong>Restaurants:</strong> {h.num_restaurants}</Card.Text>
-                  <Link to={`/cultures/${h.id}`} className="btn btn-primary">Learn More</Link>
-                </Card.Body>
-              </Card>
+              <Card.Img variant="top" src={heritage.flag_image_url || "/Photos/Flag_of_Mexico.jpg"} alt={heritage.name} style={{ height: "200px", objectFit: "cover" }} />
+              <Card.Body>
+                <Card.Title>{heritage.name}</Card.Title>
+                <Card.Text><strong>Country:</strong> {heritage.country_name}</Card.Text>
+                <Card.Text><strong>Region:</strong> {heritage.region}</Card.Text>
+                <Card.Text><strong>Migration Period:</strong> {heritage.migration_period}</Card.Text>
+                <Card.Text><strong>Primary Religion:</strong> {heritage.primary_religion}</Card.Text>
+                <Card.Text><strong>Restaurants:</strong> {heritage.num_restaurants}</Card.Text>
+                <Link to={`/cultures/${heritage.id}`} className="btn btn-primary">Learn More</Link>
+              </Card.Body>
             </Card>
           </Col>
         ))}
