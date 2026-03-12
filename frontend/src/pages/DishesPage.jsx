@@ -158,6 +158,9 @@ function DishesPage() {
                   <Card.Text><strong>Cuisine:</strong> {dish.cuisine}</Card.Text>
                   <Card.Text><strong>Ingredients:</strong> {(dish.ingredients || []).join(", ")}</Card.Text>
                   <Card.Text><strong>Type:</strong> {dish.dish_type}</Card.Text>
+                  {dish.allergy_concerns && (
+                    <Card.Text className="text-danger"><strong>Allergy Concerns:</strong> {dish.allergy_concerns}</Card.Text>
+                  )}
                   <Card.Text><strong>Significance:</strong> {dish.significance}</Card.Text>
                   <Link to={`/dishes/${dish.id}`} className="btn btn-primary">
                     Learn More

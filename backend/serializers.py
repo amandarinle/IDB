@@ -40,6 +40,7 @@ def serialize_dish_summary(dish):
         "ingredients": dish.ingredients or [],
         "dish_type": dish.dish_type,
         "significance": dish.significance,
+        "allergy_concerns": dish.allergy_concerns,
         "image_urls": dish.image_urls or [],
         "video_url": dish.video_url,
     }
@@ -92,6 +93,7 @@ def serialize_dish_detail(dish):
         {
             "short_description": dish.short_description,
             "story_text": dish.story_text,
+            "allergy_concerns": dish.allergy_concerns,
             "recipe_url": dish.recipe_url,
             "wikipedia_title": dish.wikipedia_title,
             "wikipedia_url": dish.wikipedia_url,

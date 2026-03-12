@@ -14,6 +14,7 @@ class Dish(db.Model):
     significance = db.Column(db.Text, nullable=True)
     short_description = db.Column(db.Text, nullable=True)
     story_text = db.Column(db.Text, nullable=True)
+    allergy_concerns = db.Column(db.Text, nullable=True)
     image_urls = db.Column(db.JSON, nullable=False, default=list)
     video_url = db.Column(db.Text, nullable=True)
     recipe_url = db.Column(db.Text, nullable=True)

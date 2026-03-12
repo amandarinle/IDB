@@ -1,4 +1,5 @@
 from itertools import cycle
+from typing import Optional
 
 from flask import current_app
 
@@ -7,6 +8,30 @@ from models import Dish, Heritage, Restaurant
 from services.culture_config import CULTURE_CONFIG, TEXAS_METROS
 from services.external_sources import MealDbClient, MediaWikiClient, RestCountriesClient, YelpClient
 from utils import slugify
+
+ALLERGEN_KEYWORDS = {
+    "dairy": ["milk", "cheese", "cream", "butter", "yogurt"],
+    "egg": ["egg"],
+    "peanut": ["peanut"],
+    "tree nuts": ["almond", "cashew", "walnut", "pecan", "pistachio", "hazelnut"],
+    "soy": ["soy", "tofu", "miso"],
+    "gluten": ["wheat", "flour", "bread", "pasta", "noodle"],
+    "fish": ["fish", "anchovy", "sardine", "salmon", "tuna", "cod"],
+    "shellfish": ["shrimp", "prawn", "crab", "lobster", "clam", "oyster", "mussel"],
+    "sesame": ["sesame", "tahini"],
+    "legumes": ["chickpea", "lentil", "bean", "pea"],
+}
+
+
+def infer_allergy_concerns(ingredients: list[str], context_texts: Optional[list[str]] = None) -> Optional[str]:
+    found = []
+    searchable_texts = [i.lower() for i in ingredients or []]
+    searchable_texts.extend((text or "").lower() for text in (context_texts or []))
+
+    for label, keywords in ALLERGEN_KEYWORDS.items():
+        if any(any(keyword in text for keyword in keywords) for text in searchable_texts):
+            found.append(label.title())
+    return ", ".join(found) if found else None
 
 
 def build_clients():
@@ -138,6 +163,12 @@ def upsert_heritage(config_key: str, config: dict, clients: dict) -> Heritage:
 def upsert_dishes(config_key: str, config: dict, heritage: Heritage, clients: dict) -> list[Dish]:
     existing_dishes = Dish.query.join(Dish.heritages).filter(Heritage.id == heritage.id).all()
     if existing_dishes and not current_app.config["REFRESH_REMOTE_DATA"]:
+        for dish in existing_dishes:
+            if not dish.allergy_concerns:
+                dish.allergy_concerns = infer_allergy_concerns(
+                    dish.ingredients or [],
+                    context_texts=[dish.name, dish.short_description, dish.story_text],
+                )
         return existing_dishes
 
     dishes = []
@@ -169,6 +200,7 @@ def upsert_dishes(config_key: str, config: dict, heritage: Heritage, clients: di
                 f"{meal_detail['strMeal']} is a representative dish from {config['name']} cuisine."
             )
             dish.story_text = f"This dish was imported from TheMealDB for the {config['name']} heritage set."
+            dish.allergy_concerns = infer_allergy_concerns(dish.ingredients)
             dish.image_urls = [meal_detail.get("strMealThumb")] if meal_detail.get("strMealThumb") else []
             dish.video_url = meal_detail.get("strYoutube")
             dish.recipe_url = meal_detail.get("strSource")
@@ -195,6 +227,10 @@ def upsert_dishes(config_key: str, config: dict, heritage: Heritage, clients: di
         dish.significance = fallback["significance"]
         dish.short_description = fallback["short_description"]
         dish.story_text = fallback["story_text"]
+        dish.allergy_concerns = infer_allergy_concerns(
+            dish.ingredients,
+            context_texts=[fallback["name"], fallback["short_description"], fallback["story_text"]],
+        )
         dish.image_urls = fallback.get("image_urls", [])
         dish.video_url = fallback.get("video_url")
         dish.recipe_url = fallback.get("recipe_url")

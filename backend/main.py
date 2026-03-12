@@ -1,6 +1,7 @@
 from flask import Flask, jsonify
 from flask_cors import CORS
 from dotenv import load_dotenv
+from sqlalchemy import inspect, text
 
 from config import Config
 from extensions import db
@@ -54,6 +55,18 @@ def create_app(test_config=None):
     def bootstrap_database(force_seed=False):
         with app.app_context():
             db.create_all()
+            schema_changed = False
+
+            # migration to add allergens
+            with db.engine.begin() as conn:
+                dish_columns = {col["name"] for col in inspect(conn).get_columns("dishes")}
+                if "allergy_concerns" not in dish_columns:
+                    conn.execute(text("ALTER TABLE dishes ADD COLUMN allergy_concerns TEXT"))
+                    schema_changed = True
+                    
+            if schema_changed:
+                seed_database(force_reset=False)
+
             should_seed = force_seed or (
                 app.config.get("AUTO_SEED", True)
                 and Restaurant.query.count() == 0

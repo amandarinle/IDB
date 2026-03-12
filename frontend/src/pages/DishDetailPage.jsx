@@ -29,6 +29,10 @@ function DishDetailPage() {
     <Container className="mt-5">
       <h1 className="text-center mb-4">{dish.name}</h1>
 
+      {dish.allergy_concerns && (
+        <p className="mb-2 text-center text-danger"><strong>Allergy Concerns:</strong> {dish.allergy_concerns}</p>
+      )}
+
       <Row className="justify-content-center mb-5">
         <Col md={8} className="text-center">
           {dish.short_description && (
