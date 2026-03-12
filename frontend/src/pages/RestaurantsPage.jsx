@@ -29,11 +29,10 @@ function RestaurantsPage() {
               />
               <Card.Body>
                 <Card.Title>{restaurant.name}</Card.Title>
-                <Card.Text><strong>City:</strong> {restaurant.city}, {restaurant.state}</Card.Text>
                 <Card.Text><strong>Cuisine:</strong> {restaurant.cuisine_label}</Card.Text>
+                <Card.Text><strong>City:</strong> {restaurant.city}, {restaurant.state}</Card.Text>
                 <Card.Text><strong>Year Founded:</strong> {restaurant.year_founded || "N/A"}</Card.Text>
-                <Card.Text><strong>Rating:</strong> {restaurant.rating} ⭐</Card.Text>
-                <Card.Text><strong>Price:</strong> {restaurant.price_level || "N/A"}</Card.Text>
+                <Card.Text><strong>Heritage:</strong> {restaurant.heritage_summary || "N/A"}</Card.Text>
                 <Link to={`/restaurants/${restaurant.id}`} className="btn btn-primary">
                   Learn More
                 </Link>
