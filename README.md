@@ -4,7 +4,7 @@
 Amanda Le(al58528), Yisu Li(yl46273), Manushri Malkapurapu(mm226296), Mark David Robertson(mdr3953)
 
 ### Git SHA
-ff23571b3e71749683b3c8ca16e0e46045e03ff6
+bc9a129f63f7473c116c07e5fe976738f65532b6
 
 ### Project Leader
 Amanda Le
@@ -19,7 +19,7 @@ Manushri Malkapurapu: 8h
 Mark David Robertson: 8h
 
 ### Actual completion time for each member 
-Amanda Le: 7h
+Amanda Le: 10h
 Yisu Li: 12h
 Manushri Malkapurapu: 9h
 Mark David Robertson: 7h
@@ -177,15 +177,4 @@ Add these in GitLab: **Settings → CI/CD → Variables**
 
 - Commits/issues stats continue updating dynamically from GitLab API on page load.
 - Unit test counts update automatically after each main deployment because latest `tests/*.mjs` files are synced to S3.
-
-### Using Backend Docker Image
-1. Pull the Docker Image
-docker pull <your-dockerhub-username>/backend-app:latest
-
-2. Run the Backend Container
-docker run -p 5001:5000 <your-dockerhub-username>/backend-app:latest
-
-3. Check if its working by opening your browser and going to: http://localhost:5001/test
-- you should see {"status":"backend working"}
-- this is a placeholder route for testing, later the container will serve the actual API routes 
 

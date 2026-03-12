@@ -12,12 +12,12 @@ const members = [
     aliases: ["amandarinle", "Amanda Le"],
     testFile: "/tests/amanda_tests.mjs",
     photo: "/Photos/Amenda%20Le.jpeg",
-    bio: "Hi, I'm Amanda, and am from Houston TX. I'm a sophomore CS major, and in my free time I like to run and watch movies.",
+    bio: "Hi, I'm Amanda, and I am from Houston TX. I'm a sophomore CS major, and in my free time I like to run and watch movies.",
     responsibilities: [
-      "Create the Cultural Heritage model and instance pages.",
-      "Create the Dishes model and instance pages.",
-      "Implement shared group-wide CSS styling.",
-      "Write the technical report."
+      "Set up the backend deployment environment on AWS",
+      "Containerized the backend using Docker for consistent deployment",
+      "Worked on connecting the backend API to the frontend",
+      "Tested backend endpoints in the deployed environment"
     ]
   },
   {
@@ -29,8 +29,9 @@ const members = [
     photo: "/Photos/Yisu%20Li.jpg",
     bio: "Hi! I'm Yisu Li, and I'm from China. I'm a junior majoring in Computer Science. In my spare time, I love playing table tennis and badminton.",
     responsibilities: [
-      "Build and maintain the About page.",
-      "Deploy and monitor the production website.",
+      "Design the database schema based on project entities and relationships.",
+      "Implement SQLAlchemy models for each entity",
+      "Ensure models match the API endpoints required",
       "Build pipeline CI/CD for auto web deployment."
     ]
   },
@@ -43,7 +44,10 @@ const members = [
     photo: "/Photos/Manushri%20Malkapurapu.jpeg",
     bio: "Hi, I'm Manu from Dallas, TX. I'm a sophomore CSB and Finance major, and love working out, watching movies, and going to concerts!",
     responsibilities: [
-      "Create the Restaurant model page and instance pages."
+      "Developed the React frontend interface for the application",
+      "Implemented components and pages that display data from the backend",
+      "Worked on technical documentation for the project setup and architecture",
+      "Ensured frontend structure supports API integration"
     ]
   },
   {
@@ -55,8 +59,10 @@ const members = [
     photo: "/Photos/David%20Robertson.JPG",
     bio: "Hello, I'm David. I am a junior CS major from Houston, Texas. I enjoy martial arts, hiking, and snowboarding.",
     responsibilities: [
-      "Create the Splash page.",
-      "Write the AI report."
+      "Created the Postman API collection documenting the backend endpoints",
+      "Implemented specific user stories through backend endpoints",
+      "Verified API functionality using Postman tests and manual testing",
+      "Created GUI tests to validate frontend integration"
     ]
   }
 ];
