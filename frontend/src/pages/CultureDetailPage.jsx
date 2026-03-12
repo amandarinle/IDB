@@ -50,7 +50,14 @@ function CultureDetailPage() {
         <Row className="mb-4">
           {culture.gallery_images.slice(0, 2).map((img, i) => (
             <Col md={6} className="mb-3" key={i}>
-              <img src={img} alt={culture.name} className="img-fluid w-100" style={{ height: "250px", objectFit: "cover" }} />
+              <figure className="mb-0">
+                <img src={img} alt={`${culture.name} cultural image ${i + 1}`} className="img-fluid w-100" style={{ height: "250px", objectFit: "cover" }} />
+                <figcaption className="mt-2 text-muted small">
+                  {i === 0
+                    ? `A scene representing the landscapes and traditions of ${culture.country_name || culture.name}.`
+                    : `Cultural practices and daily life associated with ${culture.name} heritage.`}
+                </figcaption>
+              </figure>
             </Col>
           ))}
         </Row>
