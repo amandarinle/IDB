@@ -29,17 +29,28 @@ function DishDetailPage() {
     <Container className="mt-5">
       <h1 className="text-center mb-4">{dish.name}</h1>
 
-      {dish.short_description && <p className="mb-4 text-center">{dish.short_description}</p>}
-      {dish.story_text && <p className="mb-4 text-center text-muted">{dish.story_text}</p>}
-
-      <Row className="mb-3">
-        <Col md={12}>
-          <p>
-            <strong>Cuisine:</strong> {dish.cuisine} &nbsp;|&nbsp;
-            <strong>Type:</strong> {dish.dish_type} &nbsp;|&nbsp;
-            <strong>Significance:</strong> {dish.significance}
-          </p>
-          <p><strong>Ingredients:</strong> {(dish.ingredients || []).join(", ")}</p>
+      <Row className="justify-content-center mb-5">
+        <Col md={8} className="text-center">
+          {dish.short_description && (
+            <p className="lead mb-3">{dish.short_description}</p>
+          )}
+          <div className="d-flex flex-wrap justify-content-center gap-3 mb-3">
+            {dish.cuisine && (
+              <span className="badge bg-secondary fs-6">{dish.cuisine}</span>
+            )}
+            {dish.dish_type && (
+              <span className="badge bg-secondary fs-6">{dish.dish_type}</span>
+            )}
+          </div>
+          {dish.ingredients?.length > 0 && (
+            <p className="text-muted"><strong>Ingredients:</strong> {dish.ingredients.join(", ")}</p>
+          )}
+          {dish.significance && (
+            <p className="text-muted"><strong>Significance:</strong> {dish.significance}</p>
+          )}
+          {dish.story_text && (
+            <p className="mt-3 fst-italic text-muted">{dish.story_text}</p>
+          )}
         </Col>
       </Row>
 
