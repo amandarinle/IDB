@@ -1,0 +1,97 @@
+@startuml DiverseDishes
+
+skinparam classAttributeIconSize 0
+skinparam classBorderColor #27374D
+skinparam classBackgroundColor #DDE6ED
+skinparam classHeaderBackgroundColor #27374D
+skinparam classFontColor #27374D
+skinparam classHeaderFontColor #FFFFFF
+skinparam ArrowColor #27374D
+skinparam linetype ortho
+
+class Restaurant {
+  +id : Integer <<PK>>
+  +slug : String
+  +name : String
+  +city : String
+  +state : String
+  +cuisine_label : String
+  +year_founded : Integer
+  +heritage_summary : Text
+  +rating : Float
+  +price_level : String
+  +address : String
+  +phone : String
+  +website_url : Text
+  +image_url : Text
+  +menu_image_url : Text
+  +short_description : Text
+  +about_text : Text
+  +signature_experience_text : Text
+  +why_go_text : Text
+  +yelp_business_id : String
+  +latitude : Float
+  +longitude : Float
+}
+
+class Heritage {
+  +id : Integer <<PK>>
+  +slug : String
+  +name : String
+  +country_name : String
+  +region : String
+  +migration_period : String
+  +primary_religion : String
+  +flag_image_url : Text
+  +map_embed_url : Text
+  +summary_text : Text
+  +history_text : Text
+  +wikipedia_title : String
+  +wikipedia_url : Text
+  +gallery_images : JSON
+}
+
+class Dish {
+  +id : Integer <<PK>>
+  +slug : String
+  +name : String
+  +cuisine : String
+  +ingredients : JSON
+  +dish_type : String
+  +significance : Text
+  +short_description : Text
+  +story_text : Text
+  +image_urls : JSON
+  +video_url : Text
+  +recipe_url : Text
+  +wikipedia_title : String
+  +wikipedia_url : Text
+}
+
+class restaurant_heritages {
+  +restaurant_id : Integer <<FK>>
+  +heritage_id : Integer <<FK>>
+}
+
+class restaurant_dishes {
+  +restaurant_id : Integer <<FK>>
+  +dish_id : Integer <<FK>>
+}
+
+class dish_heritages {
+  +dish_id : Integer <<FK>>
+  +heritage_id : Integer <<FK>>
+}
+
+Restaurant "many" -- "many" Heritage : via restaurant_heritages
+Restaurant "many" -- "many" Dish : via restaurant_dishes
+Dish "many" -- "many" Heritage : via dish_heritages
+
+restaurant_heritages ..> Restaurant
+restaurant_heritages ..> Heritage
+restaurant_dishes ..> Restaurant
+restaurant_dishes ..> Dish
+dish_heritages ..> Dish
+dish_heritages ..> Heritage
+
+@enduml
