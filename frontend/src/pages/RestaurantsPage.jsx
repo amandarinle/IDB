@@ -3,12 +3,6 @@ import { Container, Row, Col, Card } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { fetchRestaurants } from "../api";
 
-const restaurantImages = {
-  "Quan Ba Ky": "/Photos/restaurant1.png",
-  "Yenat Guada Ethiopian Cuisine": "/Photos/restaurant2.png",
-  "Eldorado Cafe": "/Photos/restaurant3.png",
-};
-
 function RestaurantsPage() {
   const [restaurants, setRestaurants] = useState([]);
 
@@ -29,13 +23,17 @@ function RestaurantsPage() {
             <Card className="h-100">
               <Card.Img
                 variant="top"
-                src={restaurantImages[restaurant.name] || "/Photos/restaurant1.png"}
+                src={restaurant.image_url || "/Photos/restaurant1.png"}
                 alt={restaurant.name}
+                style={{ height: "200px", objectFit: "cover" }}
               />
               <Card.Body>
                 <Card.Title>{restaurant.name}</Card.Title>
-                <Card.Text><strong>City:</strong> {restaurant.city}</Card.Text>
+                <Card.Text><strong>City:</strong> {restaurant.city}, {restaurant.state}</Card.Text>
                 <Card.Text><strong>Cuisine:</strong> {restaurant.cuisine_label}</Card.Text>
+                <Card.Text><strong>Year Founded:</strong> {restaurant.year_founded || "N/A"}</Card.Text>
+                <Card.Text><strong>Rating:</strong> {restaurant.rating} ⭐</Card.Text>
+                <Card.Text><strong>Price:</strong> {restaurant.price_level || "N/A"}</Card.Text>
                 <Link to={`/restaurants/${restaurant.id}`} className="btn btn-primary">
                   Learn More
                 </Link>
