@@ -29,11 +29,13 @@ function CulturesPage() {
             <Card className="h-100">
               <Card.Img
                 variant="top"
-                src={cultureImages[culture.name] || "/Photos/Flag_of_Mexico.jpg"}
+                src={culture.flag_image_url || "/Photos/Flag_of_Mexico.jpg"}
                 alt={culture.name}
+                style={{ height: "200px", objectFit: "cover" }}
               />
               <Card.Body>
                 <Card.Title>{culture.name}</Card.Title>
+                <Card.Text><strong>Country:</strong> {culture.country_name}</Card.Text>
                 <Card.Text><strong>Region:</strong> {culture.region}</Card.Text>
                 <Card.Text><strong>Migration Year:</strong> {culture.migration_period}</Card.Text>
                 <Card.Text><strong>Primary Religion:</strong> {culture.primary_religion}</Card.Text>

@@ -29,8 +29,9 @@ function DishesPage() {
             <Card className="h-100">
               <Card.Img
                 variant="top"
-                src={dishImages[dish.name] || "/Photos/chilaquiles.jpg"}
+                src={(dish.image_urls && dish.image_urls[0]) || "/Photos/chilaquiles.jpg"}
                 alt={dish.name}
+                style={{ height: "200px", objectFit: "cover" }}
               />
               <Card.Body>
                 <Card.Title>{dish.name}</Card.Title>
