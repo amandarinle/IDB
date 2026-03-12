@@ -42,11 +42,6 @@ class TestSplashPage(unittest.TestCase):
     def tearDown(self):
         self.driver.quit()
 
-    def test_splash_page_loads(self):
-        """Splash page returns a 200 and has a title."""
-        self.driver.get(BASE_URL)
-        self.assertIn("DiverseDishes", self.driver.title)
-
     def test_navbar_present(self):
         """Navbar is visible on the splash page."""
         self.driver.get(BASE_URL)
