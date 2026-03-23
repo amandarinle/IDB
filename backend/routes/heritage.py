@@ -2,7 +2,7 @@ from flask import Blueprint, current_app, jsonify, request
 
 from extensions import db
 from models import Heritage
-from querying import FilterSpec, ListQueryConfig, SortSpec, build_list_payload
+from querying import FilterSpec, ListQueryConfig, SearchField, SortSpec, build_list_payload
 from serializers import serialize_heritage_detail, serialize_heritage_summary
 
 heritage_bp = Blueprint("heritages", __name__, url_prefix="/api/heritages")
@@ -31,7 +31,14 @@ HERITAGE_LIST_QUERY = ListQueryConfig(
         "religion": SortSpec(lambda heritage: heritage.primary_religion),
         "restaurants": SortSpec(lambda heritage: len(heritage.restaurants), value_type="number"),
     },
-    search_fields=(),
+    search_fields=(
+        SearchField("name", lambda heritage: heritage.name, weight=10),
+        SearchField("country_name", lambda heritage: heritage.country_name, weight=7),
+        SearchField("region", lambda heritage: heritage.region, weight=6),
+        SearchField("primary_religion", lambda heritage: heritage.primary_religion, weight=5),
+        SearchField("summary_text", lambda heritage: heritage.summary_text, weight=4),
+        SearchField("history_text", lambda heritage: heritage.history_text, weight=3),
+    ),
 )
 
 

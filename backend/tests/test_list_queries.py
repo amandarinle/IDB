@@ -118,3 +118,16 @@ def test_heritages_restaurant_count_sort_uses_live_relationship_counts(client, a
     payload = response.get_json()
     assert payload["items"][0]["name"] == "Japanese"
     assert payload["items"][0]["num_restaurants"] == 4
+
+
+def test_heritages_search_matches_across_country_and_religion_fields(client):
+    response = client.get("/api/heritages?search=ethiopia orthodox")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["total_items"] == 1
+
+    result = payload["items"][0]
+    assert result["name"] == "Ethiopian"
+    assert "country_name" in result["search_meta"]["highlights"]
+    assert "primary_religion" in result["search_meta"]["highlights"]
