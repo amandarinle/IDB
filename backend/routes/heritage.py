@@ -14,8 +14,23 @@ HERITAGE_LIST_QUERY = ListQueryConfig(
         FilterSpec(("region",), lambda heritage: heritage.region),
         FilterSpec(("religion", "primary_religion"), lambda heritage: heritage.primary_religion),
     ),
-    sort_aliases={"name": "name"},
-    sort_specs={"name": SortSpec(lambda heritage: heritage.name)},
+    sort_aliases={
+        "name": "name",
+        "region": "region",
+        "migration": "migration",
+        "migration_period": "migration",
+        "religion": "religion",
+        "primary_religion": "religion",
+        "restaurants": "restaurants",
+        "num_restaurants": "restaurants",
+    },
+    sort_specs={
+        "name": SortSpec(lambda heritage: heritage.name),
+        "region": SortSpec(lambda heritage: heritage.region),
+        "migration": SortSpec(lambda heritage: heritage.migration_period),
+        "religion": SortSpec(lambda heritage: heritage.primary_religion),
+        "restaurants": SortSpec(lambda heritage: len(heritage.restaurants), value_type="number"),
+    },
     search_fields=(),
 )
 

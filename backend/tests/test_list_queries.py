@@ -90,3 +90,31 @@ def test_heritages_support_region_and_religion_filters(client):
     assert payload["items"][0]["name"] == "Japanese"
     assert payload["items"][0]["region"] == "East Asia"
     assert payload["items"][0]["primary_religion"] == "Shinto and Buddhism"
+
+
+def test_heritages_support_string_sort_controls(client):
+    response = client.get("/api/heritages?sort_by=migration&sort_order=asc&per_page=20")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    migration_periods = _non_empty_strings(payload["items"], "migration_period")
+    _assert_casefold_sorted(migration_periods)
+
+    response = client.get("/api/heritages?sort_by=religion&sort_order=desc&per_page=20")
+    payload = response.get_json()
+    religions = _non_empty_strings(payload["items"], "primary_religion")
+    _assert_casefold_sorted(religions, reverse=True)
+
+
+def test_heritages_restaurant_count_sort_uses_live_relationship_counts(client, app):
+    with app.app_context():
+        heritage = Heritage.query.filter_by(name="Japanese").first()
+        heritage.restaurants.pop()
+        db.session.commit()
+
+    response = client.get("/api/heritages?sort_by=restaurants&sort_order=asc&per_page=20")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["items"][0]["name"] == "Japanese"
+    assert payload["items"][0]["num_restaurants"] == 4
