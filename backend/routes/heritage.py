@@ -2,31 +2,35 @@ from flask import Blueprint, current_app, jsonify, request
 
 from extensions import db
 from models import Heritage
+from querying import FilterSpec, ListQueryConfig, SortSpec, build_list_payload
 from serializers import serialize_heritage_detail, serialize_heritage_summary
-from utils import clamp_per_page, paginated_payload, parse_page
 
 heritage_bp = Blueprint("heritages", __name__, url_prefix="/api/heritages")
+
+
+HERITAGE_LIST_QUERY = ListQueryConfig(
+    default_sort_by="name",
+    filters=(
+        FilterSpec(("region",), lambda heritage: heritage.region),
+        FilterSpec(("religion", "primary_religion"), lambda heritage: heritage.primary_religion),
+    ),
+    sort_aliases={"name": "name"},
+    sort_specs={"name": SortSpec(lambda heritage: heritage.name)},
+    search_fields=(),
+)
 
 
 @heritage_bp.get("")
 @heritage_bp.get("/")
 def get_cultures():
-    page = parse_page(request.args.get("page"))
-    per_page = clamp_per_page(
-        request.args.get("per_page"),
-        current_app.config["API_PAGE_SIZE_DEFAULT"],
-        current_app.config["API_PAGE_SIZE_MAX"],
-    )
-
-    query = Heritage.query.order_by(Heritage.name.asc())
-    pagination = query.paginate(page=page, per_page=per_page, error_out=False)
-
     return jsonify(
-        paginated_payload(
-            [serialize_heritage_summary(item) for item in pagination.items],
-            page,
-            per_page,
-            pagination.total,
+        build_list_payload(
+            Heritage.query.all(),
+            request.args,
+            HERITAGE_LIST_QUERY,
+            serialize_heritage_summary,
+            current_app.config["API_PAGE_SIZE_DEFAULT"],
+            current_app.config["API_PAGE_SIZE_MAX"],
         )
     )
 

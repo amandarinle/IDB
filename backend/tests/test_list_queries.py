@@ -1,5 +1,5 @@
 from extensions import db
-from models import Restaurant
+from models import Heritage, Restaurant
 
 
 def _non_empty_strings(items, field_name):
@@ -79,3 +79,14 @@ def test_restaurants_invalid_sort_falls_back_to_name_ascending(client):
     payload = response.get_json()
     names = _non_empty_strings(payload["items"], "name")
     _assert_casefold_sorted(names)
+
+
+def test_heritages_support_region_and_religion_filters(client):
+    response = client.get("/api/heritages?region=East%20Asia&religion=Shinto%20and%20Buddhism")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["total_items"] == 1
+    assert payload["items"][0]["name"] == "Japanese"
+    assert payload["items"][0]["region"] == "East Asia"
+    assert payload["items"][0]["primary_religion"] == "Shinto and Buddhism"
