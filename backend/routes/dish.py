@@ -14,8 +14,19 @@ DISH_LIST_QUERY = ListQueryConfig(
         FilterSpec(("cuisine",), lambda dish: dish.cuisine),
         FilterSpec(("type", "dish_type"), lambda dish: dish.dish_type),
     ),
-    sort_aliases={"name": "name"},
-    sort_specs={"name": SortSpec(lambda dish: dish.name)},
+    sort_aliases={
+        "name": "name",
+        "cuisine": "cuisine",
+        "type": "type",
+        "dish_type": "type",
+        "significance": "significance",
+    },
+    sort_specs={
+        "name": SortSpec(lambda dish: dish.name),
+        "cuisine": SortSpec(lambda dish: dish.cuisine),
+        "type": SortSpec(lambda dish: dish.dish_type),
+        "significance": SortSpec(lambda dish: dish.significance),
+    },
     search_fields=(),
 )
 

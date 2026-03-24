@@ -142,3 +142,29 @@ def test_dishes_support_cuisine_and_type_filters(client):
     assert payload["items"][0]["name"] == "Pozole"
     assert payload["items"][0]["cuisine"] == "Mexican"
     assert payload["items"][0]["dish_type"] == "Soup"
+
+
+def test_dishes_support_all_sort_controls(client):
+    response = client.get("/api/dishes?sort_by=name&sort_order=asc&per_page=50")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    names = _non_empty_strings(payload["items"], "name")
+    _assert_casefold_sorted(names)
+
+    response = client.get("/api/dishes?sort_by=cuisine&sort_order=desc&per_page=50")
+    payload = response.get_json()
+    cuisines = _non_empty_strings(payload["items"], "cuisine")
+    _assert_casefold_sorted(cuisines, reverse=True)
+
+    response = client.get("/api/dishes?sort_by=type&sort_order=asc&per_page=50")
+    payload = response.get_json()
+    dish_types = _non_empty_strings(payload["items"], "dish_type")
+    _assert_casefold_sorted(dish_types)
+
+    response = client.get("/api/dishes?sort_by=significance&sort_order=asc&per_page=50")
+    payload = response.get_json()
+    significances = _non_empty_strings(payload["items"], "significance")
+    _assert_casefold_sorted(significances)
+
+
