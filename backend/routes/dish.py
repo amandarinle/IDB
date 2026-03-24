@@ -2,7 +2,7 @@ from flask import Blueprint, current_app, jsonify, request
 
 from extensions import db
 from models import Dish
-from querying import FilterSpec, ListQueryConfig, SortSpec, build_list_payload
+from querying import FilterSpec, ListQueryConfig, SearchField, SortSpec, build_list_payload
 from serializers import serialize_dish_detail, serialize_dish_summary
 
 dish_bp = Blueprint("dishes", __name__, url_prefix="/api/dishes")
@@ -27,7 +27,15 @@ DISH_LIST_QUERY = ListQueryConfig(
         "type": SortSpec(lambda dish: dish.dish_type),
         "significance": SortSpec(lambda dish: dish.significance),
     },
-    search_fields=(),
+    search_fields=(
+        SearchField("name", lambda dish: dish.name, weight=10),
+        SearchField("cuisine", lambda dish: dish.cuisine, weight=7),
+        SearchField("dish_type", lambda dish: dish.dish_type, weight=6),
+        SearchField("significance", lambda dish: dish.significance, weight=5),
+        SearchField("short_description", lambda dish: dish.short_description, weight=4),
+        SearchField("ingredients", lambda dish: dish.ingredients, weight=4),
+        SearchField("story_text", lambda dish: dish.story_text, weight=2),
+    ),
 )
 
 

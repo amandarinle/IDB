@@ -168,3 +168,15 @@ def test_dishes_support_all_sort_controls(client):
     _assert_casefold_sorted(significances)
 
 
+def test_dishes_search_supports_quoted_terms_and_highlights_matches(client):
+    response = client.get('/api/dishes?search="sour soup" filipino')
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["total_items"] == 1
+
+    result = payload["items"][0]
+    assert result["name"] == "Sinigang"
+    assert result["search_meta"]["matched_terms"] == ["sour soup", "filipino"]
+    assert "short_description" in result["search_meta"]["highlights"]
+    assert any(segment["match"] for segment in result["search_meta"]["highlights"]["short_description"])
