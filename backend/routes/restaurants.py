@@ -14,8 +14,23 @@ RESTAURANT_LIST_QUERY = ListQueryConfig(
         FilterSpec(("cuisine", "cuisine_label"), lambda restaurant: restaurant.cuisine_label),
         FilterSpec(("city",), lambda restaurant: restaurant.city),
     ),
-    sort_aliases={"name": "name"},
-    sort_specs={"name": SortSpec(lambda restaurant: restaurant.name)},
+    sort_aliases={
+        "name": "name",
+        "cuisine": "cuisine",
+        "cuisine_label": "cuisine",
+        "city": "city",
+        "year": "year",
+        "year_founded": "year",
+        "heritage": "heritage",
+        "heritage_summary": "heritage",
+    },
+    sort_specs={
+        "name": SortSpec(lambda restaurant: restaurant.name),
+        "cuisine": SortSpec(lambda restaurant: restaurant.cuisine_label),
+        "city": SortSpec(lambda restaurant: restaurant.city),
+        "year": SortSpec(lambda restaurant: restaurant.year_founded, value_type="number"),
+        "heritage": SortSpec(lambda restaurant: restaurant.heritage_summary),
+    },
     search_fields=(),
 )
 

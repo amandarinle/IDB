@@ -1,3 +1,15 @@
+from extensions import db
+from models import Restaurant
+
+
+def _non_empty_strings(items, field_name):
+    return [item[field_name] for item in items if item.get(field_name)]
+
+
+def _assert_casefold_sorted(values, reverse=False):
+    assert values == sorted(values, key=str.casefold, reverse=reverse)
+
+
 def test_restaurants_support_cuisine_and_city_filters(client):
     response = client.get("/api/restaurants?cuisine=Mexican&city=Austin")
 
@@ -7,3 +19,48 @@ def test_restaurants_support_cuisine_and_city_filters(client):
     assert payload["items"][0]["name"] == "Austin Mexican House"
     assert payload["items"][0]["cuisine_label"] == "Mexican"
     assert payload["items"][0]["city"] == "Austin"
+
+
+def test_restaurants_support_all_string_sort_controls(client):
+    response = client.get("/api/restaurants?sort_by=heritage&sort_order=asc&per_page=50")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    heritage_summaries = _non_empty_strings(payload["items"], "heritage_summary")
+    _assert_casefold_sorted(heritage_summaries)
+
+    response = client.get("/api/restaurants?sort_by=cuisine&sort_order=desc&per_page=50")
+    payload = response.get_json()
+    cuisines = _non_empty_strings(payload["items"], "cuisine_label")
+    _assert_casefold_sorted(cuisines, reverse=True)
+
+    response = client.get("/api/restaurants?sort_by=city&sort_order=asc&per_page=50")
+    payload = response.get_json()
+    cities = _non_empty_strings(payload["items"], "city")
+    _assert_casefold_sorted(cities)
+
+
+def test_restaurants_year_sort_places_known_years_first_and_missing_last(client, app):
+    with app.app_context():
+        restaurants = Restaurant.query.order_by(Restaurant.id.asc()).limit(3).all()
+        restaurants[0].year_founded = 1995
+        restaurants[1].year_founded = 1982
+        restaurants[2].year_founded = 2010
+        db.session.commit()
+
+    response = client.get("/api/restaurants?sort_by=year&sort_order=asc&per_page=50")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    known_years = [item["year_founded"] for item in payload["items"] if item["year_founded"] is not None][:3]
+    assert known_years == [1982, 1995, 2010]
+    assert payload["items"][-1]["year_founded"] is None
+
+
+def test_restaurants_invalid_sort_falls_back_to_name_ascending(client):
+    response = client.get("/api/restaurants?sort_by=not-a-field&sort_order=desc&per_page=50")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    names = _non_empty_strings(payload["items"], "name")
+    _assert_casefold_sorted(names)
