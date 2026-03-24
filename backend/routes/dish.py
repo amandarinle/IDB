@@ -2,31 +2,35 @@ from flask import Blueprint, current_app, jsonify, request
 
 from extensions import db
 from models import Dish
+from querying import FilterSpec, ListQueryConfig, SortSpec, build_list_payload
 from serializers import serialize_dish_detail, serialize_dish_summary
-from utils import clamp_per_page, paginated_payload, parse_page
 
 dish_bp = Blueprint("dishes", __name__, url_prefix="/api/dishes")
+
+
+DISH_LIST_QUERY = ListQueryConfig(
+    default_sort_by="name",
+    filters=(
+        FilterSpec(("cuisine",), lambda dish: dish.cuisine),
+        FilterSpec(("type", "dish_type"), lambda dish: dish.dish_type),
+    ),
+    sort_aliases={"name": "name"},
+    sort_specs={"name": SortSpec(lambda dish: dish.name)},
+    search_fields=(),
+)
 
 
 @dish_bp.get("")
 @dish_bp.get("/")
 def get_dishes():
-    page = parse_page(request.args.get("page"))
-    per_page = clamp_per_page(
-        request.args.get("per_page"),
-        current_app.config["API_PAGE_SIZE_DEFAULT"],
-        current_app.config["API_PAGE_SIZE_MAX"],
-    )
-
-    query = Dish.query.order_by(Dish.name.asc())
-    pagination = query.paginate(page=page, per_page=per_page, error_out=False)
-
     return jsonify(
-        paginated_payload(
-            [serialize_dish_summary(item) for item in pagination.items],
-            page,
-            per_page,
-            pagination.total,
+        build_list_payload(
+            Dish.query.all(),
+            request.args,
+            DISH_LIST_QUERY,
+            serialize_dish_summary,
+            current_app.config["API_PAGE_SIZE_DEFAULT"],
+            current_app.config["API_PAGE_SIZE_MAX"],
         )
     )
 

@@ -131,3 +131,14 @@ def test_heritages_search_matches_across_country_and_religion_fields(client):
     assert result["name"] == "Ethiopian"
     assert "country_name" in result["search_meta"]["highlights"]
     assert "primary_religion" in result["search_meta"]["highlights"]
+
+
+def test_dishes_support_cuisine_and_type_filters(client):
+    response = client.get("/api/dishes?cuisine=Mexican&type=Soup")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["total_items"] == 1
+    assert payload["items"][0]["name"] == "Pozole"
+    assert payload["items"][0]["cuisine"] == "Mexican"
+    assert payload["items"][0]["dish_type"] == "Soup"
