@@ -57,6 +57,21 @@ def test_restaurants_year_sort_places_known_years_first_and_missing_last(client,
     assert payload["items"][-1]["year_founded"] is None
 
 
+def test_restaurants_search_handles_many_terms_and_returns_highlight_metadata(client):
+    response = client.get("/api/restaurants?search=austin mexican")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["total_items"] == 1
+
+    result = payload["items"][0]
+    assert result["name"] == "Austin Mexican House"
+    assert result["search_meta"]["matched_terms"] == ["austin", "mexican"]
+    assert "name" in result["search_meta"]["highlights"]
+    assert any(segment["match"] for segment in result["search_meta"]["highlights"]["name"])
+    assert "".join(segment["text"] for segment in result["search_meta"]["highlights"]["name"]) == result["name"]
+
+
 def test_restaurants_invalid_sort_falls_back_to_name_ascending(client):
     response = client.get("/api/restaurants?sort_by=not-a-field&sort_order=desc&per_page=50")
 

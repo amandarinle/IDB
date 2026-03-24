@@ -2,7 +2,7 @@ from flask import Blueprint, current_app, jsonify, request
 
 from extensions import db
 from models import Restaurant
-from querying import FilterSpec, ListQueryConfig, SortSpec, build_list_payload
+from querying import FilterSpec, ListQueryConfig, SearchField, SortSpec, build_list_payload
 from serializers import serialize_restaurant_detail, serialize_restaurant_summary
 
 restaurants_bp = Blueprint("restaurants", __name__, url_prefix="/api/restaurants")
@@ -31,7 +31,14 @@ RESTAURANT_LIST_QUERY = ListQueryConfig(
         "year": SortSpec(lambda restaurant: restaurant.year_founded, value_type="number"),
         "heritage": SortSpec(lambda restaurant: restaurant.heritage_summary),
     },
-    search_fields=(),
+    search_fields=(
+        SearchField("name", lambda restaurant: restaurant.name, weight=10),
+        SearchField("city", lambda restaurant: restaurant.city, weight=6),
+        SearchField("cuisine_label", lambda restaurant: restaurant.cuisine_label, weight=7),
+        SearchField("heritage_summary", lambda restaurant: restaurant.heritage_summary, weight=5),
+        SearchField("short_description", lambda restaurant: restaurant.short_description, weight=4),
+        SearchField("about_text", lambda restaurant: restaurant.about_text, weight=2),
+    ),
 )
 
 
