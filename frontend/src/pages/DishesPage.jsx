@@ -1,180 +1,117 @@
-import { useEffect, useState, useMemo } from "react";
-import { Container, Row, Col, Card, Form, Pagination } from "react-bootstrap";
-import { Link } from "react-router-dom";
-import { fetchDishes } from "../api";
+import { useEffect, useState } from "react";
+import { Container, Row, Form, Pagination } from "react-bootstrap";
+import DishCard from "../components/DishCard";
+import { API_BASE } from "../api";
 
 const PER_PAGE = 9;
 
 function DishesPage() {
-  const [allDishes, setAllDishes] = useState([]);
+  const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [totalItems, setTotalItems] = useState(0);
-
-  // Filter state
-  const [filterCuisine, setFilterCuisine] = useState("");
-  const [filterType, setFilterType] = useState("");
-
-  // Sort state
-  const [sortField, setSortField] = useState("name");
-  const [sortDir, setSortDir] = useState("asc");
-
-  // Pagination
+  const [totalPages, setTotalPages] = useState(1);
   const [page, setPage] = useState(1);
 
+  const [search, setSearch] = useState("");
+  const [filterCuisine, setFilterCuisine] = useState("");
+  const [filterType, setFilterType] = useState("");
+  const [sortBy, setSortBy] = useState("name");
+  const [sortOrder, setSortOrder] = useState("asc");
+
+  const [cuisineOptions, setCuisineOptions] = useState([]);
+  const [typeOptions, setTypeOptions] = useState([]);
+
   useEffect(() => {
-    fetchDishes(1, 200)
+    fetch(`${API_BASE}/dishes?page=1&per_page=200`)
+      .then((r) => r.json())
       .then((data) => {
-        setAllDishes(data.items || []);
-        setTotalItems(data.total_items || 0);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error("Error fetching dishes:", err);
-        setLoading(false);
+        const items = data.items || [];
+        setCuisineOptions([...new Set(items.map((d) => d.cuisine).filter(Boolean))].sort());
+        setTypeOptions([...new Set(items.map((d) => d.dish_type).filter(Boolean))].sort());
       });
   }, []);
 
-  const cuisineOptions = useMemo(() => {
-    return [...new Set(allDishes.map((d) => d.cuisine).filter(Boolean))].sort();
-  }, [allDishes]);
+  useEffect(() => {
+    setLoading(true);
+    const params = new URLSearchParams();
+    params.set("page", page);
+    params.set("per_page", PER_PAGE);
+    if (search) params.set("search", search);
+    if (filterCuisine) params.set("cuisine", filterCuisine);
+    if (filterType) params.set("type", filterType);
+    if (sortBy) params.set("sort_by", sortBy);
+    if (sortOrder) params.set("sort_order", sortOrder);
 
-  const typeOptions = useMemo(() => {
-    return [...new Set(allDishes.map((d) => d.dish_type).filter(Boolean))].sort();
-  }, [allDishes]);
+    fetch(`${API_BASE}/dishes?${params.toString()}`)
+      .then((r) => r.json())
+      .then((data) => {
+        setItems(data.items || []);
+        setTotalItems(data.total_items || 0);
+        setTotalPages(data.total_pages || 1);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, [page, search, filterCuisine, filterType, sortBy, sortOrder]);
 
-  const filtered = useMemo(() => {
-    let list = [...allDishes];
-    if (filterCuisine) list = list.filter((d) => d.cuisine === filterCuisine);
-    if (filterType) list = list.filter((d) => d.dish_type === filterType);
-
-    list.sort((a, b) => {
-      let aVal = a[sortField] ?? "";
-      let bVal = b[sortField] ?? "";
-      if (typeof aVal === "string") aVal = aVal.toLowerCase();
-      if (typeof bVal === "string") bVal = bVal.toLowerCase();
-      if (aVal < bVal) return sortDir === "asc" ? -1 : 1;
-      if (aVal > bVal) return sortDir === "asc" ? 1 : -1;
-      return 0;
-    });
-    return list;
-  }, [allDishes, filterCuisine, filterType, sortField, sortDir]);
-
-  useEffect(() => { setPage(1); }, [filterCuisine, filterType, sortField, sortDir]);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
-  const pageItems = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
-
-  const handleSort = (field) => {
-    if (sortField === field) {
-      setSortDir((d) => (d === "asc" ? "desc" : "asc"));
-    } else {
-      setSortField(field);
-      setSortDir("asc");
-    }
-  };
-
-  const SortArrow = ({ field }) => {
-    if (sortField !== field) return <span className="text-muted ms-1">↕</span>;
-    return <span className="ms-1">{sortDir === "asc" ? "↑" : "↓"}</span>;
-  };
+  useEffect(() => { setPage(1); }, [search, filterCuisine, filterType, sortBy, sortOrder]);
 
   return (
-    <Container className="mt-5">
-      <h1 className="text-center mb-2">Signature Dishes</h1>
-      <p className="text-center text-muted mb-4">
-        Showing {filtered.length} of {totalItems} dishes
-        {(filterCuisine || filterType) && " (filtered)"}
-        {" — "}Page {page} of {totalPages}
-      </p>
+    <Container className="mt-4">
+      <h2>Dishes</h2>
+      <p className="text-muted">{totalItems} dishes</p>
 
-      {/* Filters + Sort Controls */}
-      <Row className="mb-4 g-2 align-items-end">
-        <Col xs={12} md={3}>
-          <Form.Label className="fw-semibold">Filter by Cuisine</Form.Label>
+      <Row className="mb-4 g-2">
+        <Form.Group className="col-12 col-md-4">
+          <Form.Control
+            type="text"
+            placeholder="Search dishes..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </Form.Group>
+        <Form.Group className="col-6 col-md-2">
           <Form.Select value={filterCuisine} onChange={(e) => setFilterCuisine(e.target.value)}>
             <option value="">All Cuisines</option>
-            {cuisineOptions.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
+            {cuisineOptions.map((c) => <option key={c} value={c}>{c}</option>)}
           </Form.Select>
-        </Col>
-        <Col xs={12} md={3}>
-          <Form.Label className="fw-semibold">Filter by Type</Form.Label>
+        </Form.Group>
+        <Form.Group className="col-6 col-md-2">
           <Form.Select value={filterType} onChange={(e) => setFilterType(e.target.value)}>
             <option value="">All Types</option>
-            {typeOptions.map((t) => (
-              <option key={t} value={t}>{t}</option>
-            ))}
+            {typeOptions.map((t) => <option key={t} value={t}>{t}</option>)}
           </Form.Select>
-        </Col>
-        <Col xs={12} md={4}>
-          <Form.Label className="fw-semibold">Sort by</Form.Label>
-          <div className="d-flex gap-2 flex-wrap">
-            {[
-              { field: "name", label: "Name" },
-              { field: "cuisine", label: "Cuisine" },
-              { field: "dish_type", label: "Type" },
-              { field: "significance", label: "Significance" },
-            ].map(({ field, label }) => (
-              <button
-                key={field}
-                onClick={() => handleSort(field)}
-                className={`btn btn-sm ${sortField === field ? "btn-primary" : "btn-outline-secondary"}`}
-              >
-                {label}<SortArrow field={field} />
-              </button>
-            ))}
-          </div>
-        </Col>
-        <Col xs={12} md={2}>
-          {(filterCuisine || filterType) && (
-            <button
-              className="btn btn-sm btn-outline-danger mt-3"
-              onClick={() => { setFilterCuisine(""); setFilterType(""); }}
-            >
-              Clear Filters
-            </button>
-          )}
-        </Col>
+        </Form.Group>
+        <Form.Group className="col-6 col-md-2">
+          <Form.Select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+            <option value="name">Name</option>
+            <option value="cuisine">Cuisine</option>
+            <option value="dish_type">Type</option>
+            <option value="significance">Significance</option>
+          </Form.Select>
+        </Form.Group>
+        <Form.Group className="col-6 col-md-2">
+          <Form.Select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </Form.Select>
+        </Form.Group>
       </Row>
 
       {loading ? (
         <p className="text-center">Loading...</p>
-      ) : pageItems.length === 0 ? (
-        <p className="text-center text-muted">No dishes match your filters.</p>
+      ) : items.length === 0 ? (
+        <p className="text-center text-muted">No dishes match your search.</p>
       ) : (
         <Row>
-          {pageItems.map((dish) => (
-            <Col xs={12} md={6} lg={4} className="mb-4" key={dish.id}>
-              <Card className="h-100">
-                <Card.Img
-                  variant="top"
-                  src={(dish.image_urls && dish.image_urls[0]) || "/Photos/chilaquiles.jpg"}
-                  alt={dish.name}
-                  style={{ height: "200px", objectFit: "cover" }}
-                />
-                <Card.Body>
-                  <Card.Title>{dish.name}</Card.Title>
-                  <Card.Text><strong>Cuisine:</strong> {dish.cuisine}</Card.Text>
-                  <Card.Text><strong>Ingredients:</strong> {(dish.ingredients || []).join(", ")}</Card.Text>
-                  <Card.Text><strong>Type:</strong> {dish.dish_type}</Card.Text>
-                  {dish.allergy_concerns && (
-                    <Card.Text className="text-danger"><strong>Allergy Concerns:</strong> {dish.allergy_concerns}</Card.Text>
-                  )}
-                  <Card.Text><strong>Significance:</strong> {dish.significance}</Card.Text>
-                  <Link to={`/dishes/${dish.id}`} className="btn btn-primary">
-                    Learn More
-                  </Link>
-                </Card.Body>
-              </Card>
-            </Col>
+          {items.map((dish) => (
+            <DishCard key={dish.id} item={dish} searchMeta={dish.search_meta} />
           ))}
         </Row>
       )}
 
-      {/* Pagination */}
+      <p className="text-center text-muted">Page {page} of {totalPages}</p>
       {totalPages > 1 && (
-        <div className="d-flex justify-content-center mt-4">
+        <div className="d-flex justify-content-center mt-2">
           <Pagination>
             <Pagination.First onClick={() => setPage(1)} disabled={page === 1} />
             <Pagination.Prev onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} />
