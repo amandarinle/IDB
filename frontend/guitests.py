@@ -187,6 +187,34 @@ class TestAboutPage(unittest.TestCase):
         hrefs = [l.get_attribute("href") or "" for l in links]
         self.assertTrue(any("gitlab.com" in h for h in hrefs))
 
+class TestSearchPage(unittest.TestCase):
+    def setUp(self):
+        self.driver = get_driver()
+        self.wait = WebDriverWait(self.driver, 15)
+
+    def tearDown(self):
+        self.driver.quit()
+
+    def test_search_page_loads(self):
+        """Search page loads successfully."""
+        self.driver.get(f"{BASE_URL}/search")
+        heading = self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "h2")))
+        self.assertIn("Search", heading.text)
+
+    def test_search_returns_results(self):
+        """Searching for 'mexican' returns results."""
+        self.driver.get(f"{BASE_URL}/search?q=mexican")
+        self.wait.until(EC.presence_of_element_located((By.CLASS_NAME, "card")))
+        cards = self.driver.find_elements(By.CLASS_NAME, "card")
+        self.assertGreaterEqual(len(cards), 1)
+
+    def test_search_results_have_learn_more(self):
+        """Search results have Learn More buttons linking to instances."""
+        self.driver.get(f"{BASE_URL}/search?q=mexican")
+        self.wait.until(EC.presence_of_element_located((By.LINK_TEXT, "Learn More")))
+        buttons = self.driver.find_elements(By.LINK_TEXT, "Learn More")
+        self.assertGreaterEqual(len(buttons), 1)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
