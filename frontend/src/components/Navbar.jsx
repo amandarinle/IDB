@@ -13,6 +13,7 @@ function AppNavbar() {
             <Nav.Link as={Link} to="/restaurants">Restaurants</Nav.Link>
             <Nav.Link as={Link} to="/cultures">Cultural Heritage</Nav.Link>
             <Nav.Link as={Link} to="/dishes">Dishes</Nav.Link>
+            <Nav.Link as={Link} to="/search">Search</Nav.Link>
             <Nav.Link as={Link} to="/about">About</Nav.Link>
           </Nav>
         </Navbar.Collapse>

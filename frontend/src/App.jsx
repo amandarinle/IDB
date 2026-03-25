@@ -8,6 +8,7 @@ import CultureDetailPage from "./pages/CultureDetailPage";
 import DishesPage from "./pages/DishesPage";
 import DishDetailPage from "./pages/DishDetailPage";
 import AboutPage from "./pages/AboutPage";
+import SearchPage from "./pages/SearchPage";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/dishes" element={<DishesPage />} />
         <Route path="/dishes/:id" element={<DishDetailPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/search" element={<SearchPage />} />
       </Routes>
     </Router>
   );
