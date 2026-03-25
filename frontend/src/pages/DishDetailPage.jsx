@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Container, Row, Col, Card } from "react-bootstrap";
 import { fetchDishById } from "../api";
+import RestaurantCard from "../components/RestaurantCard";
+import HeritageCard from "../components/HeritageCard";
 
 function DishDetailPage() {
   const { id } = useParams();
@@ -95,19 +97,7 @@ function DishDetailPage() {
           <h3 className="mb-3">Related Restaurants</h3>
           <Row className="mb-4">
             {dish.related_restaurants.slice(0, 3).map((r) => (
-              <Col md={4} className="mb-4" key={r.id}>
-                <Card className="h-100">
-                  <Card.Img variant="top" src={r.image_url || "/Photos/restaurant1.png"} alt={r.name} style={{ height: "200px", objectFit: "cover" }} />
-                  <Card.Body>
-                    <Card.Title>{r.name}</Card.Title>
-                    <Card.Text><strong>Cuisine:</strong> {r.cuisine_label}</Card.Text>
-                    <Card.Text><strong>City:</strong> {r.city}, {r.state}</Card.Text>
-                    <Card.Text><strong>Year Founded:</strong> {r.year_founded || "N/A"}</Card.Text>
-                    <Card.Text><strong>Heritage:</strong> {r.heritage_summary || "N/A"}</Card.Text>
-                    <Link to={`/restaurants/${r.id}`} className="btn btn-primary">Learn More</Link>
-                  </Card.Body>
-                </Card>
-              </Col>
+              <RestaurantCard key={r.id} item={r} />
             ))}
           </Row>
         </>
@@ -118,20 +108,7 @@ function DishDetailPage() {
           <h3 className="mb-3">Related Cultural Heritages</h3>
           <Row className="mb-4">
             {dish.related_heritages.slice(0, 3).map((heritage) => (
-              <Col md={4} className="mb-4" key={heritage.id}>
-                <Card className="h-100">
-                  <Card.Img variant="top" src={heritage.flag_image_url || "/Photos/Flag_of_Mexico.jpg"} alt={heritage.name} style={{ height: "200px", objectFit: "cover" }} />
-                  <Card.Body>
-                    <Card.Title>{heritage.name}</Card.Title>
-                    <Card.Text><strong>Country:</strong> {heritage.country_name}</Card.Text>
-                    <Card.Text><strong>Region:</strong> {heritage.region}</Card.Text>
-                    <Card.Text><strong>Migration Period:</strong> {heritage.migration_period}</Card.Text>
-                    <Card.Text><strong>Primary Religion:</strong> {heritage.primary_religion}</Card.Text>
-                    <Card.Text><strong>Restaurants:</strong> {heritage.num_restaurants}</Card.Text>
-                    <Link to={`/cultures/${heritage.id}`} className="btn btn-primary">Learn More</Link>
-                  </Card.Body>
-                </Card>
-              </Col>
+              <HeritageCard key={heritage.id} item={heritage} />
             ))}
           </Row>
         </>
