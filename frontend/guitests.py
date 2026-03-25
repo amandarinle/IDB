@@ -69,7 +69,7 @@ class TestRestaurantsPage(unittest.TestCase):
     def test_restaurants_page_loads(self):
         """Restaurants page loads and shows a heading."""
         self.driver.get(f"{BASE_URL}/restaurants")
-        heading = self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "h1")))
+        heading = self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "h2")))
         self.assertIn("Restaurant", heading.text)
 
     def test_restaurants_page_shows_cards(self):
@@ -107,7 +107,7 @@ class TestCulturesPage(unittest.TestCase):
     def test_cultures_page_loads(self):
         """Cultures page loads and shows a heading."""
         self.driver.get(f"{BASE_URL}/cultures")
-        heading = self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "h1")))
+        heading = self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "h2")))
         self.assertTrue(len(heading.text) > 0)
 
     def test_cultures_page_shows_cards(self):
@@ -138,7 +138,7 @@ class TestDishesPage(unittest.TestCase):
     def test_dishes_page_loads(self):
         """Dishes page loads and shows a heading."""
         self.driver.get(f"{BASE_URL}/dishes")
-        heading = self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "h1")))
+        heading = self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "h2")))
         self.assertIn("Dish", heading.text)
 
     def test_dishes_page_shows_cards(self):
@@ -169,7 +169,7 @@ class TestAboutPage(unittest.TestCase):
     def test_about_page_loads(self):
         """About page loads successfully."""
         self.driver.get(f"{BASE_URL}/about")
-        heading = self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "h1")))
+        heading = self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "h2")))
         self.assertTrue(len(heading.text) > 0)
 
     def test_about_page_has_team_members(self):
