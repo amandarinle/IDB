@@ -1,184 +1,126 @@
-import { useEffect, useState, useMemo } from "react";
-import { Container, Row, Col, Card, Form, Pagination, Badge } from "react-bootstrap";
-import { Link } from "react-router-dom";
-import { fetchRestaurants } from "../api";
+import { useEffect, useState } from "react";
+import { Container, Row, Form, Pagination } from "react-bootstrap";
+import RestaurantCard from "../components/RestaurantCard";
+import { API_BASE } from "../api";
 
 const PER_PAGE = 9;
 
 function RestaurantsPage() {
-  const [allRestaurants, setAllRestaurants] = useState([]);
+  const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [totalItems, setTotalItems] = useState(0);
-
-  // Filter state
-  const [filterCuisine, setFilterCuisine] = useState("");
-  const [filterCity, setFilterCity] = useState("");
-
-  // Sort state
-  const [sortField, setSortField] = useState("name");
-  const [sortDir, setSortDir] = useState("asc");
-
-  // Pagination state
+  const [totalPages, setTotalPages] = useState(1);
   const [page, setPage] = useState(1);
 
+  // Filter + sort + search state
+  const [search, setSearch] = useState("");
+  const [filterCuisine, setFilterCuisine] = useState("");
+  const [filterCity, setFilterCity] = useState("");
+  const [sortBy, setSortBy] = useState("name");
+  const [sortOrder, setSortOrder] = useState("asc");
+
+  // For populating filter dropdowns
+  const [cuisineOptions, setCuisineOptions] = useState([]);
+  const [cityOptions, setCityOptions] = useState([]);
+
+  // Fetch filter options once on mount
   useEffect(() => {
-    // Fetch all items (large per_page) so we can filter/sort client-side
-    fetchRestaurants(1, 200)
+    fetch(`${API_BASE}/restaurants?page=1&per_page=200`)
+      .then((r) => r.json())
       .then((data) => {
-        setAllRestaurants(data.items || []);
-        setTotalItems(data.total_items || 0);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error("Error fetching restaurants:", err);
-        setLoading(false);
+        const items = data.items || [];
+        setCuisineOptions([...new Set(items.map((r) => r.cuisine_label).filter(Boolean))].sort());
+        setCityOptions([...new Set(items.map((r) => r.city).filter(Boolean))].sort());
       });
   }, []);
 
-  // Unique filter options
-  const cuisineOptions = useMemo(() => {
-    const vals = [...new Set(allRestaurants.map((r) => r.cuisine_label).filter(Boolean))].sort();
-    return vals;
-  }, [allRestaurants]);
+  // Fetch from backend whenever filters/sort/search/page change
+  useEffect(() => {
+    setLoading(true);
+    const params = new URLSearchParams();
+    params.set("page", page);
+    params.set("per_page", PER_PAGE);
+    if (search) params.set("search", search);
+    if (filterCuisine) params.set("cuisine", filterCuisine);
+    if (filterCity) params.set("city", filterCity);
+    if (sortBy) params.set("sort_by", sortBy);
+    if (sortOrder) params.set("sort_order", sortOrder);
 
-  const cityOptions = useMemo(() => {
-    const vals = [...new Set(allRestaurants.map((r) => r.city).filter(Boolean))].sort();
-    return vals;
-  }, [allRestaurants]);
+    fetch(`${API_BASE}/restaurants?${params.toString()}`)
+      .then((r) => r.json())
+      .then((data) => {
+        setItems(data.items || []);
+        setTotalItems(data.total_items || 0);
+        setTotalPages(data.total_pages || 1);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, [page, search, filterCuisine, filterCity, sortBy, sortOrder]);
 
-  // Filtered + sorted list
-  const filtered = useMemo(() => {
-    let list = [...allRestaurants];
-    if (filterCuisine) list = list.filter((r) => r.cuisine_label === filterCuisine);
-    if (filterCity) list = list.filter((r) => r.city === filterCity);
-
-    list.sort((a, b) => {
-      let aVal = a[sortField] ?? "";
-      let bVal = b[sortField] ?? "";
-      if (typeof aVal === "string") aVal = aVal.toLowerCase();
-      if (typeof bVal === "string") bVal = bVal.toLowerCase();
-      if (aVal < bVal) return sortDir === "asc" ? -1 : 1;
-      if (aVal > bVal) return sortDir === "asc" ? 1 : -1;
-      return 0;
-    });
-    return list;
-  }, [allRestaurants, filterCuisine, filterCity, sortField, sortDir]);
-
-  // Reset to page 1 when filters/sort change
-  useEffect(() => { setPage(1); }, [filterCuisine, filterCity, sortField, sortDir]);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
-  const pageItems = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
-
-  const handleSort = (field) => {
-    if (sortField === field) {
-      setSortDir((d) => (d === "asc" ? "desc" : "asc"));
-    } else {
-      setSortField(field);
-      setSortDir("asc");
-    }
-  };
-
-  const SortArrow = ({ field }) => {
-    if (sortField !== field) return <span className="text-muted ms-1">↕</span>;
-    return <span className="ms-1">{sortDir === "asc" ? "↑" : "↓"}</span>;
-  };
+  // Reset to page 1 when filters change
+  useEffect(() => { setPage(1); }, [search, filterCuisine, filterCity, sortBy, sortOrder]);
 
   return (
-    <Container className="mt-5">
-      <h1 className="text-center mb-2">Restaurants</h1>
-      <p className="text-center text-muted mb-4">
-        Showing {filtered.length} of {totalItems} restaurants
-        {(filterCuisine || filterCity) && " (filtered)"}
-        {" — "}Page {page} of {totalPages}
-      </p>
+    <Container className="mt-4">
+      <h2>Restaurants</h2>
+      <p className="text-muted">{totalItems} restaurants</p>
 
-      {/* Filters + Sort Controls */}
-      <Row className="mb-4 g-2 align-items-end">
-        <Col xs={12} md={3}>
-          <Form.Label className="fw-semibold">Filter by Cuisine</Form.Label>
+      {/* Search + Filter + Sort controls */}
+      <Row className="mb-4 g-2">
+        <Form.Group className="col-12 col-md-4">
+          <Form.Control
+            type="text"
+            placeholder="Search restaurants..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </Form.Group>
+        <Form.Group className="col-6 col-md-2">
           <Form.Select value={filterCuisine} onChange={(e) => setFilterCuisine(e.target.value)}>
             <option value="">All Cuisines</option>
-            {cuisineOptions.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
+            {cuisineOptions.map((c) => <option key={c} value={c}>{c}</option>)}
           </Form.Select>
-        </Col>
-        <Col xs={12} md={3}>
-          <Form.Label className="fw-semibold">Filter by City</Form.Label>
+        </Form.Group>
+        <Form.Group className="col-6 col-md-2">
           <Form.Select value={filterCity} onChange={(e) => setFilterCity(e.target.value)}>
             <option value="">All Cities</option>
-            {cityOptions.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
+            {cityOptions.map((c) => <option key={c} value={c}>{c}</option>)}
           </Form.Select>
-        </Col>
-        <Col xs={12} md={4}>
-          <Form.Label className="fw-semibold">Sort by</Form.Label>
-          <div className="d-flex gap-2 flex-wrap">
-            {[
-              { field: "name", label: "Name" },
-              { field: "cuisine_label", label: "Cuisine" },
-              { field: "city", label: "City" },
-              { field: "year_founded", label: "Year" },
-              { field: "heritage_summary", label: "Heritage" },
-            ].map(({ field, label }) => (
-              <button
-                key={field}
-                onClick={() => handleSort(field)}
-                className={`btn btn-sm ${sortField === field ? "btn-primary" : "btn-outline-secondary"}`}
-              >
-                {label}<SortArrow field={field} />
-              </button>
-            ))}
-          </div>
-        </Col>
-        <Col xs={12} md={2}>
-          {(filterCuisine || filterCity) && (
-            <button
-              className="btn btn-sm btn-outline-danger mt-3"
-              onClick={() => { setFilterCuisine(""); setFilterCity(""); }}
-            >
-              Clear Filters
-            </button>
-          )}
-        </Col>
+        </Form.Group>
+        <Form.Group className="col-6 col-md-2">
+          <Form.Select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+            <option value="name">Name</option>
+            <option value="city">City</option>
+            <option value="year_founded">Year Founded</option>
+            <option value="cuisine_label">Cuisine</option>
+            <option value="heritage_summary">Heritage</option>
+          </Form.Select>
+        </Form.Group>
+        <Form.Group className="col-6 col-md-2">
+          <Form.Select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </Form.Select>
+        </Form.Group>
       </Row>
 
+      {/* Cards */}
       {loading ? (
         <p className="text-center">Loading...</p>
-      ) : pageItems.length === 0 ? (
-        <p className="text-center text-muted">No restaurants match your filters.</p>
+      ) : items.length === 0 ? (
+        <p className="text-center text-muted">No restaurants match your search.</p>
       ) : (
         <Row>
-          {pageItems.map((restaurant) => (
-            <Col xs={12} md={6} lg={4} className="mb-4" key={restaurant.id}>
-              <Card className="h-100">
-                <Card.Img
-                  variant="top"
-                  src={restaurant.image_url || "/Photos/restaurant1.png"}
-                  alt={restaurant.name}
-                  style={{ height: "200px", objectFit: "cover" }}
-                />
-                <Card.Body>
-                  <Card.Title>{restaurant.name}</Card.Title>
-                  <Card.Text><strong>Cuisine:</strong> {restaurant.cuisine_label || "N/A"}</Card.Text>
-                  <Card.Text><strong>City:</strong> {restaurant.city}, {restaurant.state}</Card.Text>
-                  <Card.Text><strong>Year Founded:</strong> {restaurant.year_founded || "N/A"}</Card.Text>
-                  <Card.Text><strong>Heritage:</strong> {restaurant.heritage_summary || "N/A"}</Card.Text>
-                  <Link to={`/restaurants/${restaurant.id}`} className="btn btn-primary">
-                    Learn More
-                  </Link>
-                </Card.Body>
-              </Card>
-            </Col>
+          {items.map((restaurant) => (
+            <RestaurantCard key={restaurant.id} item={restaurant} searchMeta={restaurant.search_meta} />
           ))}
         </Row>
       )}
 
       {/* Pagination */}
+      <p className="text-center text-muted">Page {page} of {totalPages}</p>
       {totalPages > 1 && (
-        <div className="d-flex justify-content-center mt-4">
+        <div className="d-flex justify-content-center mt-2">
           <Pagination>
             <Pagination.First onClick={() => setPage(1)} disabled={page === 1} />
             <Pagination.Prev onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} />
