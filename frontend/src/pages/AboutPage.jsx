@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
 import { Container, Row, Col, Card } from "react-bootstrap";
+import {
+  aggregateCommitCountsFromMain,
+  aggregateIssueCountsByUsername,
+  aggregateUnitTestCountsFromBlameFiles,
+  fetchAllPages,
+  fetchUnitTestBlameFiles,
+  sumCounts
+} from "../lib/aboutStats";
 
 const GITLAB_PROJECT_PATH = "amandaxle2024%2Fcs373-spring-2025-53380_10";
 const GITLAB_API_BASE = `https://gitlab.com/api/v4/projects/${GITLAB_PROJECT_PATH}`;
@@ -10,7 +18,7 @@ const members = [
     key: "amanda-le",
     username: "amandaxle2024",
     aliases: ["amandarinle", "Amanda Le"],
-    testFile: "/tests/amanda_tests.mjs",
+    testFilePath: "tests/amanda_tests.mjs",
     photo: "/Photos/Amenda%20Le.jpeg",
     bio: "Hi, I'm Amanda, and I am from Houston TX. I'm a sophomore CS major, and in my free time I like to run and watch movies.",
     responsibilities: [
@@ -25,7 +33,7 @@ const members = [
     key: "yisu-li",
     username: "BallmanLI",
     aliases: ["wscsnan", "YisuLI", "Yisu Li"],
-    testFile: "/tests/yisu_tests.mjs",
+    testFilePath: "tests/yisu_tests.mjs",
     photo: "/Photos/Yisu%20Li.jpg",
     bio: "Hi! I'm Yisu Li, and I'm from China. I'm a junior majoring in Computer Science. In my spare time, I love playing table tennis and badminton.",
     responsibilities: [
@@ -40,7 +48,7 @@ const members = [
     key: "manushri-malkapurapu",
     username: "manushribm",
     aliases: ["Manushri Malkapurapu"],
-    testFile: "/tests/manushri_tests.mjs",
+    testFilePath: "tests/manushri_tests.mjs",
     photo: "/Photos/Manushri%20Malkapurapu.jpeg",
     bio: "Hi, I'm Manu from Dallas, TX. I'm a sophomore CSB and Finance major, and love working out, watching movies, and going to concerts!",
     responsibilities: [
@@ -55,7 +63,7 @@ const members = [
     key: "david-robertson",
     username: "davidrob",
     aliases: ["Mark Robertson", "David Robertson"],
-    testFile: "/tests/david_tests.mjs",
+    testFilePath: "tests/david_tests.mjs",
     photo: "/Photos/David%20Robertson.JPG",
     bio: "Hello, I'm David. I am a junior CS major from Houston, Texas. I enjoy martial arts, hiking, and snowboarding.",
     responsibilities: [
@@ -67,77 +75,19 @@ const members = [
   }
 ];
 
-function countTests(sourceText) {
-  if (!sourceText) return 0;
-  const lines = sourceText.split("\n");
-  return lines.filter((line) => {
-    const trimmed = line.trim();
-    return !trimmed.startsWith("//") && (trimmed.includes("test(") || trimmed.includes("it("));
-  }).length;
-}
-
-function sumCounts(obj) {
-  return Object.values(obj).reduce((sum, val) => sum + val, 0);
-}
-
-async function fetchAllPages(url) {
-  const allItems = [];
-  let page = 1;
-
-  while (true) {
-    const response = await fetch(`${url}${url.includes("?") ? "&" : "?"}per_page=100&page=${page}`);
-    if (!response.ok) break;
-
-    const items = await response.json();
-    if (!Array.isArray(items)) break;
-
-    allItems.push(...items);
-
-    const nextPage = response.headers.get("x-next-page");
-    if (!nextPage) break;
-
-    page = Number(nextPage);
-  }
-
-  return allItems;
-}
-
 function AboutPage() {
   const [commitCounts, setCommitCounts] = useState({});
   const [issueCounts, setIssueCounts] = useState({});
   const [testCounts, setTestCounts] = useState({});
-  const [totals, setTotals] = useState({
-    commits: 0,
-    issues: 0,
-    tests: 0
-  });
 
   useEffect(() => {
     async function loadUnitTestStats() {
-      const memberCounts = {};
-
-      await Promise.all(
-        members.map(async (member) => {
-          try {
-            const response = await fetch(member.testFile);
-            if (!response.ok) {
-              memberCounts[member.key] = 0;
-              return;
-            }
-            const text = await response.text();
-            memberCounts[member.key] = countTests(text);
-          } catch {
-            memberCounts[member.key] = 0;
-          }
-        })
-      );
-
-      setTestCounts(memberCounts);
-
-      setTotals((prev) => ({
-        ...prev,
-        tests: sumCounts(memberCounts)
-      }));
+      try {
+        const blameFiles = await fetchUnitTestBlameFiles(GITLAB_PROJECT_PATH);
+        setTestCounts(aggregateUnitTestCountsFromBlameFiles(blameFiles, members));
+      } catch (error) {
+        console.error("Failed to load unit test stats:", error);
+      }
     }
 
     async function loadGitLabStats() {
@@ -147,40 +97,11 @@ function AboutPage() {
           fetchAllPages(`${GITLAB_API_BASE}/issues?state=all`)
         ]);
 
-        const commitsByMember = {};
-        const issuesByMember = {};
-
-        members.forEach((member) => {
-          commitsByMember[member.key] = 0;
-          issuesByMember[member.key] = 0;
-        });
-
-        commits.forEach((commit) => {
-          members.forEach((member) => {
-            const authorName = commit.author_name || "";
-            if (member.aliases.some((alias) => authorName.includes(alias))) {
-              commitsByMember[member.key] += 1;
-            }
-          });
-        });
-
-        issues.forEach((issue) => {
-          const assignees = issue.assignees || [];
-          members.forEach((member) => {
-            if (assignees.some((a) => a.username === member.username)) {
-              issuesByMember[member.key] += 1;
-            }
-          });
-        });
+        const commitsByMember = aggregateCommitCountsFromMain(commits, members);
+        const issuesByMember = aggregateIssueCountsByUsername(issues, members);
 
         setCommitCounts(commitsByMember);
         setIssueCounts(issuesByMember);
-
-        setTotals((prev) => ({
-          ...prev,
-          commits: sumCounts(commitsByMember),
-          issues: sumCounts(issuesByMember)
-        }));
       } catch (error) {
         console.error("Failed to load GitLab stats:", error);
       }
@@ -189,6 +110,12 @@ function AboutPage() {
     loadUnitTestStats();
     loadGitLabStats();
   }, []);
+
+  const totals = {
+    commits: sumCounts(commitCounts),
+    issues: sumCounts(issueCounts),
+    tests: sumCounts(testCounts)
+  };
 
   return (
     <Container className="py-5">
