@@ -160,13 +160,16 @@ node --test tests/*_tests.mjs
 This project is configured so every push to `main` will:
 
 1. Run unit tests (`node --test tests/*_tests.mjs`)
-2. Deploy the latest site files to AWS S3
-3. Invalidate CloudFront cache (if distribution ID is provided)
+2. Run backend pytest checks
+3. Build the frontend once with Vite
+4. Deploy the latest site files to AWS S3
+5. Invalidate CloudFront cache (if distribution ID is provided)
 
 ### Required GitLab CI/CD Variables
 
 Add these in GitLab: **Settings → CI/CD → Variables**
 
+- `VITE_API_URL`
 - `AWS_ACCESS_KEY_ID`
 - `AWS_SECRET_ACCESS_KEY`
 - `AWS_DEFAULT_REGION`
@@ -176,5 +179,6 @@ Add these in GitLab: **Settings → CI/CD → Variables**
 ### Result
 
 - Commits/issues stats continue updating dynamically from GitLab API on page load.
-- Unit test counts update automatically after each main deployment because latest `tests/*.mjs` files are synced to S3.
-
+- Unit test counts update automatically because the About page now reads GitLab source directly.
+- The production site updates on every push to `main`.
+- Built asset files are cached aggressively, while HTML is uploaded with `no-cache` headers so the latest page shell is visible immediately after deploy.

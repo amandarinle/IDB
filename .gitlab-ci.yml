@@ -1,5 +1,14 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+default:
+  interruptible: true
+
 stages:
   - test
+  - build
   - deploy
 
 test_frontend_unit_tests:
@@ -9,7 +18,7 @@ test_frontend_unit_tests:
     - node --version
     - node --test tests/*_tests.mjs
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "merge_request_event"'
 
 test_backend_pytest:
   image: python:3.12
@@ -18,9 +27,9 @@ test_backend_pytest:
     - python --version
     - apt-get update -qq && apt-get install -y -qq libpq-dev gcc
     - pip install -r backend/requirements.txt
-    - cd backend && python -m pytest tests -v
+    - PYTHONPATH=backend pytest backend/tests -q
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "merge_request_event"'
 
 test_selenium:
   image: python:3.12
@@ -36,23 +45,48 @@ test_selenium:
     # Run Selenium tests
     - python frontend/guitests.py
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
   allow_failure: true
 
-deploy_to_s3:
+build_frontend:
   image: node:20
-  stage: deploy
+  stage: build
   needs:
     - test_frontend_unit_tests
+    - test_backend_pytest
   script:
-    - cd frontend
-    - npm install
-    - npm run build
-    - apt-get update -qq && apt-get install -y -qq awscli
-    - aws s3 sync dist/ "s3://${S3_BUCKET_NAME}" --delete
+    - test -n "$VITE_API_URL" || (echo "VITE_API_URL is required for production builds" && exit 1)
+    - npm --prefix frontend ci
+    - npm --prefix frontend run build
+  artifacts:
+    paths:
+      - frontend/dist
+    expire_in: 1 day
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
+
+deploy_to_s3:
+  image: amazon/aws-cli:2.17.54
+  stage: deploy
+  needs:
+    - build_frontend
+  environment:
+    name: production
+    url: https://www.diversedishes.me
+  script:
+    - test -d frontend/dist || (echo "frontend/dist artifact is missing" && exit 1)
+    - aws s3 sync frontend/dist/assets/ "s3://${S3_BUCKET_NAME}/assets/" --delete --cache-control "public,max-age=31536000,immutable"
+    - aws s3 sync frontend/dist/ "s3://${S3_BUCKET_NAME}/" --delete --exclude "assets/*" --exclude "*.html" --cache-control "public,max-age=300,must-revalidate"
+    - |
+      find frontend/dist -maxdepth 1 -name "*.html" -print0 | while IFS= read -r -d '' file; do
+        key="$(basename "$file")"
+        aws s3 cp "$file" "s3://${S3_BUCKET_NAME}/${key}" \
+          --cache-control "no-cache, no-store, must-revalidate" \
+          --content-type "text/html; charset=utf-8"
+      done
     - |
       if [ -n "$CLOUDFRONT_DISTRIBUTION_ID" ]; then
         aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*"
       fi
   rules:
-    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
