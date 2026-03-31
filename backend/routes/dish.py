@@ -13,6 +13,7 @@ DISH_LIST_QUERY = ListQueryConfig(
     filters=(
         FilterSpec(("cuisine",), lambda dish: dish.cuisine),
         FilterSpec(("type", "dish_type"), lambda dish: dish.dish_type),
+        FilterSpec(("ingredient", "ingredients"), lambda dish: dish.ingredients),
     ),
     sort_aliases={
         "name": "name",
