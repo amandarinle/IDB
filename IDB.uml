@@ -1,0 +1,67 @@
+@startuml
+
+class Restaurant {
+  id : integer
+  slug : varchar
+  name : varchar
+  city : varchar
+  state : varchar
+  cuisine_label : varchar
+  year_founded : integer
+  heritage_summary : text
+  rating : float
+  price_level : varchar
+  address : varchar
+  phone : varchar
+  website_url : text
+  image_url : text
+  menu_image_url : text
+  short_description : text
+  about_text : text
+  signature_experience_text : text
+  why_go_text : text
+  yelp_business_id : varchar
+  latitude : float
+  longitude : float
+}
+
+class Dish {
+  id : integer
+  slug : varchar
+  name : varchar
+  cuisine : varchar
+  ingredients : json
+  dish_type : varchar
+  significance : text
+  short_description : text
+  story_text : text
+  allergy_concerns : text
+  image_urls : json
+  video_url : text
+  recipe_url : text
+  wikipedia_title : varchar
+  wikipedia_url : text
+}
+
+class Heritage {
+  id : integer
+  slug : varchar
+  name : varchar
+  country_name : varchar
+  region : varchar
+  migration_period : varchar
+  primary_religion : varchar
+  flag_image_url : text
+  map_embed_url : text
+  summary_text : text
+  history_text : text
+  wikipedia_title : varchar
+  wikipedia_url : text
+  gallery_images : json
+}
+
+Restaurant "*" -- "*" Dish : restaurant_dishes
+Restaurant "*" -- "*" Heritage : restaurant_heritages
+Dish "*" -- "*" Heritage : dish_heritages
+
+@enduml
