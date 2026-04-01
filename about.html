@@ -244,6 +244,53 @@
 			</div>
 		</section>
 
+		<section class="mb-5">
+			<h2 class="mb-3">Repository Architecture</h2>
+			<p class="mb-3">
+				This summary is based on the current repository tree and file contents. It highlights where static pages, backend code, frontend code, tests, and report artifacts are located.
+			</p>
+			<div class="table-responsive mb-4">
+				<table class="table table-striped table-bordered align-middle bg-white">
+					<thead class="table-dark">
+						<tr>
+							<th>Path</th>
+							<th>Contents</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Root HTML pages</td>
+							<td>Contains HTML files such as <strong>index.html</strong>, <strong>about.html</strong>, <strong>restaurants.html</strong>, <strong>culture.html</strong>, <strong>dishes.html</strong>, and instance pages like <strong>restaurant1.html</strong>, <strong>culture1.html</strong>, and <strong>dish1.html</strong>.</td>
+						</tr>
+						<tr>
+							<td>css/</td>
+							<td>Contains shared styles for the static pages, including <strong>css/styles.css</strong>.</td>
+						</tr>
+						<tr>
+							<td>js/</td>
+							<td>Contains JavaScript modules such as <strong>about_stats_logic.mjs</strong>, which is imported by this About page script for commit, issue, and unit test aggregation.</td>
+						</tr>
+						<tr>
+							<td>backend/</td>
+							<td>Contains Flask backend code and support files, including <strong>main.py</strong>, <strong>config.py</strong>, <strong>models/</strong>, <strong>routes/</strong>, <strong>services/</strong>, and <strong>tests/</strong>.</td>
+						</tr>
+						<tr>
+							<td>frontend/</td>
+							<td>Contains a separate Vite and React app with files such as <strong>main.jsx</strong>, <strong>App.jsx</strong>, <strong>api.js</strong>, and <strong>vite.config.js</strong>.</td>
+						</tr>
+						<tr>
+							<td>tests/</td>
+							<td>Contains member test files like <strong>amanda_tests.mjs</strong>, <strong>yisu_tests.mjs</strong>, <strong>manushri_tests.mjs</strong>, and <strong>david_tests.mjs</strong>, plus a test README.</td>
+						</tr>
+						<tr>
+							<td>IDB*.md / IDB2.uml</td>
+							<td>Contains project documentation and diagram files including <strong>IDB.ai.md</strong>, <strong>IDB2.md</strong>, <strong>IDB3.tr.md</strong>, and <strong>IDB2.uml</strong>.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
 		<section>
 			<h2 class="mb-3">Project Links</h2>
 			<ul class="list-group">
