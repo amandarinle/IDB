@@ -112,6 +112,7 @@ By shifting filtering and searching logic to the backend, we improved:
 - Scalability  
 - Consistency across models  
 
+
 ## 10. Summary
 
 Stage III focused on improving user experience and data accessibility.

@@ -176,6 +176,32 @@ Add these in GitLab: **Settings → CI/CD → Variables**
 - `S3_BUCKET_NAME`
 - `CLOUDFRONT_DISTRIBUTION_ID` (optional but recommended)
 
+## Architecture of Repo
+backend: backend for website
+    cache
+    models
+    routes
+    services
+    tests
+css: style
+frontend:
+    public
+    src
+js: javascript file about react
+node_modules
+tests: tests for 
+.gitignore: files to ignore when pushing to git
+.html files: initial pages from phase I
+IDB.tr.md: technical report for phase I
+IDB.ai.md: AI report for phase I
+IDB2.tr.md: technical report for phase II
+IDB2.ai.md: AI report for phase III
+IDB3.tr.md: technical report for phase III
+IDB3.tr.md: technical report for phase III
+makefile
+README.md
+
+
 ### Result
 
 - Commits/issues stats continue updating dynamically from GitLab API on page load.
