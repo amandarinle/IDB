@@ -289,6 +289,44 @@
 					</tbody>
 				</table>
 			</div>
+
+			<h3 class="h5 mb-3">Backend folder overview</h3>
+			<div class="table-responsive">
+				<table class="table table-striped table-bordered align-middle bg-white">
+					<thead class="table-dark">
+						<tr>
+							<th>backend path</th>
+							<th>What it contains</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>main.py</td>
+							<td>Has the Flask app factory, blueprint registration, /test endpoint, and startup/bootstrap logic.</td>
+						</tr>
+						<tr>
+							<td>config.py</td>
+							<td>Defines environment driven settings such as database URL, CORS origins, and pagination defaults.</td>
+						</tr>
+						<tr>
+							<td>models/</td>
+							<td>Contains SQLAlchemy model definitions for restaurants, dishes, heritage, and association tables.</td>
+						</tr>
+						<tr>
+							<td>routes/</td>
+							<td>Contains REST API blueprints for /api/restaurants, /api/heritages, and /api/dishes list/detail endpoints.</td>
+						</tr>
+						<tr>
+							<td>services/</td>
+							<td>Contains import and enrichment logic, including data clients and seeding helpers used by the backend.</td>
+						</tr>
+						<tr>
+							<td>tests/</td>
+							<td>Contains the pytest suite for API routes, query behavior, and importer functionality.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
 		</section>
 
 		<section>
