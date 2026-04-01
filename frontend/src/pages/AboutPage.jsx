@@ -79,6 +79,7 @@ function AboutPage() {
   const [commitCounts, setCommitCounts] = useState({});
   const [issueCounts, setIssueCounts] = useState({});
   const [testCounts, setTestCounts] = useState({});
+  const [totalIssues, setTotalIssues] = useState(0);
 
   useEffect(() => {
     async function loadUnitTestStats() {
@@ -99,9 +100,9 @@ function AboutPage() {
 
         const commitsByMember = aggregateCommitCountsFromMain(commits, members);
         const issuesByMember = aggregateIssueCountsByUsername(issues, members);
-
         setCommitCounts(commitsByMember);
         setIssueCounts(issuesByMember);
+        setTotalIssues(issues.length);
       } catch (error) {
         console.error("Failed to load GitLab stats:", error);
       }
@@ -176,7 +177,7 @@ function AboutPage() {
             <Card className="h-100">
               <Card.Body>
                 <h3 className="h6 text-uppercase">Total issues</h3>
-                <p className="display-6 mb-0">{totals.issues}</p>
+                <p className="display-6 mb-0">{totalIssues}</p>
               </Card.Body>
             </Card>
           </Col>
