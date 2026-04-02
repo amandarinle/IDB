@@ -79,7 +79,8 @@ const members = [
       "Verified API functionality using Postman tests and manual testing.",
       "Created GUI tests to validate frontend integration.",
       "Added a repository architecture section to about page, with backend and frontend overviews",
-      "Created UML and DB diagrams"
+      "Created UML and DB diagrams",
+      "Added search/filter/sort Postman endpoints."
     ]
   }
 ];
