@@ -153,6 +153,65 @@
               }
             }
           ]
+        },
+        {
+          "name": "Search - restaurants",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/restaurants?search=pizza",
+              "host": ["{{base_url}}"],
+              "path": ["api", "restaurants"],
+              "query": [{"key": "search", "value": "pizza"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter - By Cuisine",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/restaurants?cuisine=Italian",
+              "host": ["{{base_url}}"],
+              "path": ["api", "restaurants"],
+              "query": [{"key": "cuisine", "value": "Italian"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter - By City",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/restaurants?city=Austin",
+              "host": ["{{base_url}}"],
+              "path": ["api", "restaurants"],
+              "query": [{"key": "city", "value": "Austin"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sort - By Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/restaurants?sort_by=name&sort_order=asc",
+              "host": ["{{base_url}}"],
+              "path": ["api", "restaurants"],
+              "query": [
+                {"key": "sort_by", "value": "name"},
+                {"key": "sort_order", "value": "asc"}
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -296,6 +355,79 @@
               }
             }
           ]
+        },
+        {
+          "name": "Search - dishes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/dishes?search=spicy",
+              "host": ["{{base_url}}"],
+              "path": ["api", "dishes"],
+              "query": [{"key": "search", "value": "spicy"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter - By Cuisine",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/dishes?cuisine=Indian",
+              "host": ["{{base_url}}"],
+              "path": ["api", "dishes"],
+              "query": [{"key": "cuisine", "value": "Indian"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter - By Type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/dishes?type=Appetizer",
+              "host": ["{{base_url}}"],
+              "path": ["api", "dishes"],
+              "query": [{"key": "type", "value": "Appetizer"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter - By Ingredient",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/dishes?ingredient=garlic",
+              "host": ["{{base_url}}"],
+              "path": ["api", "dishes"],
+              "query": [{"key": "ingredient", "value": "garlic"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sort - By Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/dishes?sort_by=name&sort_order=asc",
+              "host": ["{{base_url}}"],
+              "path": ["api", "dishes"],
+              "query": [
+                {"key": "sort_by", "value": "name"},
+                {"key": "sort_order", "value": "asc"}
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -439,6 +571,65 @@
               }
             }
           ]
+        },
+        {
+          "name": "Search - heritages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/heritages?search=ancient",
+              "host": ["{{base_url}}"],
+              "path": ["api", "heritages"],
+              "query": [{"key": "search", "value": "ancient"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter - By Region",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/heritages?region=Southeast%20Asia",
+              "host": ["{{base_url}}"],
+              "path": ["api", "heritages"],
+              "query": [{"key": "region", "value": "Southeast Asia"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter - By Religion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/heritages?religion=Islam",
+              "host": ["{{base_url}}"],
+              "path": ["api", "heritages"],
+              "query": [{"key": "religion", "value": "Islam"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sort - By Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/heritages?sort_by=name&sort_order=asc",
+              "host": ["{{base_url}}"],
+              "path": ["api", "heritages"],
+              "query": [
+                {"key": "sort_by", "value": "name"},
+                {"key": "sort_order", "value": "asc"}
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
