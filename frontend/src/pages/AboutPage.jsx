@@ -22,10 +22,14 @@ const members = [
     photo: "/Photos/Amenda%20Le.jpeg",
     bio: "Hi, I'm Amanda, and I am from Houston TX. I'm a sophomore CS major, and in my free time I like to run and watch movies.",
     responsibilities: [
-      "Set up the backend deployment environment on AWS",
-      "Containerized the backend using Docker for consistent deployment",
-      "Worked on connecting the backend API to the frontend",
-      "Tested backend endpoints in the deployed environment"
+      "Set up the backend deployment environment on AWS.",
+      "Containerized the backend using Docker for consistent deployment.",
+      "Worked on connecting the backend API to the frontend.",
+      "Tested backend endpoints in the deployed environment.",
+      "Created a global search page",
+      "Added frontend and selenium tests",
+      "Updated instance pages",
+      "Created User Stories for Phase 3"
     ]
   },
   {
