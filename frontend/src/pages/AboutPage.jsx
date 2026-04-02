@@ -38,8 +38,8 @@ const members = [
     bio: "Hi! I'm Yisu Li, and I'm from China. I'm a junior majoring in Computer Science. In my spare time, I love playing table tennis and badminton.",
     responsibilities: [
       "Design the database schema based on project entities and relationships.",
-      "Implement SQLAlchemy models for each entity",
-      "Ensure models match the API endpoints required",
+      "Implement SQLAlchemy models for each entity.",
+      "Ensure models match the API endpoints required.",
       "Build pipeline CI/CD for auto web deployment."
     ]
   },
@@ -52,10 +52,10 @@ const members = [
     photo: "/Photos/Manushri%20Malkapurapu.jpeg",
     bio: "Hi, I'm Manu from Dallas, TX. I'm a sophomore CSB and Finance major, and love working out, watching movies, and going to concerts!",
     responsibilities: [
-      "Developed the React frontend interface for the application",
-      "Implemented components and pages that display data from the backend",
-      "Worked on technical documentation for the project setup and architecture",
-      "Ensured frontend structure supports API integration"
+      "Developed the React frontend interface for the application.",
+      "Implemented components and pages that display data from the backend.",
+      "Worked on technical documentation for the project setup and architecture.",
+      "Ensured frontend structure supports API integration."
     ]
   },
   {
@@ -67,10 +67,10 @@ const members = [
     photo: "/Photos/David%20Robertson.JPG",
     bio: "Hello, I'm David. I am a junior CS major from Houston, Texas. I enjoy martial arts, hiking, and snowboarding.",
     responsibilities: [
-      "Created the Postman API collection documenting the backend endpoints",
-      "Implemented specific user stories through backend endpoints",
-      "Verified API functionality using Postman tests and manual testing",
-      "Created GUI tests to validate frontend integration"
+      "Created the Postman API collection documenting the backend endpoints.",
+      "Implemented specific user stories through backend endpoints.",
+      "Verified API functionality using Postman tests and manual testing.",
+      "Created GUI tests to validate frontend integration."
     ]
   }
 ];
