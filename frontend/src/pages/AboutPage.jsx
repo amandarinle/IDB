@@ -44,7 +44,8 @@ const members = [
       "Design the database schema based on project entities and relationships.",
       "Implement SQLAlchemy models for each entity.",
       "Ensure models match the API endpoints required.",
-      "Build pipeline CI/CD for auto web deployment."
+      "Build pipeline CI/CD for auto web deployment.",
+      "Implemented filter, search, and sort to all model pages"
     ]
   },
   {
@@ -59,7 +60,9 @@ const members = [
       "Developed the React frontend interface for the application.",
       "Implemented components and pages that display data from the backend.",
       "Worked on technical documentation for the project setup and architecture.",
-      "Ensured frontend structure supports API integration."
+      "Ensured frontend structure supports API integration.",
+      "Created Technical and AI reports for phase 3",
+      "Added an ingredient filter"
     ]
   },
   {
@@ -74,7 +77,9 @@ const members = [
       "Created the Postman API collection documenting the backend endpoints.",
       "Implemented specific user stories through backend endpoints.",
       "Verified API functionality using Postman tests and manual testing.",
-      "Created GUI tests to validate frontend integration."
+      "Created GUI tests to validate frontend integration.",
+      "Added a repository architecture section to about page, with backend and frontend overviews",
+      "Created UML and DB diagrams"
     ]
   }
 ];
