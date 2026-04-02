@@ -4,7 +4,10 @@
 Amanda Le(al58528), Yisu Li(yl46273), Manushri Malkapurapu(mm226296), Mark David Robertson(mdr3953)
 
 ### Git SHA
-c7e5df1f27c39b95fb9594eee43ac0e239d2b2be
+3b7e0f4d820c3f7b44b147897884c24ac70f3a50
+
+### Git URL
+https://gitlab.com/amandaxle2024/cs373-spring-2025-53380_10
 
 ### Project Leader
 Amanda Le
